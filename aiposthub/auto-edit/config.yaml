@@ -1,0 +1,19 @@
+page:
+  title: "AI 負責剪片，你負責驗收｜AI 自動剪輯工作流實戰"
+  badge: "AI郵報｜線上課程"
+  hero_title: "AI 負責剪片，<br>你負責驗收"
+  subtitle: "從剪掉 NG、上字幕到動畫與音效，用白話文帶 AI 剪出橫式長片與直式短影片"
+seo:
+  title: "AI 負責剪片，你負責驗收｜AI 自動剪輯工作流實戰"
+  description: "不用寫程式的 AI 剪輯課：用 Claude Code 把一支原始口播影片剪掉 NG、照講稿上字幕，再加上字卡、動畫與音效；在剪輯台和修改單把不滿意的地方調到位，換成 Codex 做一支直式短影片，最後把這一集的調整整理成屬於你自己的剪輯規則。"
+  url: "https://deanlin.net/course/aiposthub/auto-edit/"
+  image: "https://deanlin.net/course/aiposthub/auto-edit/assets/og-image.jpg"
+  default_image: "https://deanlin.net/course/aiposthub/auto-edit/assets/og-image.jpg"
+quotes:
+  opening:
+    text: "把繁瑣的任務交給 AI，<br>而我們負責創造與把關。"
+  closing:
+    text: >
+      工具會一直更新，<br>
+      但把解決問題的經驗，變成可以重複使用的資產，<br>
+      這個思維會一直跟著你。

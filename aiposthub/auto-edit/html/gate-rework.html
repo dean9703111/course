@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>為什麼關卡設在這些位置</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  --bg:#f5f5f7;--card:#ffffff;--text:#1a1a2e;--dim:#5a5b6a;--accent:#ac5123;--border:#d4d4d8;
+  --red:#c41e14;--red-bg:rgba(240,53,43,.10);--on-accent:#ffffff;--tick-off:#d4d4d8;
+  font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif;font-size:15px;line-height:1.5;
+  background:var(--bg);color:var(--text);padding:10px;
+}
+body.dark{
+  --bg:#0f1117;--card:#181b25;--text:#e4e4e7;--dim:#8b8d9a;--accent:#e8845a;--border:#2a2d3a;
+  --red:#ff6b63;--red-bg:rgba(240,53,43,.16);--on-accent:#0f1117;--tick-off:#2a2d3a;
+}
+body.dark{--dim:#a0a2b0}
+.wrap{max-width:820px;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 16px 14px}
+.q{font-size:16px;font-weight:700;margin-bottom:12px}
+.q span{color:var(--accent)}
+.pipe{display:flex;flex-direction:column;gap:20px;padding-top:12px}
+.row{display:flex;gap:16px;align-items:stretch}
+.cell{position:relative;flex:1 1 0;min-width:0;border:1.5px solid var(--border);border-radius:10px;padding:10px 6px 8px;text-align:center;background:var(--bg);display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:84px;transition:border-color .2s,background .2s}
+.cell.gate{flex:0.85 1 0;border-style:dashed;border-color:var(--accent);background:transparent}
+.cell+.cell::before{content:"›";position:absolute;left:-13px;top:50%;transform:translateY(-50%);color:var(--dim);font-size:18px;font-weight:700;line-height:1}
+.name{font-weight:700;font-size:15px;line-height:1.3}
+.gate .name{color:var(--accent)}
+.gate .sub{font-size:14px;color:var(--dim);line-height:1.3}
+.flag{width:20px;height:20px;margin:0 auto;display:block;color:var(--accent)}
+.ticks{display:flex;gap:3px;justify-content:center}
+.ticks i{display:block;width:12px;height:6px;border-radius:2px;background:var(--tick-off)}
+.ticks i.on{background:var(--dim)}
+.lvl{font-size:14px;color:var(--dim);line-height:1.3}
+.pill{position:absolute;top:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:700;line-height:1;padding:4px 8px;border-radius:99px;visibility:hidden}
+.cell.redo{border-color:var(--red);border-style:solid;background:var(--red-bg)}
+.cell.redo .name{color:var(--red)}
+.cell.redo .pill{visibility:visible;background:var(--red);color:var(--bg)}
+body:not(.dark) .cell.redo .pill{color:#fff}
+.cell.found{border-style:solid;border-width:2.5px}
+.cell.found .pill{visibility:visible;background:var(--accent);color:var(--on-accent)}
+.cell.found.redo .pill{background:var(--red)}
+.nogate .cell.gate{opacity:.4;border-color:var(--border)}
+.nogate .cell.gate .name{text-decoration:line-through;color:var(--dim)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.btns button{font:inherit;font-size:15px;color:var(--text);background:var(--bg);border:1.5px solid var(--border);border-radius:8px;padding:7px 12px;cursor:pointer;min-height:40px}
+.btns button:hover{border-color:var(--accent)}
+.btns button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.btns button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btns button.alt{border-style:dashed}
+.res{display:grid;margin-top:12px;border-left:4px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px}
+.res>div{grid-area:1/1;visibility:hidden}
+.res>div.on{visibility:visible}
+.res .cnt{font-weight:700;font-size:16px;color:var(--accent)}
+.res .cnt.bad{color:var(--red)}
+.res .msg{margin-top:2px}
+.take{margin-top:12px;text-align:center;font-weight:700;font-size:16px;color:var(--accent)}
+@media (max-width:640px){
+  .pipe{gap:18px}
+  .row{flex-direction:column;gap:16px}
+  .row+.row{margin-top:0}
+  .cell{min-height:0;flex-direction:row;justify-content:flex-start;align-items:center;text-align:left;gap:10px;padding:9px 10px;flex:none}
+  .cell.gate{flex:none}
+  .cell+.cell::before{content:"›";left:50%;top:-16px;transform:translateX(-50%) rotate(90deg)}
+  .name{flex:1 1 auto}
+  .gate .name{flex:0 1 auto}
+  .gate .sub{flex:1 1 auto}
+  .flag{margin:0;flex:none}
+  .ticks,.lvl{flex:none}
+  .lvl{max-width:58%;text-align:right}
+  .pill{left:auto;right:10px;transform:none}
+  .row:first-child{margin-bottom:0}
+  .row+.row .cell:first-child{margin-top:0}
+  .row+.row{position:relative}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="q">有一句重要的話，被 AI 誤判成 NG 剪掉了。<span>你在哪裡發現？</span></div>
+  <div class="pipe" id="pipe"></div>
+  <div class="btns" id="btns" role="group" aria-label="選擇發現的位置"></div>
+  <div class="res" id="res" aria-live="polite"></div>
+  <div class="take">每一道關，都在下一個比較花時間的步驟之前。</div>
+</div>
+<script>
+var CELLS=[
+ {id:'s1',t:'s',n:'放好素材',k:1,l:'短'},
+ {id:'s2',t:'s',n:'找出 NG',k:1,l:'短'},
+ {id:'g1',t:'g',n:'第一道關',s:'剪輯清單'},
+ {id:'s3',t:'s',n:'剪乾淨＋字幕',k:2,l:'中'},
+ {id:'g2',t:'g',n:'第二道關',s:'構圖'},
+ {id:'s4',t:'s',n:'構圖與風格',k:2,l:'中'},
+ {id:'s5',t:'s',n:'排分鏡',k:2,l:'中'},
+ {id:'g3',t:'g',n:'第三道關',s:'分鏡表'},
+ {id:'s6',t:'s',n:'做動畫',k:4,l:'長，一段<br>10~20 分鐘'},
+ {id:'s7',t:'s',n:'合成預覽',k:3,l:'中長'},
+ {id:'g4',t:'g',n:'第四道關',s:'完成影片<br>預覽'},
+ {id:'s8',t:'s',n:'輸出',k:3,l:'約等於<br>影片長度'}
+];
+var SC=[
+ {b:'在 ① 剪輯清單',at:'g1',redo:[],msg:'取消勾選就好，什麼都不用重做。'},
+ {b:'在 ② 構圖',at:'g2',redo:['s3'],msg:'只要回頭重做剪乾淨與字幕。'},
+ {b:'在 ③ 分鏡表',at:'g3',redo:['s3','s4','s5'],msg:'剪乾淨、構圖、排分鏡都要重來。'},
+ {b:'在 ④ 完成影片預覽',at:'g4',redo:['s3','s4','s5','s6','s7'],msg:'連最花時間的動畫都要重做。'},
+ {b:'上傳之後才發現',at:'s8',redo:['s3','s4','s5','s6','s7','s8'],msg:'影片已經公開了，從剪乾淨到輸出全部重來。',bad:1,pill:'已上傳，發現'},
+ {b:'如果沒有關卡',at:'s8',redo:['s3','s4','s5','s6','s7','s8'],msg:'AI 一路做到輸出，看到成品才發現，全部重來。',bad:1,nogate:1,alt:1,pill:'做完才發現'}
+];
+var FLAG='<svg class="flag" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 18V2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M5 3h10l-2.5 3.5L15 10H5z" fill="currentColor"/></svg>';
+var pipe=document.getElementById('pipe'),els={};
+[CELLS.slice(0,6),CELLS.slice(6)].forEach(function(grp){
+  var row=document.createElement('div');row.className='row';
+  grp.forEach(function(c){
+    var d=document.createElement('div');d.className='cell '+(c.t==='g'?'gate':'stage');
+    var h='<span class="pill"></span>';
+    if(c.t==='g'){
+      var num=['①','②','③','④'][+c.id.slice(1)-1];
+      h+=FLAG+'<div class="name">'+num+' '+c.n.replace('第','第')+'</div><div class="sub">'+c.s+'</div>';
+    }else{
+      h+='<div class="name">'+c.n+'</div><div class="ticks" role="img" aria-label="花的時間 '+c.k+' / 4">';
+      for(var i=1;i<=4;i++)h+='<i'+(i<=c.k?' class="on"':'')+'></i>';
+      h+='</div><div class="lvl">'+c.l+'</div>';
+    }
+    d.innerHTML=h;row.appendChild(d);els[c.id]=d;
+  });
+  pipe.appendChild(row);
+});
+var btns=document.getElementById('btns'),res=document.getElementById('res'),bEls=[],rEls=[];
+SC.forEach(function(s,i){
+  var b=document.createElement('button');b.type='button';b.textContent=s.b;if(s.alt)b.className='alt';
+  b.setAttribute('aria-pressed','false');b.onclick=function(){sel(i)};btns.appendChild(b);bEls.push(b);
+  var r=document.createElement('div');
+  var n=s.redo.length;
+  r.innerHTML='<div class="cnt'+(s.bad?' bad':'')+'">'+(n?'要重做 '+n+' 個步驟':'要重做 0 個步驟')+'</div><div class="msg">'+s.msg+'</div>';
+  res.appendChild(r);rEls.push(r);
+});
+function sel(i){
+  var s=SC[i];
+  bEls.forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});
+  rEls.forEach(function(r,j){r.className=j===i?'on':''});
+  document.getElementById('app').classList.toggle('nogate',!!s.nogate);
+  document.body.classList.toggle('nogate',!!s.nogate);
+  CELLS.forEach(function(c){
+    var e=els[c.id],p=e.querySelector('.pill');
+    var redo=s.redo.indexOf(c.id)>=0,found=c.id===s.at;
+    e.classList.toggle('redo',redo);e.classList.toggle('found',found);
+    p.textContent=found?'📍 '+(s.pill||'在這裡發現'):(redo?'要重做':'');
+  });
+}
+sel(0);
+
+// ===== THEME SYNC =====
+function applyTheme() {
+  try {
+    var parentTheme = window.parent.document.documentElement.getAttribute('data-theme');
+    document.body.classList.toggle('dark', parentTheme !== 'light');
+  } catch(e) {
+    document.body.classList.toggle('dark', window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+}
+applyTheme();
+try {
+  new MutationObserver(applyTheme).observe(
+    window.parent.document.documentElement,
+    { attributes: true, attributeFilter: ['data-theme'] }
+  );
+} catch(e) {
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+}
+</script>
+</body>
+</html>

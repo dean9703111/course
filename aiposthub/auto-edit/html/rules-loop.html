@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>把說過的話變成規則</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body {
+    --bg: #f5f5f7; --card: #ffffff; --text: #1a1a2e; --dim: #5a5b6a;
+    --accent: #ac5123; --border: #d4d4d8; --soft: #f0f0f3;
+    --ok: #1d7a50; --ok-bg: #e3f4ec; --no: #b8312a; --no-bg: #fbe6e4; --wait: #55576a; --wait-bg: #ebebef;
+    --btn-text: #ffffff;
+  }
+  body.dark {
+    --bg: #0f1117; --card: #181b25; --text: #e4e4e7; --dim: #8b8d9a;
+    --accent: #e8845a; --border: #2a2d3a; --soft: #1f2330;
+    --ok: #2f9e6b; --ok-bg: #16322a; --no: #c4372e; --no-bg: #3a1c1f; --wait: #8b8d9a; --wait-bg: #262a37;
+    --btn-text: #0f1117;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { overflow: hidden; }
+  body {
+    font-family: 'Noto Sans TC','Microsoft JhengHei',sans-serif;
+    background: var(--bg); color: var(--text);
+    font-size: 15px; line-height: 1.5;
+    padding: 14px 14px 12px; max-width: 820px; margin: 0 auto;
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 12px; align-items: stretch; }
+  .col { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; min-width: 0; }
+  .col h2 { font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 8px; line-height: 1.35; }
+  .col h2 small { display: block; font-size: 13px; font-weight: 500; color: var(--dim); }
+  .chip { background: var(--soft); border: 1px solid var(--border); border-radius: 8px; padding: 6px 9px; margin-bottom: 7px; font-size: 14.5px; }
+  .chip b { color: var(--accent); font-weight: 700; display: block; font-size: 14px; }
+  .rule { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; background: var(--soft); }
+  .rule p { font-size: 14.5px; }
+  .rule p b { color: var(--accent); margin-right: 4px; }
+  .rule .ev { font-size: 13px; color: var(--dim); margin: 3px 0 6px; line-height: 1.4; }
+  .btns { display: flex; gap: 6px; }
+  .btns button {
+    flex: 1; font: inherit; font-size: 14.5px; font-weight: 700; padding: 4px 2px; border-radius: 7px;
+    border: 1.5px solid var(--border); background: var(--card); color: var(--dim); cursor: pointer;
+  }
+  .btns button:hover { border-color: var(--dim); }
+  .btns button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .btns button[aria-pressed="true"][data-c="do"] { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .btns button[aria-pressed="true"][data-c="no"] { background: var(--no); border-color: var(--no); color: #fff; }
+  .btns button[aria-pressed="true"][data-c="wait"] { background: var(--wait); border-color: var(--wait); color: #fff; }
+  body.dark .btns button[aria-pressed="true"] { color: #0f1117; }
+  body.dark .btns button[aria-pressed="true"][data-c="no"] { color: #fff; }
+  body.dark .btns button[aria-pressed="true"][data-c="do"] { color: #07140e; }
+
+  .file { border: 1.5px dashed var(--accent); border-radius: 8px; padding: 8px 10px; background: var(--soft); min-height: 112px; }
+  .file .fn { font-family: Consolas, monospace; font-size: 13px; color: var(--accent); margin-bottom: 4px; }
+  .file ul { list-style: none; font-size: 14px; min-height: 66px; }
+  .file li { padding-left: 16px; position: relative; margin-bottom: 3px; line-height: 1.4; }
+  .file li::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 900; }
+  .file .empty { color: var(--dim); padding-left: 0; }
+  .file .empty::before { content: ""; }
+  .note { font-size: 13px; color: var(--dim); margin-top: 6px; line-height: 1.4; min-height: 18px; }
+  .note.later { color: var(--wait); }
+
+  .next { margin-top: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; }
+  .next h2 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .next h2 span { color: var(--accent); }
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .sc { border: 1px solid var(--border); background: var(--soft); border-radius: 7px; padding: 5px 8px; font-size: 14px; min-width: 0; }
+  .sc i { font-style: normal; color: var(--dim); font-size: 13px; display: block; }
+  .tag { display: block; margin-top: 3px; font-size: 13px; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: 5px; padding: 0 6px; width: fit-content; max-width: 100%; visibility: hidden; }
+  .tag.on { visibility: visible; }
+  .foot { text-align: center; font-weight: 700; margin-top: 10px; font-size: 15.5px; }
+  .foot span { color: var(--accent); }
+
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .row { grid-template-columns: 1fr; }
+    .file { min-height: 0; }
+    .file ul { min-height: 52px; }
+  }
+</style>
+</head>
+<body>
+<div class="grid">
+  <section class="col" aria-label="證據">
+    <h2>這一集你做過的調整</h2>
+    <div class="chip"><b>修改單 s0101</b>流程更細節、以圖像展示為主、更有質感</div>
+    <div class="chip"><b>修改單 s0104</b>字太小</div>
+    <div class="chip"><b>剪輯台</b>s0101 不採納修改，用上一版</div>
+  </section>
+
+  <section class="col" aria-label="AI 提議的規則">
+    <h2>AI 提議的規則<small>每條規則由你決定</small></h2>
+    <div class="rule" data-rule="L1">
+      <p><b>L1</b>做流程動畫時，把口播提到的動作拆成獨立步驟，每步只呈現一個動作。</p>
+      <div class="ev">證據：r1 x0101、r1 s0104，2 次都勾選「流程更細節」</div>
+      <div class="btns" role="group" aria-label="L1 的選擇">
+        <button type="button" data-c="do" aria-pressed="true">照做</button>
+        <button type="button" data-c="no" aria-pressed="false">不要</button>
+        <button type="button" data-c="wait" aria-pressed="false">再想想</button>
+      </div>
+    </div>
+    <div class="rule" data-rule="L2">
+      <p><b>L2</b>流程有先後、分流或合流時，用箭頭或引線標出步驟之間的關係。</p>
+      <div class="ev">證據：r1 x0101、r1 s0104，2 次都勾選「畫出關係（箭頭、引線）」</div>
+      <div class="btns" role="group" aria-label="L2 的選擇">
+        <button type="button" data-c="do" aria-pressed="false">照做</button>
+        <button type="button" data-c="no" aria-pressed="true">不要</button>
+        <button type="button" data-c="wait" aria-pressed="false">再想想</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="col" aria-label="偏好設定">
+    <h2>寫進偏好設定<small>shared/偏好.md</small></h2>
+    <div class="file">
+      <div class="fn">偏好.md</div>
+      <ul id="fileList"></ul>
+    </div>
+    <div class="note" id="noteNo"></div>
+    <div class="note later" id="noteWait"></div>
+  </section>
+</div>
+
+<div class="next">
+  <h2><span>→</span> 下一集：排分鏡之前，AI 先讀這份偏好</h2>
+  <div class="row">
+    <div class="sc"><i>分鏡 1</i>開場口播</div>
+    <div class="sc"><i>分鏡 2</i>流程動畫<span class="tag" id="tag">套用 L1：一步一個動作</span></div>
+    <div class="sc"><i>分鏡 3</i>結尾</div>
+  </div>
+</div>
+<p class="foot">只有你選了<span>照做</span>的規則，才會變成每一集的習慣。</p>
+
+<script>
+var RULES = {
+  L1: '做流程動畫時，每步只呈現一個動作',
+  L2: '流程有先後、分流或合流時，用箭頭或引線標出關係'
+};
+var state = { L1: 'do', L2: 'no' };
+
+function render() {
+  var list = document.getElementById('fileList');
+  list.innerHTML = '';
+  var any = false;
+  Object.keys(RULES).forEach(function (k) {
+    if (state[k] === 'do') {
+      any = true;
+      var li = document.createElement('li');
+      li.textContent = k + '：' + RULES[k];
+      list.appendChild(li);
+    }
+  });
+  if (!any) {
+    var e = document.createElement('li');
+    e.className = 'empty';
+    e.textContent = '（目前沒有規則寫入）';
+    list.appendChild(e);
+  }
+  var no = Object.keys(state).filter(function (k) { return state[k] === 'no'; });
+  var wait = Object.keys(state).filter(function (k) { return state[k] === 'wait'; });
+  document.getElementById('noteNo').textContent = no.length ? no.join('、') + '：已記錄，下次不再詢問' : '';
+  document.getElementById('noteWait').textContent = wait.length ? wait.join('、') + '：下一集再問你' : '';
+  document.getElementById('tag').classList.toggle('on', state.L1 === 'do');
+  document.querySelectorAll('.rule').forEach(function (r) {
+    var id = r.getAttribute('data-rule');
+    r.querySelectorAll('button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-c') === state[id]));
+    });
+  });
+  fit();
+}
+document.querySelectorAll('.rule button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    state[b.closest('.rule').getAttribute('data-rule')] = b.getAttribute('data-c');
+    render();
+  });
+});
+function fit() {}
+render();
+
+// ===== THEME SYNC =====
+function applyTheme() {
+  try {
+    var parentTheme = window.parent.document.documentElement.getAttribute('data-theme');
+    // outer page: no attribute = dark, 'light' = light
+    document.body.classList.toggle('dark', parentTheme !== 'light');
+  } catch(e) {
+    document.body.classList.toggle('dark', window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+}
+applyTheme();
+try {
+  new MutationObserver(applyTheme).observe(
+    window.parent.document.documentElement,
+    { attributes: true, attributeFilter: ['data-theme'] }
+  );
+} catch(e) {
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+}
+</script>
+</body>
+</html>
