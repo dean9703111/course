@@ -1,0 +1,21 @@
+# 雲林科技大學 專題演講（大一）
+
+page:
+  title: "在 AI 衝擊下，軟體工程師的天崩開局"
+  badge: "雲林科技大學 專題演講"
+  hero_title: "軟體工程師的天崩開局"
+  subtitle: "AI 吃掉了新手練功的工作，但開局爛不等於輸。在校期間就能開始累積的履歷、作品與個人品牌"
+
+seo:
+  title: "在 AI 衝擊下，軟體工程師的天崩開局｜雲林科技大學專題演講 - 林鼎淵"
+  description: "AI 讓新手工程師面臨天崩開局。從技職生、23 場文學獎全摃龜到外商軟體專家與 7 本書作者，分享在校期間該累積的履歷、不爛大街的專題、個人品牌，以及外商與產業實際使用 AI 的方式。"
+  image: "https://deanlin.net/course/yuntech/assets/og-image.jpg"
+  url: "https://deanlin.net/course/yuntech"
+
+quotes:
+  opening:
+    text: "興趣與自信不是與生俱來，<br>而是建立在一次次的勝利之上。"
+  closing:
+    text: >
+      輕鬆的路，人人都能走；<br>
+      困難的路，才有挑戰的價值。
