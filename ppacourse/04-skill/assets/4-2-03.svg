@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">Skill 不用你記得去貼</text>
+
+  <!-- 左卡：Prompt 模板 -->
+  <ellipse cx="290" cy="648" rx="200" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="72" y="236" width="436" height="390" rx="28" fill="#F1E7DE"/>
+  <rect x="72" y="226" width="436" height="390" rx="28" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <text x="290" y="296" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">Prompt 模板</text>
+  <rect x="206" y="332" width="150" height="176" rx="12" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <rect x="230" y="366" width="102" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="230" y="394" width="80" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="230" y="422" width="96" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="230" y="450" width="60" height="12" rx="6" fill="#F1E7DE"/>
+  <path d="M374 512 L402 540" stroke="#1B1613" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="350" cy="488" r="36" fill="#FFE5D4" fill-opacity="0.75" stroke="#1B1613" stroke-width="7"/>
+  <text x="290" y="586" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">一段文字，自己貼</text>
+
+  <!-- 右卡：Skill（選中） -->
+  <ellipse cx="880" cy="668" rx="300" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="552" y="208" width="656" height="440" rx="28" fill="#F1E7DE"/>
+  <rect x="552" y="196" width="656" height="440" rx="28" fill="#FFFFFF" stroke="#F6630F" stroke-width="8"/>
+  <text x="880" y="270" text-anchor="middle" font-family="Inter, Noto Sans TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">Skill</text>
+  <!-- 資料夾：步驟、範本、參考資料、小程式 -->
+  <path d="M612 328 a16 16 0 0 1 16 -16 H700 l18 22 H856 a16 16 0 0 1 16 16 V514 a16 16 0 0 1 -16 16 H628 a16 16 0 0 1 -16 -16 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="644" y="358" width="94" height="72" rx="14" fill="#FFE5D4"/>
+  <rect x="750" y="358" width="94" height="72" rx="14" fill="#FFE5D4"/>
+  <rect x="644" y="442" width="94" height="72" rx="14" fill="#FFE5D4"/>
+  <rect x="750" y="442" width="94" height="72" rx="14" fill="#FFE5D4"/>
+  <circle cx="668" cy="380" r="4.5" fill="#1B1613"/>
+  <circle cx="668" cy="394" r="4.5" fill="#1B1613"/>
+  <circle cx="668" cy="408" r="4.5" fill="#1B1613"/>
+  <path d="M680 380 H714 M680 394 H708 M680 408 H714" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
+  <rect x="782" y="372" width="30" height="44" rx="4" fill="#FFFFFF" stroke="#1B1613" stroke-width="4"/>
+  <path d="M790 386 H804 M790 396 H804 M790 406 H800" stroke="#1B1613" stroke-width="3" stroke-linecap="round"/>
+  <path d="M668 464 q12 -7 23 0 v34 q-11 -7 -23 0 Z M691 464 q11 -7 23 0 v34 q-12 -7 -23 0 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M786 464 L774 478 L786 492 M808 464 L820 478 L808 492 M803 460 L791 496" fill="none" stroke="#1B1613" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- AI 自己拿出來用 -->
+  <path d="M890 428 H930" stroke="#F6630F" stroke-width="9" stroke-linecap="round"/>
+  <path d="M926 414 L948 428 L926 442 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M990 372 H1136 a28 28 0 0 1 28 28 V448 a28 28 0 0 1 -28 28 H1012 L986 500 V474 a28 28 0 0 1 -24 -26 V400 a28 28 0 0 1 28 -28 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="1028" cy="424" r="8" fill="#1B1613"/>
+  <circle cx="1063" cy="424" r="8" fill="#1B1613"/>
+  <circle cx="1098" cy="424" r="8" fill="#1B1613"/>
+  <text x="880" y="596" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">資料夾，AI 自己拿</text>
+</svg>

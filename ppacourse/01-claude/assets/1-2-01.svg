@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">越用越累，卡在三個黑洞</text>
+
+  <!-- 左半：用了 AI 反而更累（灰調） -->
+  <rect x="72" y="180" width="500" height="470" rx="32" fill="#F1E7DE"/>
+  <g transform="translate(-50 0)">
+    <path d="M150 470 C150 420 192 400 250 400 C308 400 350 420 350 470 Z" fill="#8A7D73"/>
+    <circle cx="250" cy="346" r="46" fill="#FFE5D4"/>
+    <path d="M204 346 C200 302 230 288 254 292 C286 294 300 320 296 346 C284 326 262 318 240 322 C226 326 212 334 204 346 Z" fill="#1B1613"/>
+    <path d="M228 356 h12 M260 356 h12" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+    <path d="M238 382 q12 -10 24 0" fill="none" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
+    <path d="M302 296 L316 282 M310 314 L328 308 M290 280 L294 262" fill="none" stroke="#8A7D73" stroke-width="5" stroke-linecap="round"/>
+    <rect x="174" y="392" width="152" height="82" rx="10" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  </g>
+  <rect x="124" y="490" width="14" height="76" rx="4" fill="#8A7D73"/>
+  <rect x="506" y="490" width="14" height="76" rx="4" fill="#8A7D73"/>
+  <rect x="96" y="478" width="452" height="20" rx="8" fill="#8A7D73"/>
+  <rect x="96" y="468" width="452" height="20" rx="8" fill="#FFFFFF"/>
+  <!-- 沙漏：時間一直流掉 -->
+  <rect x="392" y="222" width="136" height="18" rx="9" fill="#8A7D73"/>
+  <rect x="392" y="450" width="136" height="18" rx="9" fill="#8A7D73"/>
+  <path d="M410 240 H510 C510 298 470 318 470 345 C470 372 510 392 510 450 H410 C410 392 450 372 450 345 C450 318 410 298 410 240 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M428 276 H492 C484 302 466 314 460 332 C454 314 436 302 428 276 Z" fill="#8A7D73"/>
+  <path d="M460 334 V420" stroke="#8A7D73" stroke-width="3" stroke-linecap="round"/>
+  <path d="M418 450 C426 414 450 402 460 398 C470 402 494 414 502 450 Z" fill="#8A7D73"/>
+  <text x="322" y="618" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">比自己做還累</text>
+
+  <!-- 中間箭頭 -->
+  <ellipse cx="640" cy="476" rx="34" ry="7" fill="#1B1613" opacity="0.08"/>
+  <circle cx="640" cy="424" r="42" fill="#B3470B"/>
+  <circle cx="640" cy="415" r="42" fill="url(#og)"/>
+  <path d="M618 415 H650" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  <path d="M645 401 L663 415 L645 429 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 右半：找出三個時間黑洞（橘調） -->
+  <rect x="708" y="180" width="500" height="470" rx="32" fill="#FFE5D4"/>
+  <!-- 放大鏡找沙漏 -->
+  <rect x="914" y="206" width="76" height="12" rx="6" fill="#1B1613"/>
+  <rect x="914" y="290" width="76" height="12" rx="6" fill="#1B1613"/>
+  <path d="M924 218 H980 C980 244 958 250 958 254 C958 258 980 264 980 290 H924 C924 264 946 258 946 254 C946 250 924 244 924 218 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M934 230 H970 C964 242 956 246 952 252 C948 246 940 242 934 230 Z M930 288 C934 274 946 268 952 266 C958 268 970 274 974 288 Z" fill="#F6630F"/>
+  <circle cx="1028" cy="248" r="30" fill="none" stroke="#1B1613" stroke-width="7"/>
+  <path d="M1050 270 L1074 294" stroke="#1B1613" stroke-width="10" stroke-linecap="round"/>
+  <!-- 黑洞一 -->
+  <rect x="740" y="332" width="436" height="76" rx="20" fill="#F1E7DE"/>
+  <rect x="740" y="326" width="436" height="76" rx="20" fill="#FFFFFF"/>
+  <path d="M760 326 H816 V402 H760 a20 20 0 0 1 -20 -20 V346 a20 20 0 0 1 20 -20 Z" fill="url(#og)"/>
+  <path d="M793 364 A15 15 0 1 1 778 349" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <path d="M775 341 L786 349 L775 357 Z" fill="#FFFFFF"/>
+  <text x="840" y="378" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">每次重貼背景</text>
+  <!-- 黑洞二 -->
+  <rect x="740" y="428" width="436" height="76" rx="20" fill="#F1E7DE"/>
+  <rect x="740" y="422" width="436" height="76" rx="20" fill="#FFFFFF"/>
+  <path d="M760 422 H816 V498 H760 a20 20 0 0 1 -20 -20 V442 a20 20 0 0 1 20 -20 Z" fill="url(#og)"/>
+  <rect x="760" y="440" width="16" height="40" rx="3" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+  <rect x="782" y="456" width="16" height="24" rx="3" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+  <text x="840" y="474" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">格式飄來飄去</text>
+  <!-- 黑洞三 -->
+  <rect x="740" y="524" width="436" height="76" rx="20" fill="#F1E7DE"/>
+  <rect x="740" y="518" width="436" height="76" rx="20" fill="#FFFFFF"/>
+  <path d="M760 518 H816 V594 H760 a20 20 0 0 1 -20 -20 V538 a20 20 0 0 1 20 -20 Z" fill="url(#og)"/>
+  <rect x="758" y="534" width="16" height="16" rx="3" fill="#FFFFFF" transform="rotate(-12 766 542)"/>
+  <rect x="784" y="540" width="16" height="16" rx="3" fill="#FFFFFF" transform="rotate(10 792 548)"/>
+  <rect x="768" y="562" width="16" height="16" rx="3" fill="#FFFFFF" transform="rotate(-6 776 570)"/>
+  <text x="840" y="570" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">資料散落各處</text>
+</svg>

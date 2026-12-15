@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">檢查過，才算完成</text>
+
+  <!-- 左半：AI 說完成了（灰調） -->
+  <rect x="72" y="180" width="500" height="470" rx="32" fill="#F1E7DE"/>
+  <rect x="96" y="218" width="72" height="58" rx="12" fill="#8A7D73"/>
+  <path d="M110 236 L122 247 L110 258" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="128" y="254" width="24" height="6" rx="3" fill="#FFFFFF"/>
+  <path d="M204 234 L168 250 L206 262 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="196" y="206" width="352" height="80" rx="40" fill="#FFFFFF" stroke="#8A7D73" stroke-width="3"/>
+  <rect x="194" y="238" width="8" height="20" fill="#FFFFFF"/>
+  <text x="372" y="259" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">網頁已經完成了</text>
+  <!-- 看起來完成、其實有狀況的網頁 -->
+  <rect x="150" y="318" width="344" height="236" rx="16" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  <rect x="158" y="326" width="328" height="24" rx="10" fill="#F1E7DE"/>
+  <rect x="166" y="362" width="312" height="88" rx="10" fill="#F1E7DE"/>
+  <circle cx="214" cy="406" r="28" fill="#FFFFFF"/>
+  <circle cx="214" cy="398" r="10" fill="#8A7D73"/>
+  <path d="M196 426 a18 15 0 0 1 36 0 Z" fill="#8A7D73"/>
+  <rect x="262" y="390" width="120" height="14" rx="7" fill="#8A7D73"/>
+  <rect x="262" y="414" width="180" height="12" rx="6" fill="#FFFFFF"/>
+  <rect x="166" y="468" width="220" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="166" y="492" width="180" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="166" y="518" width="120" height="24" rx="12" fill="#8A7D73"/>
+  <circle cx="420" cy="482" r="24" fill="#1B1613" stroke="#FFFFFF" stroke-width="4"/>
+  <rect x="417.5" y="470" width="5" height="15" rx="2.5" fill="#FFFFFF"/>
+  <circle cx="420" cy="492" r="3" fill="#FFFFFF"/>
+  <circle cx="310" cy="522" r="24" fill="#1B1613" stroke="#FFFFFF" stroke-width="4"/>
+  <rect x="307.5" y="510" width="5" height="15" rx="2.5" fill="#FFFFFF"/>
+  <circle cx="310" cy="532" r="3" fill="#FFFFFF"/>
+  <text x="322" y="618" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">不代表真的沒問題</text>
+
+  <!-- 中間箭頭 -->
+  <ellipse cx="640" cy="476" rx="34" ry="7" fill="#1B1613" opacity="0.08"/>
+  <circle cx="640" cy="424" r="42" fill="#B3470B"/>
+  <circle cx="640" cy="415" r="42" fill="url(#og)"/>
+  <path d="M618 415 H650" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  <path d="M645 401 L663 415 L645 429 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 右半：一套方法（橘調） -->
+  <rect x="708" y="180" width="500" height="470" rx="32" fill="#FFE5D4"/>
+  <!-- 做出第一版 -->
+  <rect x="740" y="226" width="436" height="88" rx="20" fill="#F1E7DE"/>
+  <rect x="740" y="220" width="436" height="88" rx="20" fill="#FFFFFF"/>
+  <path d="M760 220 H820 V308 H760 a20 20 0 0 1 -20 -20 V240 a20 20 0 0 1 20 -20 Z" fill="url(#og)"/>
+  <g transform="translate(757 241) scale(1.91667)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="4" width="20" height="16" rx="2"/>
+    <path d="M10 4v4"/>
+    <path d="M2 8h20"/>
+    <path d="M6 4v4"/>
+  </g>
+  <text x="848" y="279" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">做出第一版</text>
+  <!-- 照清單檢查 -->
+  <rect x="740" y="338" width="436" height="88" rx="20" fill="#F1E7DE"/>
+  <rect x="740" y="332" width="436" height="88" rx="20" fill="#FFFFFF"/>
+  <path d="M760 332 H820 V420 H760 a20 20 0 0 1 -20 -20 V352 a20 20 0 0 1 20 -20 Z" fill="url(#og)"/>
+  <g transform="translate(757 353) scale(1.91667)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round">
+    <rect width="8" height="4" x="8" y="2" rx="1" ry="1"/>
+    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+    <path d="m9 14 2 2 4-4"/>
+  </g>
+  <text x="848" y="391" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">照清單檢查</text>
+  <!-- 存檔與還原 -->
+  <rect x="740" y="450" width="436" height="88" rx="20" fill="#F1E7DE"/>
+  <rect x="740" y="444" width="436" height="88" rx="20" fill="#FFFFFF"/>
+  <path d="M760 444 H820 V532 H760 a20 20 0 0 1 -20 -20 V464 a20 20 0 0 1 20 -20 Z" fill="url(#og)"/>
+  <g transform="translate(757 465) scale(1.91667)" fill="none" stroke="#FFFFFF" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 14 4 9l5-5"/>
+    <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/>
+  </g>
+  <text x="848" y="503" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">存檔與還原</text>
+  <text x="958" y="618" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">一套方法改到滿意</text>
+</svg>

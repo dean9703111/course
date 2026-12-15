@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">上頭條會緊張，就別丟</text>
+
+  <!-- 主角：明天的報紙頭條 -->
+  <ellipse cx="640" cy="664" rx="470" ry="14" fill="#1B1613" opacity="0.08"/>
+  <g transform="rotate(-1.5 640 410)">
+    <rect x="164" y="186" width="952" height="460" rx="24" fill="#F1E7DE"/>
+    <rect x="164" y="174" width="952" height="460" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+    <path d="M164 270 V198 a24 24 0 0 1 24 -24 H1092 a24 24 0 0 1 24 24 V270 Z" fill="url(#og)"/>
+    <rect x="196" y="182" width="888" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+    <text x="640" y="241" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="52" font-weight="900" fill="#FFFFFF">明天頭條</text>
+    <rect x="196" y="286" width="888" height="5" rx="2.5" fill="#1B1613"/>
+    <rect x="196" y="297" width="888" height="2" fill="#1B1613"/>
+    <rect x="480" y="324" width="3" height="270" fill="#F1E7DE"/>
+    <rect x="798" y="324" width="3" height="270" fill="#F1E7DE"/>
+
+    <!-- 個人資料：證件 -->
+    <rect x="256" y="356" width="160" height="108" rx="12" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+    <circle cx="300" cy="400" r="20" fill="none" stroke="#1B1613" stroke-width="5"/>
+    <path d="M276 440 a24 18 0 0 1 48 0" fill="none" stroke="#1B1613" stroke-width="5"/>
+    <path d="M342 392 H396 M342 414 H396 M342 436 H380" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+    <text x="330" y="560" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">個人資料</text>
+
+    <!-- 公司機密：文件＋鎖 -->
+    <rect x="590" y="342" width="104" height="132" rx="10" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+    <path d="M610 368 H674 M610 390 H674 M610 412 H650" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+    <path d="M676 430 V420 a14 14 0 0 1 28 0 V430" fill="none" stroke="#1B1613" stroke-width="6"/>
+    <rect x="664" y="428" width="52" height="42" rx="8" fill="#1B1613"/>
+    <text x="640" y="560" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">公司機密</text>
+
+    <!-- 帳號密碼：鑰匙 -->
+    <circle cx="900" cy="408" r="30" fill="#FFFFFF" stroke="#1B1613" stroke-width="6"/>
+    <circle cx="900" cy="408" r="9" fill="#1B1613"/>
+    <path d="M930 408 H1000 M984 408 V428 M966 408 V424" fill="none" stroke="#1B1613" stroke-width="7" stroke-linecap="round"/>
+    <g fill="#1B1613">
+      <circle cx="896" cy="460" r="6"/>
+      <circle cx="918" cy="460" r="6"/>
+      <circle cx="940" cy="460" r="6"/>
+      <circle cx="962" cy="460" r="6"/>
+    </g>
+    <text x="950" y="560" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">帳號密碼</text>
+  </g>
+
+  <!-- 風險 -->
+  <circle cx="1112" cy="190" r="42" fill="#1B1613" stroke="#FFF8F3" stroke-width="6"/>
+  <path d="M1112 168 V196" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="1112" cy="214" r="6" fill="#FFFFFF"/>
+</svg>

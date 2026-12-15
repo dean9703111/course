@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">Rule 是 AI 的員工手冊</text>
+
+  <!-- 左：每一次新對話 -->
+  <path d="M150 276 L128 308 L186 284 Z M150 396 L128 428 L186 404 Z M150 516 L128 548 L186 524 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="112" y="210" width="260" height="80" rx="40" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <rect x="146" y="242" width="150" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="112" y="330" width="260" height="80" rx="40" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <rect x="146" y="362" width="120" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="112" y="450" width="260" height="80" rx="40" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <rect x="146" y="482" width="170" height="16" rx="8" fill="#F1E7DE"/>
+  <!-- 手冊送進每次對話 -->
+  <path d="M556 300 C480 300 470 250 404 250" fill="none" stroke="#F6630F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M410 236 L390 250 L410 264 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M556 370 H404" stroke="#F6630F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M410 356 L390 370 L410 384 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M556 440 C480 440 470 490 404 490" fill="none" stroke="#F6630F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M410 476 L390 490 L410 504 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+  <text x="242" y="614" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">每次對話都先讀</text>
+
+  <!-- 右：CLAUDE.md 手冊（主角） -->
+  <ellipse cx="880" cy="662" rx="290" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="580" y="186" width="600" height="456" rx="24" fill="#F1E7DE"/>
+  <rect x="580" y="176" width="600" height="456" rx="24" fill="#FFFFFF"/>
+  <path d="M580 264 V200 a24 24 0 0 1 24 -24 H1156 a24 24 0 0 1 24 24 V264 Z" fill="url(#og)"/>
+  <path d="M616 200 H644 a10 10 0 0 1 10 10 V246 a10 10 0 0 0 -10 -10 H616 Z M692 200 H664 a10 10 0 0 0 -10 10 V246 a10 10 0 0 1 10 -10 H692 Z" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+  <text x="716" y="236" font-family="Inter, Noto Sans TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">CLAUDE.md</text>
+  <!-- 四條守則 -->
+  <circle cx="630" cy="318" r="12" fill="#F6630F"/>
+  <text x="662" y="332" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">用繁體中文回答</text>
+  <rect x="620" y="360" width="520" height="3" fill="#F1E7DE"/>
+  <circle cx="630" cy="406" r="12" fill="#F6630F"/>
+  <text x="662" y="420" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">動檔案前先列清單</text>
+  <rect x="620" y="448" width="520" height="3" fill="#F1E7DE"/>
+  <circle cx="630" cy="494" r="12" fill="#F6630F"/>
+  <text x="662" y="508" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">不確定就直接說</text>
+  <rect x="620" y="536" width="520" height="3" fill="#F1E7DE"/>
+  <circle cx="630" cy="582" r="12" fill="#F6630F"/>
+  <text x="662" y="596" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">練習資料只能讀取</text>
+</svg>

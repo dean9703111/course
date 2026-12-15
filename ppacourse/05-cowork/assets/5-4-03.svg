@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">補三個規則，不讓 AI 猜</text>
+
+  <!-- 規則一：舊版 → 以最新版為準 -->
+  <ellipse cx="237" cy="640" rx="140" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="72" y="206" width="330" height="412" rx="24" fill="#F1E7DE"/>
+  <rect x="72" y="196" width="330" height="412" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <text x="237" y="268" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">舊版</text>
+  <path d="M154 306 H206 L226 326 V416 H154 Z" fill="#F1E7DE" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M178 322 H230 L250 342 V432 H178 Z" fill="#F1E7DE" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M204 340 H262 L286 364 V464 H204 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M262 340 V364 H286" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M220 390 H266 M220 412 H266 M220 434 H252" stroke="#8A7D73" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="288" cy="456" r="22" fill="#1B1613" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M278 456 L285 463 L298 449" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="237" y="560" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">以最新版為準</text>
+
+  <!-- 規則二：矛盾 → 放到待確認（主角） -->
+  <ellipse cx="640" cy="652" rx="190" ry="14" fill="#1B1613" opacity="0.08"/>
+  <rect x="434" y="186" width="412" height="436" rx="28" fill="#B3470B"/>
+  <rect x="434" y="174" width="412" height="436" rx="28" fill="url(#og)"/>
+  <rect x="466" y="184" width="348" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <text x="640" y="252" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="48" font-weight="700" fill="#FFFFFF">矛盾</text>
+  <path d="M488 300 H552 L578 326 V430 H488 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M552 300 V326 H578" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M504 360 H556 M504 384 H546" stroke="#1B1613" stroke-width="6" stroke-linecap="round"/>
+  <path d="M702 300 H766 L792 326 V430 H702 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M766 300 V326 H792" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M718 360 H770 M718 384 H740" stroke="#1B1613" stroke-width="6" stroke-linecap="round"/>
+  <path d="M612 352 H668 M612 380 H668 M660 334 L620 398" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  <rect x="560" y="452" width="160" height="56" rx="16" fill="#FFFFFF"/>
+  <path d="M624 472 a14 14 0 1 1 20 12 q-6 3 -6 10" fill="none" stroke="#1B1613" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="638" cy="502" r="4" fill="#1B1613"/>
+  <text x="640" y="572" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF">放到待確認</text>
+
+  <!-- 規則三：漏讀 → 列出讀取清單 -->
+  <ellipse cx="1043" cy="640" rx="140" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="878" y="206" width="330" height="412" rx="24" fill="#F1E7DE"/>
+  <rect x="878" y="196" width="330" height="412" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <text x="1043" y="268" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">漏讀</text>
+  <rect x="964" y="302" width="158" height="182" rx="14" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <circle cx="992" cy="338" r="12" fill="#1B1613"/>
+  <path d="M986 338 L990 342 L998 333" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1014" y="331" width="84" height="14" rx="7" fill="#F1E7DE"/>
+  <circle cx="992" cy="380" r="12" fill="#1B1613"/>
+  <path d="M986 380 L990 384 L998 375" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1014" y="373" width="70" height="14" rx="7" fill="#F1E7DE"/>
+  <circle cx="992" cy="422" r="12" fill="none" stroke="#8A7D73" stroke-width="4" stroke-dasharray="5 5"/>
+  <rect x="1014" y="415" width="84" height="14" rx="7" fill="none" stroke="#8A7D73" stroke-width="3" stroke-dasharray="6 6"/>
+  <circle cx="992" cy="460" r="12" fill="#1B1613"/>
+  <path d="M986 460 L990 464 L998 455" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1014" y="453" width="60" height="14" rx="7" fill="#F1E7DE"/>
+  <text x="1043" y="560" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">列出讀取清單</text>
+</svg>

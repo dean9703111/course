@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">把最好的一次，變成每一次</text>
+
+  <!-- 攤開的食譜（SOP 手冊） -->
+  <ellipse cx="640" cy="640" rx="500" ry="16" fill="#1B1613" opacity="0.08"/>
+  <rect x="120" y="188" width="1040" height="436" rx="28" fill="#B3470B"/>
+  <rect x="120" y="176" width="1040" height="436" rx="28" fill="url(#og)"/>
+  <rect x="148" y="196" width="490" height="392" rx="14" fill="#FFFFFF"/>
+  <rect x="642" y="196" width="490" height="392" rx="14" fill="#FFFFFF"/>
+  <rect x="636" y="196" width="8" height="392" fill="#F1E7DE"/>
+  <path d="M1066 176 V252 L1080 238 L1094 252 V176 Z" fill="#1B1613"/>
+
+  <!-- 左頁：炒鍋 -->
+  <path d="M332 330 q-14 -15 0 -30 t0 -30 M392 320 q-14 -15 0 -30 t0 -30 M452 330 q-14 -15 0 -30 t0 -30" fill="none" stroke="#8A7D73" stroke-width="5" stroke-linecap="round"/>
+  <path d="M276 402 C280 356 330 334 368 348 C366 384 322 408 276 402 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M286 396 Q324 372 360 354 M310 380 L306 364 M332 368 L332 352" fill="none" stroke="#8A7D73" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M424 402 C430 360 478 344 514 364 C502 394 462 408 424 402 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M432 398 Q470 378 506 366 M458 386 L456 370 M480 376 L484 362" fill="none" stroke="#8A7D73" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M346 404 C340 352 384 318 430 330 C438 374 400 404 346 404 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M356 396 Q392 366 424 336 M376 376 L370 356 M398 356 L396 338 M388 368 L406 372" fill="none" stroke="#8A7D73" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M250 398 H534 C534 458 474 498 392 498 C310 498 250 458 250 398 Z" fill="#1B1613"/>
+  <rect x="528" y="406" width="86" height="18" rx="9" fill="#1B1613"/>
+  <path d="M344 562 C328 544 340 526 352 512 C354 528 366 530 368 518 C382 534 386 550 374 562 Z" fill="url(#og)"/>
+  <path d="M380 566 C362 544 376 522 392 506 C394 526 406 528 410 514 C426 534 428 552 414 566 Z" fill="url(#og)"/>
+  <path d="M420 562 C406 546 416 530 428 516 C430 530 442 532 444 520 C456 536 458 550 446 562 Z" fill="url(#og)"/>
+
+  <!-- 右頁：三個步驟 -->
+  <circle cx="716" cy="270" r="40" fill="#FFE5D4"/>
+  <path d="M704 294 C690 280 696 262 708 248 C710 262 720 264 722 254 C736 268 738 284 728 294 Z" fill="#F6630F"/>
+  <text x="780" y="286" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">先熱鍋</text>
+  <rect x="700" y="325" width="400" height="3" rx="1.5" fill="#F1E7DE"/>
+  <circle cx="716" cy="384" r="40" fill="#FFE5D4"/>
+  <path d="M716 356 C710 366 690 374 690 392 C690 406 702 412 716 412 C730 412 742 406 742 392 C742 374 722 366 716 356 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M716 372 V410 M704 384 Q702 400 708 410 M728 384 Q730 400 724 410" fill="none" stroke="#1B1613" stroke-width="3" stroke-linecap="round"/>
+  <text x="780" y="400" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">蒜頭爆香</text>
+  <rect x="700" y="439" width="400" height="3" rx="1.5" fill="#F1E7DE"/>
+  <circle cx="716" cy="498" r="40" fill="#FFE5D4"/>
+  <path d="M702 486 Q702 470 716 470 Q730 470 730 486 Z" fill="#1B1613"/>
+  <rect x="700" y="484" width="32" height="40" rx="7" fill="#FFFFFF" stroke="#1B1613" stroke-width="4"/>
+  <circle cx="710" cy="477" r="2.5" fill="#FFFFFF"/>
+  <circle cx="722" cy="477" r="2.5" fill="#FFFFFF"/>
+  <text x="780" y="514" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">照比例加鹽</text>
+
+  <!-- 標籤 -->
+  <rect x="436" y="588" width="408" height="68" rx="34" fill="#F1E7DE"/>
+  <rect x="436" y="580" width="408" height="68" rx="34" fill="#FFFFFF"/>
+  <text x="640" y="628" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">寫給 AI 的 SOP</text>
+</svg>

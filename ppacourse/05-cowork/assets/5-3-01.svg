@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">動手前，先設兩條紅線</text>
+
+  <!-- 左半：AI 動得很快，發現時已經改掉（灰調） -->
+  <rect x="72" y="180" width="500" height="470" rx="32" fill="#F1E7DE"/>
+  <!-- 人（嚇到） -->
+  <path d="M150 470 C150 420 192 400 250 400 C308 400 350 420 350 470 Z" fill="#8A7D73"/>
+  <circle cx="250" cy="346" r="46" fill="#FFE5D4"/>
+  <path d="M204 346 C200 302 230 288 254 292 C286 294 300 320 296 346 C284 326 262 318 240 322 C226 326 212 334 204 346 Z" fill="#1B1613"/>
+  <circle cx="234" cy="352" r="6" fill="#FFFFFF" stroke="#1B1613" stroke-width="4"/>
+  <circle cx="266" cy="352" r="6" fill="#FFFFFF" stroke="#1B1613" stroke-width="4"/>
+  <ellipse cx="250" cy="378" rx="7" ry="9" fill="#1B1613"/>
+  <path d="M196 300 L180 286 M190 322 L170 318 M206 282 L198 264" fill="none" stroke="#8A7D73" stroke-width="5" stroke-linecap="round"/>
+  <!-- 筆電背面 -->
+  <rect x="174" y="392" width="152" height="82" rx="10" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  <!-- 桌子 -->
+  <rect x="124" y="490" width="14" height="76" rx="4" fill="#8A7D73"/>
+  <rect x="506" y="490" width="14" height="76" rx="4" fill="#8A7D73"/>
+  <rect x="96" y="478" width="452" height="20" rx="8" fill="#8A7D73"/>
+  <rect x="96" y="468" width="452" height="20" rx="8" fill="#FFFFFF"/>
+  <!-- 資料夾裡的檔案飛快被改掉 -->
+  <path d="M372 404 a10 10 0 0 1 10 -10 H410 l10 12 H512 a10 10 0 0 1 10 10 V458 a10 10 0 0 1 -10 10 H382 a10 10 0 0 1 -10 -10 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M372 426 H522" stroke="#8A7D73" stroke-width="4"/>
+  <path d="M362 340 L388 330 M356 300 L392 286 M384 236 L418 222" stroke="#8A7D73" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 10"/>
+  <g transform="rotate(-14 430 338)">
+    <path d="M404 304 H440 L456 320 V372 H404 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="414" y="336" width="30" height="8" rx="4" fill="#F1E7DE"/>
+  </g>
+  <g transform="rotate(10 480 290)">
+    <path d="M454 256 H490 L506 272 V324 H454 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="464" y="288" width="30" height="8" rx="4" fill="#F1E7DE"/>
+  </g>
+  <g transform="rotate(-8 470 222)">
+    <path d="M444 196 H480 L496 212 V250 H444 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+  <circle cx="512" cy="258" r="20" fill="#1B1613" stroke="#F1E7DE" stroke-width="4"/>
+  <path d="M505 251 L519 265 M519 251 L505 265" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <text x="322" y="618" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">發現時已經改掉</text>
+
+  <!-- 中間箭頭 -->
+  <ellipse cx="640" cy="476" rx="34" ry="7" fill="#1B1613" opacity="0.08"/>
+  <circle cx="640" cy="424" r="42" fill="#B3470B"/>
+  <circle cx="640" cy="415" r="42" fill="url(#og)"/>
+  <path d="M618 415 H650" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  <path d="M645 401 L663 415 L645 429 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 右半：兩條紅線（橘調） -->
+  <rect x="708" y="180" width="500" height="470" rx="32" fill="#FFE5D4"/>
+  <!-- 紅線一：權限放太大 -->
+  <rect x="740" y="218" width="436" height="180" rx="24" fill="#F1E7DE"/>
+  <rect x="740" y="212" width="436" height="180" rx="24" fill="#FFFFFF"/>
+  <path d="M764 212 H840 V392 H764 a24 24 0 0 1 -24 -24 V236 a24 24 0 0 1 24 -24 Z" fill="url(#og)"/>
+  <circle cx="776" cy="302" r="16" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+  <path d="M792 302 H822 M812 302 V314 M822 302 V312" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="868" y="286" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">權限放太大</text>
+  <path d="M868 328 a6 6 0 0 1 6 -6 H890 l6 7 H914 a6 6 0 0 1 6 6 V356 a6 6 0 0 1 -6 6 H874 a6 6 0 0 1 -6 -6 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M940 328 a6 6 0 0 1 6 -6 H962 l6 7 H986 a6 6 0 0 1 6 6 V356 a6 6 0 0 1 -6 6 H946 a6 6 0 0 1 -6 -6 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M1012 328 a6 6 0 0 1 6 -6 H1034 l6 7 H1058 a6 6 0 0 1 6 6 V356 a6 6 0 0 1 -6 6 H1018 a6 6 0 0 1 -6 -6 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <!-- 紅線二：不可逆的動作 -->
+  <rect x="740" y="436" width="436" height="180" rx="24" fill="#F1E7DE"/>
+  <rect x="740" y="430" width="436" height="180" rx="24" fill="#FFFFFF"/>
+  <path d="M764 430 H840 V610 H764 a24 24 0 0 1 -24 -24 V454 a24 24 0 0 1 24 -24 Z" fill="url(#og)"/>
+  <path d="M774 510 H797 a13 13 0 0 1 0 26 H784" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M784 500 L774 510 L784 520" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="790" cy="520" r="34" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+  <path d="M766 544 L814 496" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <text x="868" y="504" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">不可逆的動作</text>
+  <path d="M874 546 H914 M880 546 L884 584 H904 L908 546 M886 546 V538 H902 V546" fill="none" stroke="#1B1613" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M944 540 H970 L984 554 V584 H944 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M952 570 L976 546" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
+  <path d="M1012 562 H1052" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+  <path d="M1042 550 L1056 562 L1042 574" fill="none" stroke="#1B1613" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">幫 AI 設一個鬧鐘</text>
+
+  <!-- 底層：Connector（第二章） -->
+  <ellipse cx="380" cy="664" rx="300" ry="14" fill="#1B1613" opacity="0.08"/>
+  <path d="M100 510 L380 586 L380 646 L100 570 Z" fill="#F1E7DE" stroke="#F1E7DE" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M380 586 L660 510 L660 570 L380 646 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M100 510 L380 434 L660 510 L380 586 Z" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- 中層：Skill（第四章） -->
+  <path d="M100 430 L380 506 L380 566 L100 490 Z" fill="#F1E7DE" stroke="#F1E7DE" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M380 506 L660 430 L660 490 L380 566 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M100 430 L380 354 L660 430 L380 506 Z" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- 最上面：鬧鐘 -->
+  <ellipse cx="380" cy="436" rx="104" ry="14" fill="#1B1613" opacity="0.1"/>
+  <path d="M330 378 L308 434 M430 378 L452 434" stroke="#1B1613" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="310" cy="230" r="34" fill="#1B1613"/>
+  <circle cx="450" cy="230" r="34" fill="#1B1613"/>
+  <rect x="369" y="174" width="22" height="30" rx="7" fill="#1B1613"/>
+  <path d="M262 196 L244 178 M252 232 L228 230 M498 196 L516 178 M508 232 L532 230" stroke="#F6630F" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="380" cy="312" r="102" fill="#B3470B"/>
+  <circle cx="380" cy="300" r="102" fill="url(#og)"/>
+  <path d="M300 252 A90 90 0 0 1 348 214" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.45"/>
+  <circle cx="380" cy="300" r="76" fill="#FFFFFF"/>
+  <path d="M380 234 V248 M446 300 H432 M380 366 V352 M314 300 H328" stroke="#1B1613" stroke-width="6" stroke-linecap="round"/>
+  <path d="M380 300 L346 320 M380 300 V250" stroke="#1B1613" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="380" cy="300" r="10" fill="#F6630F"/>
+
+  <!-- 標籤：再加上一個時間 -->
+  <path d="M626 300 H530" stroke="#F6630F" stroke-width="9" stroke-linecap="round"/>
+  <path d="M540 284 L518 300 L540 316 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+  <text x="652" y="316" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="48" font-weight="700" fill="#1B1613">再加上一個時間</text>
+
+  <!-- 標籤：Skill -->
+  <path d="M672 460 H700" stroke="#8A7D73" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="740" cy="460" r="36" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <rect x="726" y="442" width="28" height="36" rx="4" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M733 454 H747 M733 466 H743" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
+  <text x="796" y="476" font-family="Inter, Noto Sans TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">Skill</text>
+  <rect x="1050" y="430" width="152" height="60" rx="30" fill="#F1E7DE"/>
+  <text x="1126" y="474" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">第四章</text>
+
+  <!-- 標籤：Connector -->
+  <path d="M672 552 H700" stroke="#8A7D73" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="740" cy="552" r="36" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <rect x="728" y="546" width="24" height="20" rx="5" fill="none" stroke="#1B1613" stroke-width="5"/>
+  <path d="M734 546 V536 M746 546 V536 M740 566 V574" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+  <text x="796" y="568" font-family="Inter, Noto Sans TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">連接器</text>
+  <rect x="1050" y="522" width="152" height="60" rx="30" fill="#F1E7DE"/>
+  <text x="1126" y="566" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">第二章</text>
+</svg>

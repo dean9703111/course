@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+    <clipPath id="win"><rect x="752" y="216" width="412" height="316" rx="24"/></clipPath>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">報價單，讓網頁幫你算</text>
+
+  <!-- 左半：改舊檔、拿計算機手算（灰調） -->
+  <rect x="72" y="180" width="500" height="470" rx="32" fill="#F1E7DE"/>
+  <!-- 人 -->
+  <path d="M150 470 C150 420 192 400 250 400 C308 400 350 420 350 470 Z" fill="#8A7D73"/>
+  <circle cx="250" cy="346" r="46" fill="#FFE5D4"/>
+  <path d="M204 346 C200 302 230 288 254 292 C286 294 300 320 296 346 C284 326 262 318 240 322 C226 326 212 334 204 346 Z" fill="#1B1613"/>
+  <circle cx="234" cy="356" r="5" fill="#1B1613"/>
+  <circle cx="266" cy="356" r="5" fill="#1B1613"/>
+  <path d="M238 380 q6 -6 12 0 q6 6 12 0" fill="none" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
+  <path d="M184 296 L170 282 M176 314 L158 308 M196 280 L192 262" fill="none" stroke="#8A7D73" stroke-width="5" stroke-linecap="round"/>
+  <!-- 舊報價單 -->
+  <g transform="rotate(-7 300 330)">
+    <rect x="300" y="226" width="150" height="196" rx="10" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+    <rect x="300" y="226" width="150" height="34" rx="10" fill="#8A7D73"/>
+    <rect x="318" y="282" width="70" height="12" rx="6" fill="#F1E7DE"/>
+    <rect x="404" y="282" width="30" height="12" rx="6" fill="#F1E7DE"/>
+    <rect x="318" y="310" width="56" height="12" rx="6" fill="#F1E7DE"/>
+    <rect x="404" y="310" width="30" height="12" rx="6" fill="#F1E7DE"/>
+    <rect x="318" y="338" width="64" height="12" rx="6" fill="#F1E7DE"/>
+    <rect x="404" y="338" width="30" height="12" rx="6" fill="#F1E7DE"/>
+    <path d="M314 316 L440 316" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- 計算機 -->
+  <rect x="404" y="312" width="122" height="168" rx="16" fill="#8A7D73"/>
+  <rect x="404" y="304" width="122" height="168" rx="16" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  <rect x="420" y="320" width="90" height="34" rx="6" fill="#F1E7DE"/>
+  <rect x="420" y="368" width="22" height="18" rx="4" fill="#8A7D73"/>
+  <rect x="454" y="368" width="22" height="18" rx="4" fill="#8A7D73"/>
+  <rect x="488" y="368" width="22" height="18" rx="4" fill="#8A7D73"/>
+  <rect x="420" y="398" width="22" height="18" rx="4" fill="#8A7D73"/>
+  <rect x="454" y="398" width="22" height="18" rx="4" fill="#8A7D73"/>
+  <rect x="488" y="398" width="22" height="18" rx="4" fill="#8A7D73"/>
+  <rect x="420" y="428" width="22" height="18" rx="4" fill="#8A7D73"/>
+  <rect x="454" y="428" width="22" height="18" rx="4" fill="#8A7D73"/>
+  <rect x="488" y="428" width="22" height="18" rx="4" fill="#F1E7DE"/>
+  <circle cx="522" cy="306" r="24" fill="#1B1613" stroke="#F1E7DE" stroke-width="4"/>
+  <path d="M522 293 V310" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="522" cy="320" r="3.5" fill="#FFFFFF"/>
+  <!-- 桌子 -->
+  <rect x="124" y="490" width="14" height="76" rx="4" fill="#8A7D73"/>
+  <rect x="506" y="490" width="14" height="76" rx="4" fill="#8A7D73"/>
+  <rect x="96" y="478" width="452" height="20" rx="8" fill="#8A7D73"/>
+  <rect x="96" y="468" width="452" height="20" rx="8" fill="#FFFFFF"/>
+  <text x="322" y="618" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">改舊檔再手算</text>
+
+  <!-- 中間箭頭 -->
+  <ellipse cx="640" cy="476" rx="34" ry="7" fill="#1B1613" opacity="0.08"/>
+  <circle cx="640" cy="424" r="42" fill="#B3470B"/>
+  <circle cx="640" cy="415" r="42" fill="url(#og)"/>
+  <path d="M618 415 H650" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  <path d="M645 401 L663 415 L645 429 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 右半：報價單計算機（橘調） -->
+  <rect x="708" y="180" width="500" height="470" rx="32" fill="#FFE5D4"/>
+  <ellipse cx="958" cy="556" rx="200" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="752" y="228" width="412" height="316" rx="24" fill="#F1E7DE"/>
+  <rect x="752" y="216" width="412" height="316" rx="24" fill="#FFFFFF"/>
+  <g clip-path="url(#win)">
+    <rect x="752" y="216" width="412" height="48" fill="#F1E7DE"/>
+  </g>
+  <circle cx="782" cy="240" r="8" fill="#8A7D73"/>
+  <circle cx="808" cy="240" r="8" fill="#8A7D73"/>
+  <circle cx="834" cy="240" r="8" fill="#8A7D73"/>
+  <!-- 三個項目 -->
+  <rect x="784" y="292" width="110" height="18" rx="9" fill="#F1E7DE"/>
+  <rect x="912" y="284" width="64" height="34" rx="8" fill="#FFF8F3" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="1046" y="292" width="86" height="18" rx="9" fill="#F1E7DE"/>
+  <rect x="784" y="340" width="90" height="18" rx="9" fill="#F1E7DE"/>
+  <rect x="912" y="332" width="64" height="34" rx="8" fill="#FFF8F3" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="1046" y="340" width="86" height="18" rx="9" fill="#F1E7DE"/>
+  <rect x="784" y="388" width="100" height="18" rx="9" fill="#F1E7DE"/>
+  <rect x="912" y="380" width="64" height="34" rx="8" fill="#FFF8F3" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="1046" y="388" width="86" height="18" rx="9" fill="#F1E7DE"/>
+  <!-- 自動算好的總計 -->
+  <rect x="784" y="446" width="348" height="58" rx="14" fill="#B3470B"/>
+  <rect x="784" y="438" width="348" height="58" rx="14" fill="url(#og)"/>
+  <rect x="806" y="459" width="96" height="16" rx="8" fill="#FFFFFF" opacity="0.9"/>
+  <rect x="1012" y="455" width="98" height="24" rx="12" fill="#FFFFFF"/>
+  <!-- 計算機徽章 -->
+  <circle cx="1124" cy="254" r="50" fill="#B3470B"/>
+  <circle cx="1124" cy="244" r="50" fill="url(#og)"/>
+  <path d="M1090 218 A42 42 0 0 1 1124 202" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+  <rect x="1102" y="214" width="44" height="60" rx="8" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+  <path d="M1112 230 H1136" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="1114" cy="248" r="3.5" fill="#FFFFFF"/>
+  <circle cx="1124" cy="248" r="3.5" fill="#FFFFFF"/>
+  <circle cx="1134" cy="248" r="3.5" fill="#FFFFFF"/>
+  <circle cx="1114" cy="260" r="3.5" fill="#FFFFFF"/>
+  <circle cx="1124" cy="260" r="3.5" fill="#FFFFFF"/>
+  <circle cx="1134" cy="260" r="3.5" fill="#FFFFFF"/>
+  <text x="958" y="618" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">報價單計算機</text>
+</svg>

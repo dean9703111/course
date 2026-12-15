@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">同一件事，三種交辦方式</text>
+
+  <!-- 左半：在聊天框一問一答，檔案散在電腦（灰調） -->
+  <rect x="72" y="180" width="500" height="470" rx="32" fill="#F1E7DE"/>
+  <!-- 牆上的資料夾 -->
+  <path d="M100 224 a12 12 0 0 1 12 -12 H142 l12 14 H192 a12 12 0 0 1 12 12 V292 a12 12 0 0 1 -12 12 H112 a12 12 0 0 1 -12 -12 Z" fill="#8A7D73"/>
+  <rect x="100" y="240" width="104" height="64" rx="12" fill="#FFFFFF"/>
+  <!-- 人 -->
+  <path d="M150 470 C150 420 192 400 250 400 C308 400 350 420 350 470 Z" fill="#8A7D73"/>
+  <circle cx="250" cy="346" r="46" fill="#FFE5D4"/>
+  <path d="M204 346 C200 302 230 288 254 292 C286 294 300 320 296 346 C284 326 262 318 240 322 C226 326 212 334 204 346 Z" fill="#1B1613"/>
+  <circle cx="234" cy="356" r="5" fill="#1B1613"/>
+  <circle cx="266" cy="356" r="5" fill="#1B1613"/>
+  <path d="M238 380 q6 -6 12 0 q6 6 12 0" fill="none" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
+  <!-- 筆電背面 -->
+  <rect x="174" y="392" width="152" height="82" rx="10" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  <!-- 桌子 -->
+  <rect x="124" y="490" width="14" height="76" rx="4" fill="#8A7D73"/>
+  <rect x="506" y="490" width="14" height="76" rx="4" fill="#8A7D73"/>
+  <rect x="96" y="478" width="452" height="20" rx="8" fill="#8A7D73"/>
+  <rect x="96" y="468" width="452" height="20" rx="8" fill="#FFFFFF"/>
+  <!-- 聊天框 -->
+  <path d="M400 206 H516 a20 20 0 0 1 20 20 V278 a20 20 0 0 1 -20 20 H432 L404 324 L410 298 H400 a20 20 0 0 1 -20 -20 V226 a20 20 0 0 1 20 -20 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="402" y="234" width="112" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="402" y="258" width="78" height="12" rx="6" fill="#F1E7DE"/>
+  <!-- 散在桌上的檔案 -->
+  <g transform="rotate(-10 412 416)">
+    <path d="M374 366 H428 L452 390 V466 H374 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M428 366 V390 H452" fill="none" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="388" y="408" width="48" height="10" rx="5" fill="#F1E7DE"/>
+    <rect x="388" y="428" width="36" height="10" rx="5" fill="#F1E7DE"/>
+  </g>
+  <g transform="rotate(9 496 410)">
+    <path d="M458 360 H512 L536 384 V460 H458 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M512 360 V384 H536" fill="none" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="472" y="402" width="20" height="16" rx="3" fill="#F1E7DE"/>
+    <rect x="498" y="402" width="20" height="16" rx="3" fill="#F1E7DE"/>
+    <rect x="472" y="426" width="20" height="16" rx="3" fill="#F1E7DE"/>
+    <rect x="498" y="426" width="20" height="16" rx="3" fill="#8A7D73"/>
+  </g>
+  <g transform="rotate(-3 440 446)">
+    <path d="M404 412 H458 L482 436 V470 H404 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M458 412 V436 H482" fill="none" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+  <text x="322" y="618" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">檔案散在電腦裡</text>
+
+  <!-- 中間箭頭 -->
+  <ellipse cx="640" cy="476" rx="34" ry="7" fill="#1B1613" opacity="0.08"/>
+  <circle cx="640" cy="424" r="42" fill="#B3470B"/>
+  <circle cx="640" cy="415" r="42" fill="url(#og)"/>
+  <path d="M618 415 H650" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  <path d="M645 401 L663 415 L645 429 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 右半：同一件事，三種交辦方式（橘調） -->
+  <rect x="708" y="180" width="500" height="470" rx="32" fill="#FFE5D4"/>
+  <!-- 同一件事 -->
+  <rect x="768" y="212" width="384" height="80" rx="40" fill="#FFFFFF"/>
+  <path d="M806 230 H836 L850 244 V276 H806 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M836 230 V244 H850" fill="none" stroke="#1B1613" stroke-width="4" stroke-linejoin="round"/>
+  <text x="874" y="266" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">報價超出預算</text>
+  <!-- 方式一：聊天問答 -->
+  <rect x="740" y="332" width="436" height="76" rx="20" fill="#F1E7DE"/>
+  <rect x="740" y="326" width="436" height="76" rx="20" fill="#FFFFFF"/>
+  <path d="M760 326 H816 V402 H760 a20 20 0 0 1 -20 -20 V346 a20 20 0 0 1 20 -20 Z" fill="url(#og)"/>
+  <path d="M766 346 H790 a6 6 0 0 1 6 6 V368 a6 6 0 0 1 -6 6 H778 L768 384 L770 374 H766 a6 6 0 0 1 -6 -6 V352 a6 6 0 0 1 6 -6 Z" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+  <text x="840" y="378" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">聊天問答</text>
+  <!-- 方式二：整件交辦 -->
+  <rect x="740" y="428" width="436" height="76" rx="20" fill="#F1E7DE"/>
+  <rect x="740" y="422" width="436" height="76" rx="20" fill="#FFFFFF"/>
+  <path d="M760 422 H816 V498 H760 a20 20 0 0 1 -20 -20 V442 a20 20 0 0 1 20 -20 Z" fill="url(#og)"/>
+  <rect x="766" y="442" width="24" height="36" rx="4" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+  <path d="M772 460 L777 465 L785 455" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="840" y="474" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">整件交辦</text>
+  <!-- 方式三：走進資料夾 -->
+  <rect x="740" y="524" width="436" height="76" rx="20" fill="#F1E7DE"/>
+  <rect x="740" y="518" width="436" height="76" rx="20" fill="#FFFFFF"/>
+  <path d="M760 518 H816 V594 H760 a20 20 0 0 1 -20 -20 V538 a20 20 0 0 1 20 -20 Z" fill="url(#og)"/>
+  <path d="M760 548 V544 a4 4 0 0 1 4 -4 H774 l5 6 H792 a4 4 0 0 1 4 4 V570 a4 4 0 0 1 -4 4 H764 a4 4 0 0 1 -4 -4 Z" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+  <text x="840" y="570" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">走進資料夾</text>
+</svg>

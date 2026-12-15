@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">雲端資料直接讓 AI 讀</text>
+
+  <!-- 左半：下載再上傳（灰調） -->
+  <rect x="72" y="180" width="500" height="470" rx="32" fill="#F1E7DE"/>
+  <!-- 雲端 -->
+  <path d="M-35 42 A26 26 0 0 1 -36 -10 A34 34 0 0 1 32 -14 A28 28 0 1 1 33 42 Z" transform="translate(190 256)" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  <!-- 下載 -->
+  <path d="M190 312 V352" stroke="#8A7D73" stroke-width="6" stroke-linecap="round" stroke-dasharray="12 12"/>
+  <path d="M-12 -10 L8 0 L-12 10 Z" transform="translate(190 362) rotate(90)" fill="#8A7D73"/>
+  <path d="M150 384 a8 8 0 0 1 8 -8 H206 L230 400 V472 a8 8 0 0 1 -8 8 H158 a8 8 0 0 1 -8 -8 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M170 418 H210 M170 438 H210 M170 458 H196" stroke="#8A7D73" stroke-width="4" stroke-linecap="round"/>
+  <!-- 上傳 -->
+  <path d="M246 428 H300" stroke="#8A7D73" stroke-width="6" stroke-linecap="round" stroke-dasharray="12 12"/>
+  <path d="M-12 -10 L8 0 L-12 10 Z" transform="translate(312 428) rotate(0)" fill="#8A7D73"/>
+  <!-- AI 對話裡的舊檔 -->
+  <rect x="326" y="292" width="218" height="256" rx="16" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  <path d="M478 312 H516 a8 8 0 0 1 8 8 V336 a8 8 0 0 1 -8 8 H496 L484 354 V344 H478 a8 8 0 0 1 -8 -8 V320 a8 8 0 0 1 8 -8 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M360 372 a8 8 0 0 1 8 -8 H416 L440 388 V460 a8 8 0 0 1 -8 8 H368 a8 8 0 0 1 -8 -8 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M380 406 H420 M380 426 H420 M380 446 H406" stroke="#8A7D73" stroke-width="4" stroke-linecap="round"/>
+  <g transform="rotate(-12 470 486)">
+    <rect x="414" y="458" width="112" height="56" rx="14" fill="#1B1613"/>
+    <text x="470" y="499" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="36" font-weight="700" fill="#FFFFFF">過期</text>
+  </g>
+  <text x="322" y="620" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">下載再上傳</text>
+
+  <!-- 中間箭頭 -->
+  <ellipse cx="640" cy="476" rx="34" ry="7" fill="#1B1613" opacity="0.08"/>
+  <circle cx="640" cy="424" r="42" fill="#B3470B"/>
+  <circle cx="640" cy="415" r="42" fill="url(#og)"/>
+  <path d="M618 415 H650" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  <path d="M645 401 L663 415 L645 429 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 右半：連上雲端硬碟與 Notion（橘調） -->
+  <rect x="708" y="180" width="500" height="470" rx="32" fill="#FFE5D4"/>
+  <!-- Claude -->
+  <rect x="768" y="210" width="380" height="88" rx="24" fill="#F1E7DE"/>
+  <rect x="768" y="200" width="380" height="88" rx="24" fill="#FFFFFF"/>
+  <path d="M808 220 H848 a12 12 0 0 1 12 12 V250 a12 12 0 0 1 -12 12 H828 L812 276 V262 H808 a12 12 0 0 1 -12 -12 V232 a12 12 0 0 1 12 -12 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <text x="884" y="260" font-family="Inter, Noto Sans TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">Claude</text>
+  <!-- 兩條連線 -->
+  <path d="M848 300 V368 M1068 300 V368" stroke="#F6630F" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="848" cy="334" r="16" fill="url(#og)" stroke="#FFFFFF" stroke-width="5"/>
+  <circle cx="1068" cy="334" r="16" fill="url(#og)" stroke="#FFFFFF" stroke-width="5"/>
+  <!-- 雲端硬碟 -->
+  <rect x="748" y="382" width="200" height="166" rx="24" fill="#F1E7DE"/>
+  <rect x="748" y="372" width="200" height="166" rx="24" fill="#FFFFFF"/>
+  <path d="M-35 42 A26 26 0 0 1 -36 -10 A34 34 0 0 1 32 -14 A28 28 0 1 1 33 42 Z" transform="translate(848 432) scale(0.75)" fill="#FFFFFF" stroke="#1B1613" stroke-width="6.7" stroke-linejoin="round"/>
+  <text x="848" y="512" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">雲端硬碟</text>
+  <!-- Notion -->
+  <rect x="968" y="382" width="200" height="166" rx="24" fill="#F1E7DE"/>
+  <rect x="968" y="372" width="200" height="166" rx="24" fill="#FFFFFF"/>
+  <rect x="1036" y="398" width="64" height="70" rx="8" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M1052 398 V468" stroke="#1B1613" stroke-width="5"/>
+  <path d="M1064 418 H1086 M1064 434 H1086 M1064 450 H1078" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
+  <text x="1068" y="512" text-anchor="middle" font-family="Inter, Noto Sans TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">Notion</text>
+  <text x="958" y="620" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">隨時讀最新版</text>
+</svg>

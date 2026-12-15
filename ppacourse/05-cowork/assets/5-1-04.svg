@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">AI 走進你的資料夾</text>
+
+  <!-- 左：網頁版，你把資料拿給 AI（灰調） -->
+  <rect x="72" y="264" width="356" height="336" rx="28" fill="#F1E7DE"/>
+  <text x="250" y="336" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">網頁版</text>
+  <path d="M104 404 H146 L164 422 V492 H104 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M120 420 H162 L180 438 V508 H120 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M136 436 H178 L196 454 V524 H136 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M178 436 V454 H196" fill="none" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M148 476 H182 M148 494 H172" stroke="#F1E7DE" stroke-width="5" stroke-linecap="round"/>
+  <path d="M214 466 H262" stroke="#8A7D73" stroke-width="8" stroke-linecap="round"/>
+  <path d="M260 454 L276 466 L260 478 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M310 408 H382 a18 18 0 0 1 18 18 V480 a18 18 0 0 1 -18 18 H330 L306 520 L312 498 H310 a18 18 0 0 1 -18 -18 V426 a18 18 0 0 1 18 -18 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M346 430 L352 446 L368 452 L352 458 L346 474 L340 458 L324 452 L340 446 Z" fill="#8A7D73"/>
+
+  <!-- 右：桌面版，AI 走進資料夾（主角） -->
+  <ellipse cx="840" cy="648" rx="330" ry="14" fill="#1B1613" opacity="0.08"/>
+  <!-- 資料夾背板 -->
+  <path d="M500 232 a28 28 0 0 1 28 -28 H690 a24 24 0 0 1 18 8 L736 244 H1152 a28 28 0 0 1 28 28 V604 a28 28 0 0 1 -28 28 H528 a28 28 0 0 1 -28 -28 Z" fill="#B3470B"/>
+  <!-- 資料夾裡的檔案 -->
+  <rect x="556" y="292" width="140" height="150" rx="12" fill="#F1E7DE"/>
+  <rect x="580" y="318" width="80" height="12" rx="6" fill="#FFFFFF"/>
+  <rect x="580" y="342" width="60" height="12" rx="6" fill="#FFFFFF"/>
+  <rect x="580" y="366" width="72" height="12" rx="6" fill="#FFFFFF"/>
+  <rect x="716" y="276" width="140" height="160" rx="12" fill="#FFFFFF"/>
+  <rect x="740" y="302" width="88" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="740" y="326" width="64" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="740" y="350" width="80" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="740" y="374" width="52" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="876" y="300" width="140" height="150" rx="12" fill="#F1E7DE"/>
+  <rect x="900" y="326" width="80" height="12" rx="6" fill="#FFFFFF"/>
+  <rect x="900" y="350" width="56" height="12" rx="6" fill="#FFFFFF"/>
+  <rect x="900" y="374" width="72" height="12" rx="6" fill="#FFFFFF"/>
+  <!-- AI 一份一份讀 -->
+  <path d="M590 270 C650 222 740 236 790 254 S900 262 930 280" fill="none" stroke="#1B1613" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14"/>
+  <path d="M786 174 L798 210 L834 222 L798 234 L786 270 L774 234 L738 222 L774 210 Z" fill="#1B1613" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+  <!-- 新的 Word 直接存進來 -->
+  <g transform="rotate(6 1100 330)">
+    <path d="M1036 214 H1118 L1150 246 V420 H1036 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M1118 214 V246 H1150" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="1056" y="270" width="72" height="12" rx="6" fill="#1B1613"/>
+    <rect x="1056" y="296" width="60" height="12" rx="6" fill="#F1E7DE"/>
+  </g>
+  <circle cx="1148" cy="214" r="26" fill="#1B1613" stroke="#FFFFFF" stroke-width="5"/>
+  <path d="M1148 202 V226 M1136 214 H1160" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  <!-- 資料夾前板 -->
+  <rect x="500" y="416" width="680" height="216" rx="28" fill="#B3470B"/>
+  <rect x="500" y="404" width="680" height="216" rx="28" fill="url(#og)"/>
+  <rect x="532" y="414" width="616" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <text x="840" y="530" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="48" font-weight="700" fill="#FFFFFF">桌面版：不用上傳</text>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">危險指令，直接擋下</text>
+
+  <!-- 左：AI 想執行的危險指令 -->
+  <rect x="92" y="356" width="270" height="84" rx="42" fill="#241B15"/>
+  <path d="M124 384 L140 398 L124 412" fill="none" stroke="#F6630F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="158" y="413" font-family="Inter, Noto Sans TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">rm -rf</text>
+  <circle cx="350" cy="360" r="26" fill="#1B1613" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M340 350 L360 370 M360 350 L340 370" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <path d="M378 398 H470" stroke="#8A7D73" stroke-width="8" stroke-linecap="round"/>
+  <path d="M468 386 L484 398 L468 410 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  <!-- 擋板 -->
+  <rect x="504" y="324" width="22" height="160" rx="11" fill="#B3470B"/>
+  <rect x="498" y="318" width="22" height="160" rx="11" fill="url(#og)"/>
+
+  <!-- 右：設定檔裡的禁止清單（主角） -->
+  <ellipse cx="884" cy="660" rx="320" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="560" y="186" width="648" height="456" rx="24" fill="#F1E7DE"/>
+  <rect x="560" y="176" width="648" height="456" rx="24" fill="#FFFFFF"/>
+  <path d="M560 268 V200 a24 24 0 0 1 24 -24 H1184 a24 24 0 0 1 24 24 V268 Z" fill="url(#og)"/>
+  <circle cx="616" cy="222" r="24" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+  <path d="M599 205 L633 239" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+  <text x="664" y="239" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="48" font-weight="700" fill="#FFFFFF">禁止清單</text>
+
+  <!-- 刪除 -->
+  <rect x="600" y="290" width="80" height="80" rx="18" fill="#FFE5D4"/>
+  <path d="M618 308 H662 M632 308 V300 H648 V308 M622 316 L626 354 H654 L658 316" fill="none" stroke="#1B1613" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="712" y="345" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">刪除</text>
+  <rect x="600" y="394" width="568" height="3" fill="#F1E7DE"/>
+  <!-- 最高權限 -->
+  <rect x="600" y="418" width="80" height="80" rx="18" fill="#FFE5D4"/>
+  <path d="M620 480 L614 440 L630 454 L640 432 L650 454 L666 440 L660 480 Z" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <text x="712" y="473" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">最高權限</text>
+  <rect x="600" y="522" width="568" height="3" fill="#F1E7DE"/>
+  <!-- 不可逆的 Git 操作 -->
+  <rect x="600" y="546" width="80" height="80" rx="18" fill="#FFE5D4" transform="translate(0 -4)"/>
+  <path d="M628 572 H648 a14 14 0 0 1 0 28 H626 M636 562 L626 572 L636 582" fill="none" stroke="#1B1613" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M616 610 L664 556" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+  <text x="712" y="597" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">不可逆的 Git 操作</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">三個測試，有問題就更新</text>
+
+  <!-- 循環跑道 -->
+  <path d="M260 244 H1020 A138 138 0 0 1 1020 520 H260 A138 138 0 0 1 260 244 Z" fill="none" stroke="#FFE5D4" stroke-width="34"/>
+  <path d="M260 244 H1020 A138 138 0 0 1 1020 520 H260 A138 138 0 0 1 260 244 Z" fill="none" stroke="#F6630F" stroke-width="8" stroke-dasharray="2 22" stroke-linecap="round"/>
+  <!-- 方向箭頭：上排往右、右邊往下、下排往左、左邊往上 -->
+  <path d="M488 228 L516 244 L488 260 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M768 228 L796 244 L768 260 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M1142 370 L1174 370 L1158 398 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M444 504 L416 520 L444 536 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M864 504 L836 520 L864 536 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M-12 -16 L16 0 L-12 16 Z" transform="translate(164 284) rotate(-45)" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 再測 -->
+  <rect x="68" y="362" width="108" height="58" rx="29" fill="#F1E7DE"/>
+  <rect x="68" y="354" width="108" height="58" rx="29" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <text x="122" y="397" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">再測</text>
+
+  <!-- 測試一：換一種說法 -->
+  <circle cx="360" cy="252" r="62" fill="#F1E7DE"/>
+  <circle cx="360" cy="244" r="62" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <path d="M332 212 H368 a12 12 0 0 1 12 12 V244 a12 12 0 0 1 -12 12 H346 L332 270 V256 a12 12 0 0 1 -12 -12 V224 a12 12 0 0 1 12 -12 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M358 236 H390 a12 12 0 0 1 12 12 V264 a12 12 0 0 1 -12 12 V288 L378 276 H358 a12 12 0 0 1 -12 -12 V248 a12 12 0 0 1 12 -12 Z" fill="#FFE5D4" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <text x="360" y="366" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">換一種說法</text>
+
+  <!-- 測試二：換一個時間 -->
+  <circle cx="640" cy="252" r="62" fill="#F1E7DE"/>
+  <circle cx="640" cy="244" r="62" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="610" y="216" width="60" height="58" rx="9" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M610 234 V225 a9 9 0 0 1 9 -9 H661 a9 9 0 0 1 9 9 V234 Z" fill="#1B1613"/>
+  <rect x="622" y="206" width="7" height="18" rx="3.5" fill="#1B1613"/>
+  <rect x="651" y="206" width="7" height="18" rx="3.5" fill="#1B1613"/>
+  <path d="M656 254 H628" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+  <path d="M637 245 L627 254 L637 263" fill="none" stroke="#1B1613" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="640" y="366" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">換一個時間</text>
+
+  <!-- 測試三：對照來源 -->
+  <circle cx="920" cy="252" r="62" fill="#F1E7DE"/>
+  <circle cx="920" cy="244" r="62" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="882" y="214" width="62" height="44" rx="6" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M884 218 L913 238 L942 218" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M952 276 L964 288" stroke="#1B1613" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="940" cy="264" r="17" fill="#FFE5D4" stroke="#1B1613" stroke-width="5"/>
+  <text x="920" y="366" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">對照來源</text>
+
+  <!-- 有問題就更新 Skill -->
+  <ellipse cx="640" cy="606" rx="70" ry="9" fill="#1B1613" opacity="0.08"/>
+  <circle cx="640" cy="532" r="70" fill="#B3470B"/>
+  <circle cx="640" cy="520" r="70" fill="url(#og)"/>
+  <path d="M596 492 A56 56 0 0 1 640 464" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.4"/>
+  <g transform="rotate(-45 640 520)">
+    <rect x="610" y="507" width="66" height="26" rx="4" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+    <path d="M610 507 L588 520 L610 533" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M660 507 V533" stroke="#FFFFFF" stroke-width="6"/>
+  </g>
+  <text x="640" y="662" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">更新 Skill</text>
+</svg>

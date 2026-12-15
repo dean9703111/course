@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">手機派工，回家直接看</text>
+
+  <!-- 步驟一：手機選電腦 -->
+  <ellipse cx="214" cy="606" rx="134" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="72" y="238" width="284" height="352" rx="24" fill="#F1E7DE"/>
+  <rect x="72" y="228" width="284" height="352" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="160" y="256" width="108" height="196" rx="22" fill="#1B1613"/>
+  <rect x="168" y="264" width="92" height="180" rx="15" fill="#FFFFFF"/>
+  <rect x="198" y="270" width="32" height="9" rx="4.5" fill="#1B1613"/>
+  <rect x="176" y="296" width="76" height="30" rx="10" fill="#FFE5D4"/>
+  <g transform="translate(182 300) scale(0.9)" fill="none" stroke="#1B1613" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/>
+  </g>
+  <rect x="208" y="306" width="36" height="9" rx="4.5" fill="#B3470B" opacity="0.45"/>
+  <rect x="190" y="344" width="62" height="44" rx="12" fill="url(#og)"/>
+  <rect x="200" y="356" width="40" height="7" rx="3.5" fill="#FFFFFF"/>
+  <rect x="200" y="370" width="26" height="7" rx="3.5" fill="#FFFFFF"/>
+  <text x="214" y="534" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">手機選電腦</text>
+
+  <!-- 箭頭 -->
+  <path d="M368 404 H394" stroke="#8A7D73" stroke-width="8" stroke-linecap="round"/>
+  <path d="M392 392 L408 404 L392 416 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟二：電腦自己做 -->
+  <ellipse cx="566" cy="606" rx="134" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="424" y="238" width="284" height="352" rx="24" fill="#F1E7DE"/>
+  <rect x="424" y="228" width="284" height="352" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="470" y="282" width="192" height="126" rx="12" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M452 408 H680 L688 422 a5 5 0 0 1 -4 7 H448 a5 5 0 0 1 -4 -7 Z" fill="#1B1613"/>
+  <!-- 摘要＋模板 → 簡報 -->
+  <rect x="490" y="302" width="40" height="50" rx="6" fill="#FFFFFF" stroke="#1B1613" stroke-width="4"/>
+  <path d="M499 316 H521 M499 327 H521 M499 338 H513" stroke="#1B1613" stroke-width="3" stroke-linecap="round"/>
+  <rect x="500" y="356" width="40" height="34" rx="6" fill="#F1E7DE" stroke="#1B1613" stroke-width="4"/>
+  <path d="M552 346 H574" stroke="#8A7D73" stroke-width="5" stroke-linecap="round"/>
+  <path d="M572 338 L584 346 L572 354 Z" fill="#8A7D73"/>
+  <rect x="594" y="316" width="52" height="40" rx="6" fill="#FFE5D4" stroke="#1B1613" stroke-width="4"/>
+  <rect x="602" y="325" width="24" height="6" rx="3" fill="#1B1613"/>
+  <circle cx="596" cy="384" r="5" fill="#8A7D73"/>
+  <circle cx="614" cy="384" r="5" fill="#8A7D73"/>
+  <circle cx="632" cy="384" r="5" fill="#8A7D73"/>
+  <text x="566" y="534" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">電腦自己做</text>
+
+  <!-- 箭頭 -->
+  <path d="M720 404 H746" stroke="#F6630F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M744 392 L760 404 L744 416 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟三：回家驗收（重點） -->
+  <ellipse cx="992" cy="630" rx="210" ry="14" fill="#1B1613" opacity="0.08"/>
+  <rect x="776" y="216" width="432" height="392" rx="28" fill="#B3470B"/>
+  <rect x="776" y="204" width="432" height="392" rx="28" fill="url(#og)"/>
+  <rect x="808" y="214" width="368" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <!-- 簡報 -->
+  <rect x="874" y="246" width="244" height="152" rx="14" fill="#FFE5D4"/>
+  <rect x="852" y="266" width="252" height="160" rx="14" fill="#FFFFFF"/>
+  <rect x="876" y="290" width="120" height="16" rx="8" fill="#1B1613"/>
+  <rect x="876" y="324" width="96" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="876" y="348" width="80" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="876" y="372" width="90" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="1000" y="356" width="20" height="44" rx="4" fill="#F1E7DE"/>
+  <rect x="1028" y="336" width="20" height="64" rx="4" fill="#B3470B" opacity="0.6"/>
+  <rect x="1056" y="320" width="20" height="80" rx="4" fill="#F1E7DE"/>
+  <!-- 五個檢查點 -->
+  <g fill="#FFFFFF">
+    <circle cx="880" cy="472" r="20"/><circle cx="936" cy="472" r="20"/><circle cx="992" cy="472" r="20"/><circle cx="1048" cy="472" r="20"/><circle cx="1104" cy="472" r="20"/>
+  </g>
+  <path d="M871 472 L877 478 L889 465 M927 472 L933 478 L945 465 M983 472 L989 478 L1001 465 M1039 472 L1045 478 L1057 465 M1095 472 L1101 478 L1113 465" fill="none" stroke="#F6630F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="992" y="556" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">五個檢查點驗收</text>
+</svg>

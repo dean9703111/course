@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">先看對照表，再寫進表單</text>
+
+  <!-- 步驟一：專案資料夾 -->
+  <ellipse cx="220" cy="606" rx="140" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="72" y="230" width="296" height="360" rx="24" fill="#F1E7DE"/>
+  <rect x="72" y="220" width="296" height="360" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <path d="M112 300 a10 10 0 0 1 10 -10 H176 L194 308 H318 a10 10 0 0 1 10 10 V444 a10 10 0 0 1 -10 10 H122 a10 10 0 0 1 -10 -10 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="140" y="262" width="74" height="94" rx="8" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" transform="rotate(-8 177 309)"/>
+  <rect x="222" y="258" width="74" height="94" rx="8" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" transform="rotate(7 259 305)"/>
+  <rect x="182" y="250" width="74" height="94" rx="8" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M196 276 H242 M196 294 H242 M196 312 H228" stroke="#8A7D73" stroke-width="5" stroke-linecap="round"/>
+  <path d="M112 348 H328 V444 a10 10 0 0 1 -10 10 H122 a10 10 0 0 1 -10 -10 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M190 386 H250" stroke="#F1E7DE" stroke-width="10" stroke-linecap="round"/>
+  <text x="220" y="544" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">專案資料夾</text>
+
+  <!-- 箭頭 -->
+  <path d="M384 400 H414" stroke="#F6630F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M412 388 L428 400 L412 412 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟二：對照表（主角） -->
+  <ellipse cx="640" cy="630" rx="190" ry="14" fill="#1B1613" opacity="0.08"/>
+  <rect x="440" y="208" width="400" height="400" rx="28" fill="#B3470B"/>
+  <rect x="440" y="196" width="400" height="400" rx="28" fill="url(#og)"/>
+  <rect x="472" y="206" width="336" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <rect x="472" y="232" width="336" height="256" rx="14" fill="#FFFFFF"/>
+  <path d="M472 276 V246 a14 14 0 0 1 14 -14 H794 a14 14 0 0 1 14 14 V276 Z" fill="#FFE5D4"/>
+  <rect x="488" y="249" width="52" height="10" rx="5" fill="#B3470B" opacity="0.55"/>
+  <rect x="580" y="249" width="80" height="10" rx="5" fill="#B3470B" opacity="0.55"/>
+  <rect x="718" y="249" width="64" height="10" rx="5" fill="#B3470B" opacity="0.55"/>
+  <path d="M472 329 H808 M472 382 H808 M472 435 H808" stroke="#F1E7DE" stroke-width="3"/>
+  <path d="M556 276 V488 M702 276 V488" stroke="#F1E7DE" stroke-width="3"/>
+  <!-- 第一列 -->
+  <rect x="488" y="296" width="52" height="12" rx="6" fill="#8A7D73"/>
+  <rect x="574" y="296" width="104" height="12" rx="6" fill="#1B1613"/>
+  <path d="M718 290 H732 L740 298 V316 H718 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="748" y="297" width="44" height="10" rx="5" fill="#8A7D73"/>
+  <!-- 第二列：待確認，兩個來源都列出來 -->
+  <rect x="488" y="349" width="44" height="12" rx="6" fill="#8A7D73"/>
+  <rect x="564" y="334" width="128" height="44" rx="22" fill="#FFE5D4" stroke="#B3470B" stroke-width="3"/>
+  <text x="628" y="368" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="36" font-weight="700" fill="#1B1613">待確認</text>
+  <path d="M718 343 H732 L740 351 V369 H718 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M754 343 H768 L776 351 V369 H754 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="4" stroke-linejoin="round"/>
+  <!-- 第三列 -->
+  <rect x="488" y="402" width="56" height="12" rx="6" fill="#8A7D73"/>
+  <rect x="574" y="402" width="90" height="12" rx="6" fill="#1B1613"/>
+  <path d="M718 396 H732 L740 404 V422 H718 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="748" y="403" width="38" height="10" rx="5" fill="#8A7D73"/>
+  <!-- 第四列：找不到，不要編 -->
+  <rect x="488" y="455" width="48" height="12" rx="6" fill="#8A7D73"/>
+  <rect x="564" y="439" width="128" height="44" rx="22" fill="#FFFFFF" stroke="#8A7D73" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="628" y="473" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="36" font-weight="700" fill="#1B1613">找不到</text>
+  <rect x="718" y="456" width="40" height="10" rx="5" fill="#F1E7DE"/>
+  <text x="640" y="560" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">對照表附出處</text>
+
+  <!-- 箭頭 -->
+  <path d="M856 400 H886" stroke="#8A7D73" stroke-width="8" stroke-linecap="round"/>
+  <path d="M884 388 L900 400 L884 412 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟三：確認後才寫入三份表單 -->
+  <ellipse cx="1060" cy="606" rx="140" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="912" y="230" width="296" height="360" rx="24" fill="#F1E7DE"/>
+  <rect x="912" y="220" width="296" height="360" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="1040" y="262" width="96" height="124" rx="10" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <rect x="1012" y="276" width="96" height="124" rx="10" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <rect x="984" y="290" width="96" height="124" rx="10" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M1000 312 H1062" stroke="#1B1613" stroke-width="6" stroke-linecap="round"/>
+  <rect x="1000" y="328" width="22" height="16" rx="3" fill="#F1E7DE"/>
+  <path d="M1030 336 H1064" stroke="#8A7D73" stroke-width="5" stroke-linecap="round"/>
+  <rect x="1000" y="354" width="22" height="16" rx="3" fill="#F1E7DE"/>
+  <path d="M1030 362 H1058" stroke="#8A7D73" stroke-width="5" stroke-linecap="round"/>
+  <rect x="1000" y="380" width="22" height="16" rx="3" fill="#F1E7DE"/>
+  <path d="M1030 388 H1064" stroke="#8A7D73" stroke-width="5" stroke-linecap="round"/>
+  <text x="1060" y="544" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">確認才寫入</text>
+</svg>

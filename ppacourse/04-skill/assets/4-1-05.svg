@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">三個功能，各管一件事</text>
+
+  <ellipse cx="380" cy="660" rx="290" ry="14" fill="#1B1613" opacity="0.08"/>
+
+  <!-- 底層：Connector 管資料 -->
+  <path d="M100 568 V594 L380 656 L660 594 V568 L380 630 Z" fill="#F1E7DE"/>
+  <path d="M100 568 L380 506 L660 568 L380 630 Z" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="360" y="514" width="11" height="26" rx="4" fill="#1B1613"/>
+  <rect x="389" y="514" width="11" height="26" rx="4" fill="#1B1613"/>
+  <path d="M380 590 V600 q0 12 -14 12 H306" fill="none" stroke="#1B1613" stroke-width="6" stroke-linecap="round"/>
+  <rect x="342" y="536" width="76" height="56" rx="14" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+
+  <!-- 中層：Project 管範圍 -->
+  <path d="M100 420 V446 L380 508 L660 446 V420 L380 482 Z" fill="#B3470B" opacity="0.3"/>
+  <path d="M100 420 L380 358 L660 420 L380 482 Z" fill="#FFE5D4" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M332 388 a10 10 0 0 1 10 -10 H370 l10 13 H418 a10 10 0 0 1 10 10 V448 a10 10 0 0 1 -10 10 H342 a10 10 0 0 1 -10 -10 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M332 404 H428" stroke="#1B1613" stroke-width="5"/>
+
+  <!-- 上層：Skill 管做法 -->
+  <path d="M100 272 V298 L380 360 L660 298 V272 L380 334 Z" fill="#B3470B"/>
+  <path d="M100 272 L380 210 L660 272 L380 334 Z" fill="url(#og)"/>
+  <path d="M136 266 L370 214" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.4"/>
+  <rect x="344" y="222" width="74" height="90" rx="10" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M360 222 V312" stroke="#1B1613" stroke-width="5"/>
+  <path d="M392 222 V252 L400 244 L408 252 V222" fill="#1B1613"/>
+  <path d="M372 270 H404 M372 288 H396" stroke="#F1E7DE" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- 標籤 -->
+  <path d="M676 272 H708" stroke="#8A7D73" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
+  <path d="M676 420 H708" stroke="#8A7D73" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
+  <path d="M676 568 H708" stroke="#8A7D73" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
+  <text x="728" y="288" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="46" font-weight="700" fill="#1B1613">Skill 管做法</text>
+  <text x="728" y="436" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="46" font-weight="700" fill="#1B1613">專案管範圍</text>
+  <text x="728" y="584" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="46" font-weight="700" fill="#1B1613">連接器管資料</text>
+</svg>

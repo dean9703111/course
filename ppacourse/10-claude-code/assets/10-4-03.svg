@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">同一份 Skill 換工具照樣用</text>
+
+  <!-- 步驟一：從 Claude 下載 -->
+  <ellipse cx="232" cy="606" rx="150" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="72" y="230" width="320" height="360" rx="24" fill="#F1E7DE"/>
+  <rect x="72" y="220" width="320" height="360" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <path d="M186 248 H256 L284 276 V384 H186 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M256 248 V276 H284" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M226 262 H238 M226 286 H238 M226 310 H238" stroke="#1B1613" stroke-width="6" stroke-linecap="round"/>
+  <path d="M232 274 H244 M232 298 H244" stroke="#1B1613" stroke-width="6" stroke-linecap="round"/>
+  <rect x="220" y="324" width="30" height="34" rx="6" fill="#FFE5D4" stroke="#1B1613" stroke-width="4"/>
+  <path d="M232 402 V444 M216 430 L232 446 L248 430 M196 452 V466 H268 V452" fill="none" stroke="#1B1613" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="232" y="550" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">從 Claude 下載</text>
+
+  <!-- 箭頭 -->
+  <path d="M402 400 H418" stroke="#8A7D73" stroke-width="8" stroke-linecap="round"/>
+  <path d="M416 388 L432 400 L416 412 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟二：放進共用資料夾 -->
+  <ellipse cx="610" cy="606" rx="160" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="440" y="230" width="340" height="360" rx="24" fill="#F1E7DE"/>
+  <rect x="440" y="220" width="340" height="360" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <g transform="rotate(-6 610 300)">
+    <rect x="566" y="244" width="88" height="108" rx="8" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+    <path d="M584 272 H636 M584 294 H636 M584 316 H620" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <path d="M500 330 a12 12 0 0 1 12 -12 H572 L592 338 H708 a12 12 0 0 1 12 12 V456 a12 12 0 0 1 -12 12 H512 a12 12 0 0 1 -12 -12 Z" fill="#FFE5D4" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M500 372 H720" stroke="#1B1613" stroke-width="5"/>
+  <path d="M610 392 V430 M594 416 L610 432 L626 416" fill="none" stroke="#1B1613" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="610" y="550" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">放進共用資料夾</text>
+
+  <!-- 箭頭 -->
+  <path d="M790 400 H806" stroke="#F6630F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M804 388 L820 400 L804 412 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟三：另一個工具跑出同樣四個區塊 -->
+  <ellipse cx="1018" cy="630" rx="180" ry="14" fill="#1B1613" opacity="0.08"/>
+  <rect x="828" y="208" width="380" height="400" rx="28" fill="#B3470B"/>
+  <rect x="828" y="196" width="380" height="400" rx="28" fill="url(#og)"/>
+  <rect x="860" y="206" width="316" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <rect x="884" y="232" width="268" height="262" rx="16" fill="#FFFFFF"/>
+  <text x="908" y="282" font-family="Inter, Noto Sans TC, sans-serif" font-size="36" font-weight="700" fill="#1B1613">Codex</text>
+  <rect x="908" y="304" width="40" height="30" rx="8" fill="#FFE5D4"/>
+  <rect x="962" y="312" width="166" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="908" y="350" width="40" height="30" rx="8" fill="#FFE5D4"/>
+  <rect x="962" y="358" width="136" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="908" y="396" width="40" height="30" rx="8" fill="#FFE5D4"/>
+  <rect x="962" y="404" width="166" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="908" y="442" width="40" height="30" rx="8" fill="#FFE5D4"/>
+  <rect x="962" y="450" width="116" height="14" rx="7" fill="#F1E7DE"/>
+  <circle cx="1152" cy="240" r="32" fill="#F6630F" stroke="#FFFFFF" stroke-width="6"/>
+  <path d="M1137 240 L1148 251 L1168 229" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1018" y="556" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF">同樣四個區塊</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">你的網址就是履歷</text>
+
+  <!-- 網址（主角） -->
+  <rect x="270" y="188" width="740" height="92" rx="46" fill="#B3470B"/>
+  <rect x="270" y="176" width="740" height="92" rx="46" fill="url(#og)"/>
+  <rect x="316" y="185" width="648" height="5" rx="2.5" fill="#FFFFFF" opacity="0.4"/>
+  <g transform="translate(298 193) scale(2.4)" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+  </g>
+  <text x="378" y="238" font-family="Inter, Noto Sans TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">帳號.github.io/my-page/</text>
+
+  <!-- 分到三個地方 -->
+  <path d="M640 290 V320 M232 346 V334 a14 14 0 0 1 14 -14 H1034 a14 14 0 0 1 14 14 V346 M640 320 V346" fill="none" stroke="#F6630F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 社群簡介 -->
+  <ellipse cx="232" cy="650" rx="150" ry="10" fill="#1B1613" opacity="0.08"/>
+  <rect x="72" y="376" width="320" height="256" rx="24" fill="#F1E7DE"/>
+  <rect x="72" y="366" width="320" height="256" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="96" y="388" width="272" height="50" rx="12" fill="#F1E7DE"/>
+  <circle cx="148" cy="448" r="36" fill="#FFE5D4" stroke="#FFFFFF" stroke-width="6"/>
+  <path d="M-46 0 C-50 -44 -20 -58 4 -54 C36 -52 50 -26 46 0 C34 -20 12 -28 -10 -24 C-24 -20 -38 -12 -46 0 Z" transform="translate(148 448) scale(0.74)" fill="#1B1613"/>
+  <rect x="198" y="452" width="150" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="104" y="498" width="256" height="40" rx="20" fill="#FFE5D4"/>
+  <g transform="translate(116 506) scale(1)" fill="none" stroke="#1B1613" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+  </g>
+  <rect x="152" y="512" width="180" height="12" rx="6" fill="#B3470B" opacity="0.45"/>
+  <text x="232" y="594" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">社群簡介</text>
+
+  <!-- 履歷、簽名檔 -->
+  <ellipse cx="640" cy="650" rx="150" ry="10" fill="#1B1613" opacity="0.08"/>
+  <rect x="480" y="376" width="320" height="256" rx="24" fill="#F1E7DE"/>
+  <rect x="480" y="366" width="320" height="256" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="540" y="388" width="110" height="146" rx="10" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <rect x="558" y="406" width="30" height="34" rx="5" fill="#FFE5D4"/>
+  <path d="M600 412 H632 M600 430 H624 M560 462 H632 M560 482 H632 M560 502 H612" stroke="#F1E7DE" stroke-width="7" stroke-linecap="round"/>
+  <rect x="624" y="450" width="120" height="84" rx="10" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M627 456 L684 494 L741 456" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="644" y="512" width="80" height="12" rx="6" fill="#B3470B" opacity="0.45"/>
+  <text x="640" y="594" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">履歷、簽名檔</text>
+
+  <!-- 自我介紹 -->
+  <ellipse cx="1048" cy="650" rx="150" ry="10" fill="#1B1613" opacity="0.08"/>
+  <rect x="888" y="376" width="320" height="256" rx="24" fill="#F1E7DE"/>
+  <rect x="888" y="366" width="320" height="256" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <path d="M960 392 H1136 a20 20 0 0 1 20 20 V476 a20 20 0 0 1 -20 20 H1002 L972 526 V496 H960 a20 20 0 0 1 -20 -20 V412 a20 20 0 0 1 20 -20 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <g transform="translate(964 420) scale(1.5)" fill="none" stroke="#1B1613" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+  </g>
+  <rect x="1012" y="430" width="120" height="16" rx="8" fill="#B3470B" opacity="0.45"/>
+  <rect x="1012" y="458" width="80" height="12" rx="6" fill="#F1E7DE"/>
+  <text x="1048" y="594" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">自我介紹</text>
+</svg>

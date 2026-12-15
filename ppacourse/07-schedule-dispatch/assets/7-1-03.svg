@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+    <clipPath id="ca"><circle cx="560" cy="340" r="160"/></clipPath>
+    <clipPath id="cb"><circle cx="720" cy="340" r="160"/></clipPath>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">三項都符合才排程</text>
+
+  <!-- 三個圓 -->
+  <ellipse cx="640" cy="668" rx="200" ry="12" fill="#1B1613" opacity="0.08"/>
+  <circle cx="560" cy="340" r="160" fill="#FFE5D4" fill-opacity="0.7"/>
+  <circle cx="720" cy="340" r="160" fill="#FFE5D4" fill-opacity="0.7"/>
+  <circle cx="640" cy="490" r="160" fill="#FFE5D4" fill-opacity="0.7"/>
+  <!-- 三項交集 -->
+  <g clip-path="url(#ca)">
+    <g clip-path="url(#cb)">
+      <circle cx="640" cy="490" r="160" fill="url(#og)"/>
+    </g>
+  </g>
+  <circle cx="560" cy="340" r="160" fill="none" stroke="#B3470B" stroke-width="4"/>
+  <circle cx="720" cy="340" r="160" fill="none" stroke="#B3470B" stroke-width="4"/>
+  <circle cx="640" cy="490" r="160" fill="none" stroke="#B3470B" stroke-width="4"/>
+  <path d="M612 404 L632 424 L670 384" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 高頻：重複 -->
+  <g transform="translate(450 222) scale(2.4)" fill="none" stroke="#1B1613" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>
+  </g>
+  <text x="478" y="334" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">高頻</text>
+
+  <!-- 低決策：做法一樣 -->
+  <g transform="translate(774 222) scale(2.4)" fill="none" stroke="#1B1613" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>
+  </g>
+  <text x="802" y="334" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">低決策</text>
+
+  <!-- 有固定來源：資料夾 -->
+  <g transform="translate(616 494) scale(2)" fill="none" stroke="#1B1613" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+  </g>
+  <text x="640" y="590" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">有固定來源</text>
+</svg>

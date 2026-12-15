@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">三道題，看它有沒有編</text>
+
+  <!-- 題一：資訊檢索 -->
+  <rect x="72" y="186" width="352" height="316" rx="28" fill="#F1E7DE"/>
+  <rect x="72" y="176" width="352" height="316" rx="28" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="176" y="214" width="124" height="156" rx="12" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M176 254 H300 M176 294 H300 M176 334 H300 M222 214 V370" stroke="#1B1613" stroke-width="3"/>
+  <rect x="186" y="302" width="30" height="24" rx="4" fill="#FFE5D4"/>
+  <rect x="230" y="302" width="60" height="24" rx="4" fill="#FFE5D4"/>
+  <path d="M322 346 L350 374" stroke="#1B1613" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="300" cy="324" r="34" fill="#FFFFFF" fill-opacity="0.7" stroke="#1B1613" stroke-width="7"/>
+  <text x="248" y="452" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">資訊檢索</text>
+
+  <!-- 題二：文案生成 -->
+  <rect x="464" y="186" width="352" height="316" rx="28" fill="#F1E7DE"/>
+  <rect x="464" y="176" width="352" height="316" rx="28" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="572" y="214" width="124" height="156" rx="12" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <rect x="590" y="234" width="88" height="34" rx="6" fill="#F1E7DE"/>
+  <rect x="590" y="282" width="80" height="8" rx="4" fill="#F1E7DE"/>
+  <rect x="586" y="300" width="72" height="22" rx="6" fill="#FFE5D4"/>
+  <path d="M584 311 H662" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+  <rect x="590" y="334" width="88" height="8" rx="4" fill="#F1E7DE"/>
+  <rect x="590" y="350" width="60" height="8" rx="4" fill="#F1E7DE"/>
+  <circle cx="702" cy="304" r="26" fill="#1B1613" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M702 290 V306" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="702" cy="317" r="3.5" fill="#FFFFFF"/>
+  <text x="640" y="452" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">文案生成</text>
+
+  <!-- 題三：跨資料整合 -->
+  <rect x="856" y="186" width="352" height="316" rx="28" fill="#F1E7DE"/>
+  <rect x="856" y="176" width="352" height="316" rx="28" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="912" y="216" width="56" height="70" rx="8" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M924 236 H956 M924 252 H950" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
+  <rect x="912" y="300" width="56" height="70" rx="8" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M924 320 H956 M924 336 H950" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
+  <path d="M980 252 L1010 278 M980 334 L1010 308" stroke="#8A7D73" stroke-width="6" stroke-linecap="round"/>
+  <rect x="1024" y="226" width="128" height="134" rx="12" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M1024 260 H1152 M1024 294 H1152 M1024 328 H1152 M1066 226 V360 M1108 226 V360" stroke="#1B1613" stroke-width="3"/>
+  <rect x="1032" y="267" width="28" height="20" rx="4" fill="#FFE5D4"/>
+  <rect x="1074" y="267" width="28" height="20" rx="4" fill="#FFE5D4"/>
+  <rect x="1116" y="301" width="28" height="20" rx="4" fill="#FFE5D4"/>
+  <text x="1032" y="452" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">跨資料整合</text>
+
+  <!-- 三題檢查的同三件事 -->
+  <ellipse cx="640" cy="650" rx="470" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="136" y="544" width="1008" height="88" rx="44" fill="#B3470B"/>
+  <rect x="136" y="532" width="1008" height="88" rx="44" fill="url(#og)"/>
+  <rect x="184" y="542" width="912" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <text x="640" y="591" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">對得上文件、有出處、沒自己編</text>
+</svg>

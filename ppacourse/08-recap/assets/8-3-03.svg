@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">簽核與判斷留給自己</text>
+
+  <!-- 卡一：最終簽核 -->
+  <ellipse cx="346" cy="654" rx="240" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="96" y="194" width="500" height="446" rx="28" fill="#F1E7DE"/>
+  <rect x="96" y="184" width="500" height="446" rx="28" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="124" y="212" width="444" height="236" rx="20" fill="#FFE5D4"/>
+  <rect x="216" y="282" width="260" height="100" rx="50" fill="#B3470B"/>
+  <rect x="216" y="270" width="260" height="100" rx="50" fill="url(#og)"/>
+  <rect x="256" y="278" width="180" height="5" rx="2.5" fill="#FFFFFF" opacity="0.4"/>
+  <text x="346" y="337" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="48" font-weight="900" fill="#FFFFFF">傳送</text>
+  <path d="M0 0 V46 L12 35 L21 55 L30 51 L21 31 H37 Z" transform="translate(428 340) scale(1.3)" fill="#1B1613" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
+  <text x="346" y="526" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="48" font-weight="900" fill="#1B1613">最終簽核</text>
+  <text x="346" y="590" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">按下同意的人負責</text>
+
+  <!-- 卡二：專業判斷 -->
+  <ellipse cx="934" cy="654" rx="240" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="684" y="194" width="500" height="446" rx="28" fill="#F1E7DE"/>
+  <rect x="684" y="184" width="500" height="446" rx="28" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="712" y="212" width="444" height="236" rx="20" fill="#FFE5D4"/>
+  <!-- 天秤 -->
+  <rect x="894" y="410" width="80" height="16" rx="8" fill="#1B1613"/>
+  <path d="M934 252 V412" stroke="#1B1613" stroke-width="8" stroke-linecap="round"/>
+  <path d="M836 268 H1032" stroke="#1B1613" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="934" cy="250" r="11" fill="#1B1613"/>
+  <path d="M836 270 L806 350 M836 270 L866 350 M1032 270 L1002 350 M1032 270 L1062 350" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
+  <path d="M794 348 H878 a42 26 0 0 1 -84 0 Z" fill="url(#og)" stroke="#1B1613" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M990 348 H1074 a42 26 0 0 1 -84 0 Z" fill="url(#og)" stroke="#1B1613" stroke-width="4" stroke-linejoin="round"/>
+  <text x="934" y="526" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="48" font-weight="900" fill="#1B1613">專業判斷</text>
+  <text x="934" y="590" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">看得出 AI 對不對</text>
+</svg>

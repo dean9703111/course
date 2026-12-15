@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">動手前先設三道防線</text>
+
+  <!-- 左半：習慣性按同意（灰調） -->
+  <rect x="72" y="180" width="500" height="470" rx="32" fill="#F1E7DE"/>
+  <rect x="152" y="218" width="340" height="104" rx="52" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  <text x="290" y="288" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="48" font-weight="700" fill="#1B1613">同意</text>
+  <path d="M0 0 V46 L12 35 L21 55 L30 51 L21 31 H37 Z" transform="translate(396 276) scale(1.2)" fill="#8A7D73" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M386 264 L374 250 M406 258 L410 240 M380 284 L362 286" fill="none" stroke="#8A7D73" stroke-width="5" stroke-linecap="round"/>
+  <path d="M322 340 V364" stroke="#8A7D73" stroke-width="6" stroke-linecap="round"/>
+  <path d="M310 360 L322 376 L334 360 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="3" stroke-linejoin="round"/>
+  <!-- 被刪掉的檔案 -->
+  <path d="M258 392 H354 L386 424 V552 H258 Z" fill="none" stroke="#8A7D73" stroke-width="5" stroke-dasharray="14 10" stroke-linejoin="round"/>
+  <rect x="284" y="444" width="76" height="12" rx="6" fill="#FFFFFF"/>
+  <rect x="284" y="476" width="76" height="12" rx="6" fill="#FFFFFF"/>
+  <rect x="284" y="508" width="52" height="12" rx="6" fill="#FFFFFF"/>
+  <circle cx="386" cy="400" r="32" fill="#1B1613" stroke="#FFFFFF" stroke-width="5"/>
+  <path d="M373 387 L399 413 M399 387 L373 413" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+  <text x="322" y="614" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">習慣性按同意</text>
+
+  <!-- 中間箭頭 -->
+  <ellipse cx="640" cy="476" rx="34" ry="7" fill="#1B1613" opacity="0.08"/>
+  <circle cx="640" cy="424" r="42" fill="#B3470B"/>
+  <circle cx="640" cy="415" r="42" fill="url(#og)"/>
+  <path d="M618 415 H650" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  <path d="M645 401 L663 415 L645 429 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 右半：三道防線（橘調） -->
+  <rect x="708" y="180" width="500" height="470" rx="32" fill="#FFE5D4"/>
+  <path d="M958 208 L1006 224 V258 C1006 284 986 300 958 308 C930 300 910 284 910 258 V224 Z" fill="#B3470B"/>
+  <path d="M958 200 L1006 216 V250 C1006 276 986 292 958 300 C930 292 910 276 910 250 V216 Z" fill="url(#og)"/>
+  <path d="M938 250 L952 264 L978 236" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 第一道：隱私設定 -->
+  <rect x="740" y="332" width="436" height="76" rx="20" fill="#F1E7DE"/>
+  <rect x="740" y="326" width="436" height="76" rx="20" fill="#FFFFFF"/>
+  <path d="M760 326 H816 V402 H760 a20 20 0 0 1 -20 -20 V346 a20 20 0 0 1 20 -20 Z" fill="url(#og)"/>
+  <rect x="764" y="360" width="28" height="24" rx="4" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+  <path d="M770 360 V352 a8 8 0 0 1 16 0 V360" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+  <text x="840" y="378" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">隱私設定</text>
+  <!-- 第二道：禁止清單 -->
+  <rect x="740" y="428" width="436" height="76" rx="20" fill="#F1E7DE"/>
+  <rect x="740" y="422" width="436" height="76" rx="20" fill="#FFFFFF"/>
+  <path d="M760 422 H816 V498 H760 a20 20 0 0 1 -20 -20 V442 a20 20 0 0 1 20 -20 Z" fill="url(#og)"/>
+  <circle cx="778" cy="460" r="15" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+  <path d="M767 449 L789 471" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <text x="840" y="474" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">禁止清單</text>
+  <!-- 第三道：權限模式 -->
+  <rect x="740" y="524" width="436" height="76" rx="20" fill="#F1E7DE"/>
+  <rect x="740" y="518" width="436" height="76" rx="20" fill="#FFFFFF"/>
+  <path d="M760 518 H816 V594 H760 a20 20 0 0 1 -20 -20 V538 a20 20 0 0 1 20 -20 Z" fill="url(#og)"/>
+  <path d="M762 548 H794 M762 564 H794" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="771" cy="548" r="6" fill="#FFFFFF"/>
+  <circle cx="786" cy="564" r="6" fill="#FFFFFF"/>
+  <text x="840" y="570" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">權限模式</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">四件事都要交代到</text>
+
+  <ellipse cx="652" cy="656" rx="520" ry="14" fill="#1B1613" opacity="0.08"/>
+
+  <!-- 第一塊（地基）：角色 -->
+  <path d="M1120 532 L1144 508 V616 L1120 640 Z" fill="#B3470B"/>
+  <path d="M160 532 L184 508 H1144 L1120 532 Z" fill="#FF8A3D"/>
+  <rect x="160" y="532" width="960" height="108" fill="#B3470B"/>
+  <rect x="160" y="532" width="960" height="96" fill="url(#og)"/>
+  <circle cx="370" cy="566" r="13" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+  <path d="M346 602 a24 20 0 0 1 48 0" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- 第二塊：目標 -->
+  <path d="M1060 424 L1084 400 V508 L1060 532 Z" fill="#B3470B"/>
+  <path d="M220 424 L244 400 H1084 L1060 424 Z" fill="#FF8A3D"/>
+  <rect x="220" y="424" width="840" height="108" fill="#B3470B"/>
+  <rect x="220" y="424" width="840" height="96" fill="url(#og)"/>
+  <circle cx="430" cy="472" r="24" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+  <circle cx="430" cy="472" r="9" fill="#FFFFFF"/>
+
+  <!-- 第三塊：規則 -->
+  <path d="M1000 316 L1024 292 V400 L1000 424 Z" fill="#B3470B"/>
+  <path d="M280 316 L304 292 H1024 L1000 316 Z" fill="#FF8A3D"/>
+  <rect x="280" y="316" width="720" height="108" fill="#B3470B"/>
+  <rect x="280" y="316" width="720" height="96" fill="url(#og)"/>
+  <circle cx="376" cy="346" r="4.5" fill="#FFFFFF"/>
+  <circle cx="376" cy="364" r="4.5" fill="#FFFFFF"/>
+  <circle cx="376" cy="382" r="4.5" fill="#FFFFFF"/>
+  <path d="M390 346 H420 M390 364 H420 M390 382 H410" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- 第四塊（頂端）：輸出 -->
+  <path d="M940 208 L964 184 V292 L940 316 Z" fill="#B3470B"/>
+  <path d="M340 208 L364 184 H964 L940 208 Z" fill="#FF8A3D"/>
+  <path d="M372 192 H944" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+  <rect x="340" y="208" width="600" height="108" fill="#B3470B"/>
+  <rect x="340" y="208" width="600" height="96" fill="url(#og)"/>
+  <rect x="412" y="231" width="36" height="50" rx="6" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+  <path d="M422 248 H438 M422 263 H438" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- 四段名稱與說明 -->
+  <text font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="48" font-weight="900" fill="#FFFFFF"><tspan x="418" y="598">角色</tspan><tspan dx="24" font-size="40" font-weight="700">我是誰、站在誰的立場</tspan></text>
+  <text font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="48" font-weight="900" fill="#FFFFFF"><tspan x="478" y="490">目標</tspan><tspan dx="24" font-size="40" font-weight="700">要交出什麼成果</tspan></text>
+  <text font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="48" font-weight="900" fill="#FFFFFF"><tspan x="438" y="382">規則</tspan><tspan dx="24" font-size="40" font-weight="700">去哪查、哪些不能做</tspan></text>
+  <text font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="48" font-weight="900" fill="#FFFFFF"><tspan x="478" y="274">輸出</tspan><tspan dx="24" font-size="40" font-weight="700">成品長什麼樣子</tspan></text>
+</svg>

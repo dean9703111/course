@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+    <!-- 代號標籤：橘色膠囊＋炭色暗面＋白色細亮邊 -->
+    <g id="tag">
+      <rect x="0" y="8" width="248" height="68" rx="18" fill="#B3470B"/>
+      <rect x="0" y="0" width="248" height="68" rx="18" fill="url(#og)"/>
+      <rect x="20" y="6" width="208" height="4" rx="2" fill="#FFFFFF" opacity="0.4"/>
+    </g>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">交給 AI 的是代號</text>
+
+  <!-- 左：你的電腦，編碼表留在這裡 -->
+  <rect x="72" y="172" width="396" height="476" rx="32" fill="#FFE5D4"/>
+  <text x="106" y="238" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">你的電腦</text>
+  <!-- 編碼表：代號對照真實資料 -->
+  <rect x="106" y="290" width="320" height="236" rx="16" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M106 340 V306 a16 16 0 0 1 16 -16 H410 a16 16 0 0 1 16 16 V340 Z" fill="#1B1613"/>
+  <path d="M262 340 V526 M106 402 H426 M106 464 H426" stroke="#1B1613" stroke-width="3"/>
+  <g fill="#FFE5D4">
+    <rect x="128" y="354" width="114" height="34" rx="9"/>
+    <rect x="128" y="416" width="114" height="34" rx="9"/>
+    <rect x="128" y="478" width="114" height="34" rx="9"/>
+  </g>
+  <path d="M152 360 H144 V382 H152 M218 360 H226 V382 H218 M152 422 H144 V444 H152 M218 422 H226 V444 H218 M152 484 H144 V506 H152 M218 484 H226 V506 H218" fill="none" stroke="#B3470B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#1B1613">
+    <rect x="282" y="362" width="118" height="18" rx="9"/>
+    <rect x="282" y="424" width="92" height="18" rx="9"/>
+    <rect x="282" y="486" width="106" height="18" rx="9"/>
+  </g>
+  <!-- 鎖：只留在本機 -->
+  <circle cx="424" cy="294" r="34" fill="#1B1613" stroke="#FFE5D4" stroke-width="5"/>
+  <path d="M412 292 V282 a12 12 0 0 1 24 0 V292" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <rect x="406" y="290" width="36" height="26" rx="5" fill="#FFFFFF"/>
+  <text x="266" y="602" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">編碼表</text>
+
+  <!-- 送出去、拿回來 -->
+  <path d="M492 372 H550" stroke="#8A7D73" stroke-width="8" stroke-linecap="round"/>
+  <path d="M548 360 L564 372 L548 384 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M562 484 H504" stroke="#8A7D73" stroke-width="8" stroke-linecap="round"/>
+  <path d="M506 472 L490 484 L506 496 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 右：Claude 看到的合約，只有代號 -->
+  <path d="M600 222 Q634 192 668 222 Q634 252 600 222 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="634" cy="222" r="10" fill="#1B1613"/>
+  <text x="688" y="238" font-family="Inter, Noto Sans TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">Claude</text>
+
+  <ellipse cx="890" cy="652" rx="270" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="596" y="282" width="588" height="356" rx="24" fill="#F1E7DE"/>
+  <rect x="596" y="270" width="588" height="356" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <!-- 第一行：姓名 -->
+  <use href="#tag" transform="translate(636 302)"/>
+  <rect x="916" y="328" width="228" height="18" rx="9" fill="#F1E7DE"/>
+  <!-- 第二行：手機 -->
+  <rect x="636" y="424" width="236" height="18" rx="9" fill="#F1E7DE"/>
+  <use href="#tag" transform="translate(896 398)"/>
+  <!-- 第三行：地址 -->
+  <use href="#tag" transform="translate(636 494)"/>
+  <rect x="916" y="520" width="180" height="18" rx="9" fill="#F1E7DE"/>
+  <text font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF" text-anchor="middle"><tspan x="760" y="352">王[姓名]</tspan><tspan x="1020" y="448">[手機]</tspan><tspan x="760" y="544">板橋區[地址]</tspan></text>
+</svg>

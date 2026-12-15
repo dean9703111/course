@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+    <clipPath id="w1"><rect x="548" y="186" width="660" height="212" rx="24"/></clipPath>
+    <clipPath id="w2"><rect x="548" y="432" width="660" height="212" rx="24"/></clipPath>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">一句話，在哪都同一格式</text>
+
+  <!-- work-report 手冊 -->
+  <ellipse cx="268" cy="586" rx="170" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="88" y="208" width="360" height="362" rx="28" fill="#B3470B"/>
+  <rect x="88" y="196" width="360" height="362" rx="28" fill="url(#og)"/>
+  <rect x="130" y="196" width="10" height="362" fill="#B3470B"/>
+  <rect x="164" y="208" width="190" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <path d="M388 196 V274 L402 260 L416 274 V196 Z" fill="#1B1613"/>
+  <rect x="164" y="300" width="256" height="84" rx="16" fill="#FFFFFF"/>
+  <text x="292" y="355" text-anchor="middle" font-family="Inter, Noto Sans TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">work-report</text>
+  <circle cx="180" cy="424" r="9" fill="#FFFFFF"/>
+  <rect x="200" y="417" width="170" height="14" rx="7" fill="#FFFFFF" opacity="0.85"/>
+  <circle cx="180" cy="462" r="9" fill="#FFFFFF"/>
+  <rect x="200" y="455" width="140" height="14" rx="7" fill="#FFFFFF" opacity="0.85"/>
+  <circle cx="180" cy="500" r="9" fill="#FFFFFF"/>
+  <rect x="200" y="493" width="156" height="14" rx="7" fill="#FFFFFF" opacity="0.85"/>
+  <!-- 只改這一處 -->
+  <rect x="118" y="600" width="300" height="60" rx="30" fill="#FFE5D4"/>
+  <path d="M146 644 L149 630 L171 608 L182 619 L160 641 Z" fill="none" stroke="#1B1613" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M165 614 L176 625" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
+  <text x="296" y="643" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">只改這一處</text>
+
+  <!-- 箭頭 -->
+  <path d="M462 292 H518" stroke="#F6630F" stroke-width="9" stroke-linecap="round"/>
+  <path d="M514 278 L536 292 L514 306 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M462 538 H518" stroke="#F6630F" stroke-width="9" stroke-linecap="round"/>
+  <path d="M514 524 L536 538 L514 552 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 視窗一：Project -->
+  <rect x="548" y="196" width="660" height="212" rx="24" fill="#F1E7DE"/>
+  <rect x="548" y="186" width="660" height="212" rx="24" fill="#FFFFFF"/>
+  <g clip-path="url(#w1)"><rect x="548" y="186" width="660" height="60" fill="#F1E7DE"/></g>
+  <rect x="548" y="186" width="660" height="212" rx="24" fill="none" stroke="#F1E7DE" stroke-width="3"/>
+  <circle cx="582" cy="216" r="8" fill="#8A7D73"/>
+  <circle cx="608" cy="216" r="8" fill="#8A7D73"/>
+  <circle cx="634" cy="216" r="8" fill="#8A7D73"/>
+  <text x="664" y="230" font-family="Inter, Noto Sans TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">專案</text>
+  <rect x="584" y="266" width="8" height="22" rx="4" fill="#F6630F"/>
+  <rect x="606" y="271" width="104" height="12" rx="6" fill="#1B1613"/>
+  <rect x="724" y="271" width="250" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="1078" y="267" width="96" height="20" rx="10" fill="#FFE5D4"/>
+  <rect x="584" y="296" width="8" height="22" rx="4" fill="#F6630F"/>
+  <rect x="606" y="301" width="84" height="12" rx="6" fill="#1B1613"/>
+  <rect x="724" y="301" width="210" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="1078" y="297" width="96" height="20" rx="10" fill="#FFE5D4"/>
+  <rect x="584" y="326" width="8" height="22" rx="4" fill="#F6630F"/>
+  <rect x="606" y="331" width="104" height="12" rx="6" fill="#1B1613"/>
+  <rect x="724" y="331" width="230" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="1078" y="327" width="96" height="20" rx="10" fill="#FFE5D4"/>
+  <rect x="584" y="356" width="8" height="22" rx="4" fill="#F6630F"/>
+  <rect x="606" y="361" width="104" height="12" rx="6" fill="#1B1613"/>
+  <rect x="724" y="361" width="180" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="1078" y="357" width="96" height="20" rx="10" fill="#FFE5D4"/>
+
+  <!-- 視窗二：一般對話 -->
+  <rect x="548" y="442" width="660" height="212" rx="24" fill="#F1E7DE"/>
+  <rect x="548" y="432" width="660" height="212" rx="24" fill="#FFFFFF"/>
+  <g clip-path="url(#w2)"><rect x="548" y="432" width="660" height="60" fill="#F1E7DE"/></g>
+  <rect x="548" y="432" width="660" height="212" rx="24" fill="none" stroke="#F1E7DE" stroke-width="3"/>
+  <circle cx="582" cy="462" r="8" fill="#8A7D73"/>
+  <circle cx="608" cy="462" r="8" fill="#8A7D73"/>
+  <circle cx="634" cy="462" r="8" fill="#8A7D73"/>
+  <text x="664" y="476" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">一般對話</text>
+  <rect x="584" y="512" width="8" height="22" rx="4" fill="#F6630F"/>
+  <rect x="606" y="517" width="104" height="12" rx="6" fill="#1B1613"/>
+  <rect x="724" y="517" width="250" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="1078" y="513" width="96" height="20" rx="10" fill="#FFE5D4"/>
+  <rect x="584" y="542" width="8" height="22" rx="4" fill="#F6630F"/>
+  <rect x="606" y="547" width="84" height="12" rx="6" fill="#1B1613"/>
+  <rect x="724" y="547" width="210" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="1078" y="543" width="96" height="20" rx="10" fill="#FFE5D4"/>
+  <rect x="584" y="572" width="8" height="22" rx="4" fill="#F6630F"/>
+  <rect x="606" y="577" width="104" height="12" rx="6" fill="#1B1613"/>
+  <rect x="724" y="577" width="230" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="1078" y="573" width="96" height="20" rx="10" fill="#FFE5D4"/>
+  <rect x="584" y="602" width="8" height="22" rx="4" fill="#F6630F"/>
+  <rect x="606" y="607" width="104" height="12" rx="6" fill="#1B1613"/>
+  <rect x="724" y="607" width="180" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="1078" y="603" width="96" height="20" rx="10" fill="#FFE5D4"/>
+</svg>

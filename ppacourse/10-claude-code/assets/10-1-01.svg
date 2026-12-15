@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">只是換個地方跟 AI 對話</text>
+
+  <!-- 左半：網頁版，每改一次就下載、改名、上傳（灰調） -->
+  <rect x="72" y="180" width="500" height="470" rx="32" fill="#F1E7DE"/>
+  <rect x="112" y="210" width="420" height="190" rx="16" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  <rect x="114" y="248" width="416" height="3" fill="#F1E7DE"/>
+  <circle cx="140" cy="229" r="7" fill="#8A7D73"/>
+  <circle cx="164" cy="229" r="7" fill="#8A7D73"/>
+  <circle cx="188" cy="229" r="7" fill="#8A7D73"/>
+  <rect x="330" y="268" width="176" height="40" rx="20" fill="#F1E7DE"/>
+  <rect x="138" y="324" width="150" height="56" rx="10" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  <path d="M156 338 H178 L186 346 V366 H156 Z" fill="none" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="200" y="342" width="70" height="14" rx="7" fill="#F1E7DE"/>
+  <!-- 下載 → 改名 → 上傳，再繞回來 -->
+  <circle cx="172" cy="460" r="38" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  <path d="M172 438 V466 M161 456 L172 467 L183 456 M155 470 V478 H189 V470" fill="none" stroke="#8A7D73" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="322" cy="460" r="38" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  <path d="M305 479 L308 466 L329 445 L339 455 L318 476 Z M324 450 L334 460" fill="none" stroke="#8A7D73" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="472" cy="460" r="38" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  <path d="M472 466 V440 M461 451 L472 440 L483 451 M455 470 V478 H489 V470" fill="none" stroke="#8A7D73" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M218 460 H262 M368 460 H412" stroke="#8A7D73" stroke-width="5" stroke-linecap="round"/>
+  <path d="M260 450 L274 460 L260 470 Z M410 450 L424 460 L410 470 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M472 504 C472 552 172 552 172 512" fill="none" stroke="#8A7D73" stroke-width="5" stroke-linecap="round"/>
+  <path d="M162 516 L172 500 L182 516 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="3" stroke-linejoin="round"/>
+  <text x="322" y="614" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">下載、改名、再上傳</text>
+
+  <!-- 中間箭頭 -->
+  <ellipse cx="640" cy="476" rx="34" ry="7" fill="#1B1613" opacity="0.08"/>
+  <circle cx="640" cy="424" r="42" fill="#B3470B"/>
+  <circle cx="640" cy="415" r="42" fill="url(#og)"/>
+  <path d="M618 415 H650" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  <path d="M645 401 L663 415 L645 429 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 右半：終端機裡一樣是對話（橘調） -->
+  <rect x="708" y="180" width="500" height="470" rx="32" fill="#FFE5D4"/>
+  <rect x="748" y="222" width="420" height="300" rx="20" fill="#1B1613"/>
+  <rect x="748" y="210" width="420" height="300" rx="20" fill="#241B15"/>
+  <path d="M748 254 V230 a20 20 0 0 1 20 -20 H1148 a20 20 0 0 1 20 20 V254 Z" fill="#1B1613"/>
+  <circle cx="774" cy="232" r="7" fill="#8A7D73"/>
+  <circle cx="798" cy="232" r="7" fill="#8A7D73"/>
+  <circle cx="822" cy="232" r="7" fill="#8A7D73"/>
+  <path d="M776 282 L792 296 L776 310" fill="none" stroke="#F6630F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="808" y="310" font-family="Inter, Noto Sans TC, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF">claude</text>
+  <rect x="900" y="334" width="236" height="52" rx="26" fill="#FFFFFF"/>
+  <rect x="926" y="352" width="150" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="776" y="410" width="260" height="16" rx="8" fill="#8A7D73"/>
+  <rect x="776" y="440" width="180" height="16" rx="8" fill="#8A7D73"/>
+  <rect x="970" y="434" width="16" height="28" rx="3" fill="#F6630F"/>
+  <!-- 電腦裡的資料夾，直接改好 -->
+  <path d="M1052 474 a10 10 0 0 1 10 -10 H1094 L1106 478 H1164 a10 10 0 0 1 10 10 V546 a10 10 0 0 1 -10 10 H1062 a10 10 0 0 1 -10 -10 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="1166" cy="470" r="26" fill="#F6630F" stroke="#FFFFFF" stroke-width="5"/>
+  <path d="M1154 470 L1163 479 L1179 461" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="958" y="614" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">直接改電腦裡的檔案</text>
+</svg>

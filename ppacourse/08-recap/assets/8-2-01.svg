@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">先畫好三條紅線</text>
+
+  <!-- 左半：AI 碰得到的越來越多（灰調） -->
+  <rect x="72" y="180" width="500" height="470" rx="32" fill="#F1E7DE"/>
+  <!-- 伸出去的線 -->
+  <path d="M270 430 C220 420 180 380 166 322 M322 382 V312 M374 430 C424 420 464 380 478 322" fill="none" stroke="#8A7D73" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14"/>
+  <!-- 信件 -->
+  <rect x="108" y="230" width="116" height="80" rx="9" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  <path d="M110 236 L166 276 L222 236" fill="none" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  <!-- 資料夾 -->
+  <path d="M264 224 H300 L312 238 H380 V302 H264 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M264 252 H380" stroke="#8A7D73" stroke-width="4"/>
+  <!-- 半夜的時鐘 -->
+  <circle cx="478" cy="270" r="40" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  <path d="M478 248 V270 H496" fill="none" stroke="#8A7D73" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M528 214 a20 20 0 1 0 14 30 a16 16 0 1 1 -14 -30 Z" fill="#8A7D73"/>
+  <!-- AI -->
+  <ellipse cx="322" cy="560" rx="96" ry="10" fill="#1B1613" opacity="0.08"/>
+  <rect x="252" y="490" width="140" height="64" rx="26" fill="#8A7D73"/>
+  <rect x="258" y="382" width="128" height="100" rx="30" fill="#8A7D73"/>
+  <rect x="280" y="410" width="84" height="44" rx="22" fill="#FFF8F3"/>
+  <circle cx="304" cy="432" r="8" fill="#1B1613"/>
+  <circle cx="340" cy="432" r="8" fill="#1B1613"/>
+  <!-- 風險 -->
+  <circle cx="390" cy="386" r="24" fill="#1B1613" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M390 374 V388" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="390" cy="398" r="3.5" fill="#FFFFFF"/>
+  <text x="322" y="618" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">AI 碰得到的越來越多</text>
+
+  <!-- 中間箭頭 -->
+  <ellipse cx="640" cy="476" rx="34" ry="7" fill="#1B1613" opacity="0.08"/>
+  <circle cx="640" cy="424" r="42" fill="#B3470B"/>
+  <circle cx="640" cy="415" r="42" fill="url(#og)"/>
+  <path d="M618 415 H650" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  <path d="M645 401 L663 415 L645 429 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 右半：三條紅線（橘調） -->
+  <rect x="708" y="180" width="500" height="470" rx="32" fill="#FFE5D4"/>
+  <!-- 紅線一：個資 -->
+  <rect x="748" y="230" width="420" height="84" rx="42" fill="#B3470B"/>
+  <rect x="748" y="218" width="420" height="84" rx="42" fill="url(#og)"/>
+  <rect x="790" y="224" width="336" height="5" rx="2.5" fill="#FFFFFF" opacity="0.4"/>
+  <circle cx="800" cy="260" r="30" fill="#FFFFFF"/>
+  <rect x="782" y="246" width="36" height="28" rx="5" fill="none" stroke="#1B1613" stroke-width="4"/>
+  <circle cx="793" cy="257" r="4.5" fill="#1B1613"/>
+  <path d="M786 268 q7 -7 14 0 M804 254 H813 M804 263 H811" fill="none" stroke="#1B1613" stroke-width="3.5" stroke-linecap="round"/>
+  <text x="852" y="276" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">個資</text>
+  <!-- 紅線二：關鍵決策 -->
+  <rect x="748" y="342" width="420" height="84" rx="42" fill="#B3470B"/>
+  <rect x="748" y="330" width="420" height="84" rx="42" fill="url(#og)"/>
+  <rect x="790" y="336" width="336" height="5" rx="2.5" fill="#FFFFFF" opacity="0.4"/>
+  <circle cx="800" cy="372" r="30" fill="#FFFFFF"/>
+  <g transform="translate(782 354) scale(1.5)" fill="none" stroke="#1B1613" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m14.5 12.5-8 8a2.119 2.119 0 1 1-3-3l8-8"/>
+    <path d="m16 16 6-6"/>
+    <path d="m8 8 6-6"/>
+    <path d="m9 7 8 8"/>
+    <path d="m21 11-8-8"/>
+  </g>
+  <text x="852" y="388" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">關鍵決策</text>
+  <!-- 紅線三：不可逆動作 -->
+  <rect x="748" y="454" width="420" height="84" rx="42" fill="#B3470B"/>
+  <rect x="748" y="442" width="420" height="84" rx="42" fill="url(#og)"/>
+  <rect x="790" y="448" width="336" height="5" rx="2.5" fill="#FFFFFF" opacity="0.4"/>
+  <circle cx="800" cy="484" r="30" fill="#FFFFFF"/>
+  <path d="M784 486 L816 470 L808 502 L799 490 Z M799 490 L816 470" fill="none" stroke="#1B1613" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="852" y="500" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">不可逆動作</text>
+  <text x="958" y="618" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">這三件事由人決定</text>
+</svg>

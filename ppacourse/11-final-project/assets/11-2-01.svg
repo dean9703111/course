@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+    <g id="doc" transform="scale(1.66667)" fill="none" stroke="#8A7D73" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" fill="#FFFFFF"/>
+      <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+      <path d="M16 13H8"/>
+      <path d="M16 17H8"/>
+    </g>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">改壞了也回得去</text>
+
+  <!-- 左半：一堆最終版（灰調） -->
+  <rect x="72" y="180" width="500" height="470" rx="32" fill="#F1E7DE"/>
+  <g transform="rotate(-2 322 246)">
+    <rect x="96" y="210" width="452" height="72" rx="14" fill="#FFFFFF" stroke="#8A7D73" stroke-width="3"/>
+    <use href="#doc" x="112" y="226"/>
+    <text x="166" y="260" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">提案簡報最終版</text>
+  </g>
+  <g transform="rotate(1.5 322 334)">
+    <rect x="96" y="298" width="452" height="72" rx="14" fill="#FFFFFF" stroke="#8A7D73" stroke-width="3"/>
+    <use href="#doc" x="112" y="314"/>
+    <text x="166" y="348" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">提案簡報真的最終版</text>
+  </g>
+  <g transform="rotate(-1 322 422)">
+    <rect x="96" y="386" width="452" height="72" rx="14" fill="#FFFFFF" stroke="#8A7D73" stroke-width="3"/>
+    <use href="#doc" x="112" y="402"/>
+    <text x="166" y="436" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">提案簡報最終版 v2</text>
+  </g>
+  <g transform="rotate(2 322 510)">
+    <rect x="96" y="474" width="452" height="72" rx="14" fill="#FFFFFF" stroke="#8A7D73" stroke-width="3"/>
+    <use href="#doc" x="112" y="490"/>
+    <rect x="166" y="501" width="230" height="18" rx="9" fill="#F1E7DE"/>
+  </g>
+  <circle cx="508" cy="532" r="30" fill="#8A7D73" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M499 524 a9.5 9.5 0 1 1 13.3 8.6 q-4.4 2.2 -4.4 7" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="508" cy="549" r="4" fill="#FFFFFF"/>
+  <text x="322" y="618" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">分不清哪個最新</text>
+
+  <!-- 中間箭頭 -->
+  <ellipse cx="640" cy="476" rx="34" ry="7" fill="#1B1613" opacity="0.08"/>
+  <circle cx="640" cy="424" r="42" fill="#B3470B"/>
+  <circle cx="640" cy="415" r="42" fill="url(#og)"/>
+  <path d="M618 415 H650" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  <path d="M645 401 L663 415 L645 429 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 右半：Git 存檔點（橘調） -->
+  <rect x="708" y="180" width="500" height="470" rx="32" fill="#FFE5D4"/>
+  <path d="M760 450 H1064" stroke="#B3470B" stroke-width="6" stroke-linecap="round"/>
+  <!-- 存檔點一 -->
+  <ellipse cx="790" cy="518" rx="44" ry="8" fill="#1B1613" opacity="0.08"/>
+  <circle cx="790" cy="460" r="50" fill="#B3470B"/>
+  <circle cx="790" cy="450" r="50" fill="url(#og)"/>
+  <g transform="translate(764 424) scale(2.16667)" fill="none" stroke="#FFFFFF" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+    <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/>
+    <path d="M7 3v4a1 1 0 0 0 1 1h7"/>
+  </g>
+  <!-- 存檔點二 -->
+  <ellipse cx="950" cy="518" rx="44" ry="8" fill="#1B1613" opacity="0.08"/>
+  <circle cx="950" cy="460" r="50" fill="#B3470B"/>
+  <circle cx="950" cy="450" r="50" fill="url(#og)"/>
+  <g transform="translate(924 424) scale(2.16667)" fill="none" stroke="#FFFFFF" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+    <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/>
+    <path d="M7 3v4a1 1 0 0 0 1 1h7"/>
+  </g>
+  <!-- 改壞的版本 -->
+  <rect x="1064" y="384" width="116" height="150" rx="14" fill="#F1E7DE"/>
+  <rect x="1064" y="374" width="116" height="150" rx="14" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  <rect x="1078" y="392" width="88" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="1080" y="424" width="70" height="14" rx="7" fill="#8A7D73" transform="rotate(-8 1115 431)"/>
+  <rect x="1078" y="452" width="84" height="14" rx="7" fill="#F1E7DE" transform="rotate(6 1120 459)"/>
+  <path d="M1080 496 l14 -10 l14 10 l14 -10 l14 10 l14 -10" fill="none" stroke="#8A7D73" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1172" cy="380" r="26" fill="#1B1613" stroke="#FFFFFF" stroke-width="4"/>
+  <rect x="1169" y="364" width="6" height="20" rx="3" fill="#FFFFFF"/>
+  <circle cx="1172" cy="392" r="3.5" fill="#FFFFFF"/>
+  <!-- 回到存檔點 -->
+  <path d="M1114 360 C1104 266 962 262 950 374" fill="none" stroke="#F6630F" stroke-width="9" stroke-linecap="round"/>
+  <path d="M936 370 L950 396 L964 370 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+  <text x="958" y="618" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">Git 存檔點</text>
+</svg>

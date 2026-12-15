@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">兩種格子，檢查方式不同</text>
+
+  <!-- 表單 -->
+  <ellipse cx="370" cy="664" rx="260" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="100" y="182" width="540" height="462" rx="24" fill="#F1E7DE"/>
+  <rect x="100" y="170" width="540" height="462" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="140" y="202" width="230" height="22" rx="11" fill="#1B1613"/>
+  <rect x="390" y="206" width="120" height="14" rx="7" fill="#8A7D73"/>
+  <!-- 上半：有標準答案的格子 -->
+  <rect x="140" y="252" width="150" height="56" rx="10" fill="#F1E7DE"/>
+  <rect x="304" y="252" width="296" height="56" rx="10" fill="#FFFFFF" stroke="#8A7D73" stroke-width="3"/>
+  <text x="215" y="294" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">日期</text>
+  <rect x="324" y="273" width="140" height="14" rx="7" fill="#8A7D73"/>
+  <rect x="140" y="320" width="150" height="56" rx="10" fill="#F1E7DE"/>
+  <rect x="304" y="320" width="296" height="56" rx="10" fill="#FFFFFF" stroke="#8A7D73" stroke-width="3"/>
+  <text x="215" y="362" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">金額</text>
+  <rect x="324" y="341" width="120" height="14" rx="7" fill="#8A7D73"/>
+  <rect x="140" y="388" width="150" height="56" rx="10" fill="#F1E7DE"/>
+  <rect x="304" y="388" width="296" height="56" rx="10" fill="#FFFFFF" stroke="#8A7D73" stroke-width="3"/>
+  <text x="215" y="430" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">負責人</text>
+  <rect x="324" y="409" width="100" height="14" rx="7" fill="#8A7D73"/>
+  <path d="M130 470 H610" stroke="#F1E7DE" stroke-width="4" stroke-dasharray="12 10"/>
+  <!-- 下半：自由文字 -->
+  <text x="140" y="522" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">進度說明</text>
+  <rect x="140" y="540" width="460" height="68" rx="12" fill="#FFFFFF" stroke="#8A7D73" stroke-width="3"/>
+  <path d="M162 562 H570 M162 586 H480" stroke="#F1E7DE" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- 括號 -->
+  <path d="M662 252 H682 V444 H662" fill="none" stroke="#1B1613" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M682 348 H712" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+  <path d="M662 496 H682 V608 H662" fill="none" stroke="#1B1613" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M682 552 H712" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- 有標準答案：看資料來源 -->
+  <rect x="716" y="320" width="400" height="76" rx="38" fill="#B3470B"/>
+  <rect x="716" y="310" width="400" height="76" rx="38" fill="url(#og)"/>
+  <rect x="748" y="318" width="336" height="5" rx="2.5" fill="#FFFFFF" opacity="0.4"/>
+  <path d="M752 328 H774 L784 338 V368 H752 Z" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M760 348 H776 M760 358 H772" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <text x="806" y="364" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">看資料來源</text>
+
+  <!-- 自由文字：自己讀過 -->
+  <rect x="716" y="514" width="400" height="76" rx="38" fill="#1B1613"/>
+  <path d="M746 552 Q768 528 790 552 Q768 576 746 552 Z" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="768" cy="552" r="7" fill="#FFFFFF"/>
+  <text x="806" y="568" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">自己讀過</text>
+</svg>

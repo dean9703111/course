@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">只根據筆記回答</text>
+
+  <!-- 限定的範圍 -->
+  <rect x="72" y="196" width="596" height="444" rx="32" fill="#FFE5D4" stroke="#F6630F" stroke-width="7" stroke-dasharray="26 14"/>
+  <rect x="100" y="174" width="244" height="60" rx="30" fill="#B3470B"/>
+  <rect x="100" y="166" width="244" height="60" rx="30" fill="url(#og)"/>
+  <text x="222" y="210" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF">AI 知識庫</text>
+
+  <!-- 筆記頁面 -->
+  <g fill="#F1E7DE">
+    <rect x="108" y="264" width="240" height="164" rx="20"/>
+    <rect x="388" y="264" width="240" height="164" rx="20"/>
+    <rect x="108" y="460" width="240" height="152" rx="20"/>
+    <rect x="388" y="460" width="240" height="152" rx="20"/>
+  </g>
+  <g fill="#FFFFFF">
+    <rect x="108" y="256" width="240" height="164" rx="20"/>
+    <rect x="388" y="256" width="240" height="164" rx="20"/>
+    <rect x="108" y="452" width="240" height="152" rx="20"/>
+    <rect x="388" y="452" width="240" height="152" rx="20"/>
+  </g>
+  <g fill="#1B1613">
+    <rect x="132" y="284" width="120" height="16" rx="8"/>
+    <rect x="412" y="284" width="120" height="16" rx="8"/>
+    <rect x="132" y="480" width="104" height="16" rx="8"/>
+    <rect x="412" y="480" width="112" height="16" rx="8"/>
+  </g>
+  <g fill="#F1E7DE">
+    <rect x="132" y="322" width="180" height="12" rx="6"/>
+    <rect x="132" y="348" width="150" height="12" rx="6"/>
+    <rect x="132" y="374" width="168" height="12" rx="6"/>
+    <rect x="412" y="322" width="180" height="12" rx="6"/>
+    <rect x="412" y="348" width="160" height="12" rx="6"/>
+    <rect x="412" y="374" width="140" height="12" rx="6"/>
+    <rect x="132" y="518" width="176" height="12" rx="6"/>
+    <rect x="132" y="544" width="140" height="12" rx="6"/>
+    <rect x="132" y="570" width="160" height="12" rx="6"/>
+    <rect x="412" y="518" width="170" height="12" rx="6"/>
+    <rect x="412" y="544" width="150" height="12" rx="6"/>
+    <rect x="412" y="570" width="120" height="12" rx="6"/>
+  </g>
+  <!-- 被引用的那一頁 -->
+  <path d="M582 256 V302 L596 290 L610 302 V256 Z" fill="#F6630F"/>
+  <path d="M640 344 H700" stroke="#F6630F" stroke-width="10" stroke-linecap="round"/>
+  <path d="M696 328 L718 344 L696 360 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 回答一：附出處 -->
+  <rect x="728" y="206" width="480" height="198" rx="24" fill="#F1E7DE"/>
+  <rect x="728" y="196" width="480" height="198" rx="24" fill="#FFFFFF"/>
+  <rect x="756" y="226" width="380" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="756" y="258" width="300" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="752" y="300" width="432" height="76" rx="18" fill="#FFF8F3" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="772" y="316" width="36" height="44" rx="5" fill="#FFFFFF" stroke="#1B1613" stroke-width="4"/>
+  <path d="M780 330 H800 M780 344 H794" stroke="#1B1613" stroke-width="3.5" stroke-linecap="round"/>
+  <text x="826" y="353" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">附上頁面與連結</text>
+
+  <!-- 回答二：範圍外就說查無 -->
+  <rect x="728" y="446" width="480" height="170" rx="24" fill="#F1E7DE"/>
+  <rect x="728" y="436" width="480" height="170" rx="24" fill="#FFFFFF"/>
+  <circle cx="786" cy="521" r="32" fill="#1B1613"/>
+  <path d="M776 511 a10 10 0 1 1 14 9 q-4 2 -4 8" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="786" cy="539" r="4" fill="#FFFFFF"/>
+  <text x="840" y="535" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">範圍內查無資料</text>
+</svg>

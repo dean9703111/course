@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">週報排到週五四點</text>
+
+  <!-- 左半：下班前才想起來（灰調） -->
+  <rect x="72" y="180" width="500" height="470" rx="32" fill="#F1E7DE"/>
+  <!-- 牆上的時鐘：快下班 -->
+  <circle cx="152" cy="262" r="46" fill="#FFFFFF" stroke="#8A7D73" stroke-width="5"/>
+  <path d="M152 262 L154 288 M152 262 L124 246" stroke="#8A7D73" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="152" cy="262" r="5" fill="#8A7D73"/>
+  <!-- 驚嘆泡泡 -->
+  <circle cx="404" cy="318" r="8" fill="#FFFFFF"/>
+  <circle cx="426" cy="292" r="12" fill="#FFFFFF"/>
+  <circle cx="478" cy="248" r="44" fill="#1B1613"/>
+  <path d="M478 224 V254" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="478" cy="272" r="6" fill="#FFFFFF"/>
+  <!-- 人 -->
+  <g transform="translate(72 0)">
+    <path d="M150 470 C150 420 192 400 250 400 C308 400 350 420 350 470 Z" fill="#8A7D73"/>
+    <circle cx="250" cy="346" r="46" fill="#FFE5D4"/>
+    <path d="M204 346 C200 302 230 288 254 292 C286 294 300 320 296 346 C284 326 262 318 240 322 C226 326 212 334 204 346 Z" fill="#1B1613"/>
+    <circle cx="234" cy="352" r="6" fill="#1B1613"/>
+    <circle cx="266" cy="352" r="6" fill="#1B1613"/>
+    <ellipse cx="250" cy="378" rx="8" ry="6" fill="#1B1613"/>
+    <path d="M306 318 q8 12 0 18 q-8 -6 0 -18 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="174" y="392" width="152" height="82" rx="10" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  </g>
+  <!-- 桌子 -->
+  <rect x="124" y="490" width="14" height="76" rx="4" fill="#8A7D73"/>
+  <rect x="506" y="490" width="14" height="76" rx="4" fill="#8A7D73"/>
+  <rect x="96" y="478" width="452" height="20" rx="8" fill="#8A7D73"/>
+  <rect x="96" y="468" width="452" height="20" rx="8" fill="#FFFFFF"/>
+  <text x="322" y="618" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">下班前才想起來</text>
+
+  <!-- 中間箭頭 -->
+  <ellipse cx="640" cy="476" rx="34" ry="7" fill="#1B1613" opacity="0.08"/>
+  <circle cx="640" cy="424" r="42" fill="#B3470B"/>
+  <circle cx="640" cy="415" r="42" fill="url(#og)"/>
+  <path d="M618 415 H650" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  <path d="M645 401 L663 415 L645 429 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 右半：週五 16:00 自動產出（橘調） -->
+  <rect x="708" y="180" width="500" height="470" rx="32" fill="#FFE5D4"/>
+  <!-- 週五行事曆 -->
+  <rect x="736" y="248" width="160" height="152" rx="18" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M736 304 V266 a18 18 0 0 1 18 -18 H878 a18 18 0 0 1 18 18 V304 Z" fill="url(#og)" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="770" y="234" width="10" height="26" rx="5" fill="#1B1613"/>
+  <rect x="852" y="234" width="10" height="26" rx="5" fill="#1B1613"/>
+  <text x="816" y="292" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="36" font-weight="700" fill="#FFFFFF">週五</text>
+  <text x="816" y="370" text-anchor="middle" font-family="Inter, Noto Sans TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">16:00</text>
+  <path d="M906 324 H926" stroke="#F6630F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M924 312 L940 324 L924 336 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+  <!-- 週報草稿 -->
+  <ellipse cx="1062" cy="560" rx="120" ry="9" fill="#1B1613" opacity="0.08"/>
+  <rect x="950" y="222" width="226" height="250" rx="18" fill="#F1E7DE"/>
+  <rect x="950" y="212" width="226" height="250" rx="18" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <path d="M950 262 V230 a18 18 0 0 1 18 -18 H1158 a18 18 0 0 1 18 18 V262 Z" fill="url(#og)"/>
+  <rect x="972" y="230" width="100" height="14" rx="7" fill="#FFFFFF" opacity="0.9"/>
+  <rect x="972" y="288" width="7" height="30" rx="3.5" fill="#F6630F"/>
+  <rect x="990" y="296" width="150" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="972" y="340" width="7" height="30" rx="3.5" fill="#F6630F"/>
+  <rect x="990" y="348" width="124" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="972" y="392" width="7" height="30" rx="3.5" fill="#F6630F"/>
+  <rect x="990" y="400" width="140" height="14" rx="7" fill="#F1E7DE"/>
+  <!-- Skill 標籤 -->
+  <rect x="928" y="490" width="270" height="56" rx="28" fill="#FFFFFF" stroke="#1B1613" stroke-width="4"/>
+  <text x="1063" y="529" text-anchor="middle" font-family="Inter, Noto Sans TC, sans-serif" font-size="36" font-weight="700" fill="#1B1613">work-report</text>
+  <text x="958" y="618" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">自動產出草稿</text>
+</svg>

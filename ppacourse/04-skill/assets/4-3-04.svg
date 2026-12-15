@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">描述對上了，就會觸發</text>
+
+  <!-- 新對話只說一句 -->
+  <path d="M92 352 H432 a28 28 0 0 1 28 28 V428 a28 28 0 0 1 -28 28 H120 L88 480 V452 a28 28 0 0 1 -24 -28 V380 a28 28 0 0 1 28 -28 Z" fill="#FFE5D4"/>
+  <text x="262" y="420" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">幫我寫這週的週報</text>
+
+  <!-- 箭頭 -->
+  <path d="M474 404 H504" stroke="#F6630F" stroke-width="9" stroke-linecap="round"/>
+  <path d="M500 391 L522 404 L500 417 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Skills：AI 先看名稱與描述 -->
+  <rect x="548" y="190" width="660" height="104" rx="22" fill="#F1E7DE"/>
+  <rect x="548" y="182" width="660" height="104" rx="22" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="572" y="202" width="64" height="64" rx="16" fill="#F1E7DE"/>
+  <rect x="660" y="208" width="170" height="18" rx="9" fill="#8A7D73"/>
+  <rect x="660" y="242" width="380" height="12" rx="6" fill="#F1E7DE"/>
+
+  <ellipse cx="878" cy="500" rx="300" ry="10" fill="#1B1613" opacity="0.08"/>
+  <rect x="548" y="330" width="660" height="148" rx="22" fill="#F1E7DE"/>
+  <rect x="548" y="320" width="660" height="148" rx="22" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="572" y="350" width="84" height="88" rx="18" fill="#B3470B"/>
+  <rect x="572" y="344" width="84" height="88" rx="18" fill="url(#og)"/>
+  <rect x="596" y="362" width="36" height="52" rx="5" fill="#FFFFFF"/>
+  <rect x="604" y="362" width="5" height="52" fill="#F1E7DE"/>
+  <text x="680" y="382" font-family="Inter, Noto Sans TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">work-report</text>
+  <text x="680" y="440" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">我說要寫週報、整理這週…</text>
+  <rect x="532" y="304" width="692" height="180" rx="36" fill="none" stroke="#F6630F" stroke-width="8"/>
+
+  <rect x="548" y="520" width="660" height="104" rx="22" fill="#F1E7DE"/>
+  <rect x="548" y="512" width="660" height="104" rx="22" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="572" y="532" width="64" height="64" rx="16" fill="#F1E7DE"/>
+  <rect x="660" y="538" width="140" height="18" rx="9" fill="#8A7D73"/>
+  <rect x="660" y="572" width="340" height="12" rx="6" fill="#F1E7DE"/>
+</svg>

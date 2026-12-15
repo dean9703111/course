@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">每一步只多一樣新東西</text>
+
+  <!-- 上半場：六階 -->
+  <path d="M72 648 V604 H172 V568 H272 V532 H372 V496 H472 V460 H572 V424 H672 V648 Z" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="#F1E7DE">
+    <rect x="72" y="604" width="100" height="12"/>
+    <rect x="172" y="568" width="100" height="12"/>
+    <rect x="272" y="532" width="100" height="12"/>
+    <rect x="372" y="496" width="100" height="12"/>
+    <rect x="472" y="460" width="100" height="12"/>
+    <rect x="572" y="424" width="100" height="12"/>
+  </g>
+  <!-- 下半場：兩階 -->
+  <path d="M672 648 V388 H822 V352 H972 V648 Z" fill="#FFE5D4"/>
+  <rect x="672" y="388" width="150" height="12" fill="#FF8A3D" opacity="0.5"/>
+  <rect x="822" y="352" width="150" height="12" fill="#FF8A3D" opacity="0.5"/>
+  <!-- 頂端：上線作品 -->
+  <rect x="972" y="308" width="236" height="340" fill="#B3470B"/>
+  <rect x="972" y="296" width="236" height="340" fill="url(#og)"/>
+  <rect x="972" y="296" width="236" height="6" fill="#FFFFFF" opacity="0.4"/>
+
+  <!-- 每一階的徽章 -->
+  <g fill="#F1E7DE">
+    <circle cx="122" cy="556" r="46"/>
+    <circle cx="222" cy="520" r="46"/>
+    <circle cx="322" cy="484" r="46"/>
+    <circle cx="422" cy="448" r="46"/>
+    <circle cx="522" cy="412" r="46"/>
+    <circle cx="622" cy="376" r="46"/>
+    <circle cx="747" cy="336" r="50"/>
+    <circle cx="897" cy="300" r="50"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3">
+    <circle cx="122" cy="550" r="46"/>
+    <circle cx="222" cy="514" r="46"/>
+    <circle cx="322" cy="478" r="46"/>
+    <circle cx="422" cy="442" r="46"/>
+    <circle cx="522" cy="406" r="46"/>
+    <circle cx="622" cy="370" r="46"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#FF8A3D" stroke-width="3">
+    <circle cx="747" cy="330" r="50"/>
+    <circle cx="897" cy="294" r="50"/>
+  </g>
+  <g fill="none" stroke="#1B1613" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 聊天 -->
+    <g transform="translate(94.4 522.4) scale(2.3)"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></g>
+    <!-- Connector -->
+    <g transform="translate(194.4 486.4) scale(2.3)"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></g>
+    <!-- Project -->
+    <g transform="translate(294.4 450.4) scale(2.3)"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></g>
+    <!-- Skill -->
+    <g transform="translate(394.4 414.4) scale(2.3)"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></g>
+    <!-- 交給 Claude（桌面版） -->
+    <g transform="translate(494.4 378.4) scale(2.3)"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></g>
+    <!-- 排程 -->
+    <g transform="translate(594.4 342.4) scale(2.3)"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></g>
+    <!-- Vibe Coding -->
+    <g transform="translate(718.2 301.2) scale(2.4)"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></g>
+    <!-- Claude Code -->
+    <g transform="translate(868.2 265.2) scale(2.4)"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2"/></g>
+  </g>
+
+  <!-- 站上頂端的人＋旗子 -->
+  <rect x="1146" y="160" width="9" height="136" rx="4" fill="#1B1613"/>
+  <path d="M1155 166 H1202 L1188 190 L1202 214 H1155 Z" fill="#B3470B" transform="translate(0 6)"/>
+  <path d="M1155 166 H1202 L1188 190 L1202 214 H1155 Z" fill="url(#og)"/>
+  <path d="M1034 296 V260 a26 26 0 0 1 52 0 V296 Z" fill="#1B1613"/>
+  <path d="M1042 248 L1022 204 M1078 248 L1098 204" stroke="#1B1613" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="1060" cy="212" r="24" fill="#FFE5D4"/>
+  <path d="M1036 212 C1034 188 1050 180 1062 182 C1080 184 1086 198 1084 212 C1076 200 1064 196 1052 198 C1044 200 1040 206 1036 212 Z" fill="#1B1613"/>
+
+  <!-- 兩段各一串 -->
+  <text x="72" y="214" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="900" fill="#1B1613">上半場<tspan x="72" y="276" font-size="40" font-weight="700">聊天、連接器、專案、</tspan><tspan x="72" y="330" font-size="40" font-weight="700">Skill、交給 Claude、排程</tspan></text>
+  <text x="822" y="474" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="900" fill="#1B1613">下半場<tspan x="822" y="536" font-size="40" font-weight="700">Vibe Coding</tspan><tspan x="822" y="590" font-size="40" font-weight="700">Claude Code</tspan></text>
+  <text x="1090" y="392" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">上線作品</text>
+</svg>

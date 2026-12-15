@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+    <g id="sv">
+      <circle cx="0" cy="10" r="54" fill="#B3470B"/>
+      <circle cx="0" cy="0" r="54" fill="url(#og)"/>
+      <path d="M-38 -30 A48 48 0 0 1 0 -48" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.45"/>
+      <g transform="translate(-28 -28) scale(2.33333)" fill="none" stroke="#FFFFFF" stroke-width="2.57" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+        <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/>
+        <path d="M7 3v4a1 1 0 0 0 1 1h7"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">Git 就是遊戲存檔點</text>
+
+  <!-- 地面 -->
+  <rect x="72" y="548" width="1136" height="32" rx="16" fill="#F1E7DE"/>
+  <path d="M232 556 V572 M392 556 V572 M552 556 V572 M712 556 V572 M872 556 V572 M1032 556 V572" stroke="#FFF8F3" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- 存檔點一 -->
+  <path d="M200 548 L210 520 H254 L264 548 Z" fill="#1B1613"/>
+  <use href="#sv" transform="translate(232 450)"/>
+  <!-- 存檔點二（打 Boss 前） -->
+  <ellipse cx="540" cy="548" rx="96" ry="10" fill="#1B1613" opacity="0.08"/>
+  <path d="M500 548 L512 512 H568 L580 548 Z" fill="#1B1613"/>
+  <use href="#sv" transform="translate(540 416) scale(1.45)"/>
+
+  <!-- 玩家 -->
+  <rect x="774" y="508" width="14" height="40" rx="7" fill="#1B1613"/>
+  <rect x="796" y="508" width="14" height="40" rx="7" fill="#1B1613"/>
+  <rect x="764" y="452" width="56" height="70" rx="22" fill="#8A7D73"/>
+  <path d="M818 478 L862 432" stroke="#1B1613" stroke-width="8" stroke-linecap="round"/>
+  <path d="M810 486 L826 470" stroke="#1B1613" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="792" cy="422" r="32" fill="#FFE5D4"/>
+  <path d="M760 422 a32 32 0 0 1 64 0 q-14 -12 -32 -12 q-18 0 -32 12 Z" fill="#1B1613"/>
+  <circle cx="806" cy="430" r="4.5" fill="#1B1613"/>
+
+  <!-- Boss（淡色線稿，不搶主角） -->
+  <path d="M1012 424 L992 366 L1040 404 Z" fill="#F1E7DE" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M1116 424 L1136 366 L1088 404 Z" fill="#F1E7DE" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M970 548 C962 462 999 396 1064 396 C1129 396 1166 462 1158 548 Z" fill="#F1E7DE" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M1016 444 L1048 454 M1112 444 L1080 454" stroke="#1B1613" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="1036" cy="474" r="9" fill="#1B1613"/>
+  <circle cx="1092" cy="474" r="9" fill="#1B1613"/>
+  <path d="M1026 502 H1102 L1094 524 H1034 Z" fill="#1B1613" stroke="#1B1613" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M1036 502 L1044 514 L1052 502 Z M1060 502 L1068 514 L1076 502 Z M1084 502 L1092 514 L1100 502 Z" fill="#FFFFFF"/>
+
+  <!-- 打輸了就讀檔 -->
+  <path d="M836 392 C812 250 652 236 610 322" fill="none" stroke="#F6630F" stroke-width="10" stroke-linecap="round"/>
+  <path d="M624 328 L594 320 L600 350 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+  <text x="724" y="236" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">打輸了就讀檔重來</text>
+
+  <!-- commit 就是存檔 -->
+  <rect x="176" y="604" width="420" height="66" rx="33" fill="#FFE5D4"/>
+  <text x="386" y="650" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#B3470B">存檔就是 commit</text>
+</svg>

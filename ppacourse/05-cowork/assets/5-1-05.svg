@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">兩個問題，分出三種做法</text>
+
+  <!-- 分岔線：要回覆 → 聊天問答 -->
+  <path d="M212 268 V340" fill="none" stroke="#8A7D73" stroke-width="8" stroke-linecap="round"/>
+  <path d="M199 338 L225 338 L212 358 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  <!-- 要成品 → 問題二 -->
+  <path d="M464 224 H544" fill="none" stroke="#F6630F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M542 211 L562 224 L542 237 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+  <!-- 不在 → 整件交辦 -->
+  <path d="M640 268 V276 Q640 292 624 292 H540 Q524 292 524 308 V340" fill="none" stroke="#8A7D73" stroke-width="8" stroke-linecap="round"/>
+  <path d="M511 338 L537 338 L524 358 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  <!-- 在 → 桌面版 App -->
+  <path d="M848 268 V276 Q848 292 864 292 H936 Q952 292 952 308 V340" fill="none" stroke="#F6630F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M939 338 L965 338 L952 358 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+  <text x="582" y="338" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">不在</text>
+  <text x="900" y="338" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">在</text>
+
+  <!-- 問題一 -->
+  <rect x="72" y="196" width="392" height="72" rx="36" fill="#F1E7DE"/>
+  <rect x="72" y="188" width="392" height="72" rx="36" fill="#1B1613"/>
+  <text x="268" y="238" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF">要回覆還是成品？</text>
+
+  <!-- 問題二 -->
+  <rect x="572" y="196" width="344" height="72" rx="36" fill="#F1E7DE"/>
+  <rect x="572" y="188" width="344" height="72" rx="36" fill="#1B1613"/>
+  <text x="744" y="238" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF">資料在電腦裡？</text>
+
+  <!-- 結果一：聊天問答 -->
+  <ellipse cx="212" cy="660" rx="130" ry="10" fill="#1B1613" opacity="0.08"/>
+  <rect x="72" y="374" width="280" height="272" rx="24" fill="#F1E7DE"/>
+  <rect x="72" y="364" width="280" height="272" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <path d="M156 392 H236 a16 16 0 0 1 16 16 V444 a16 16 0 0 1 -16 16 H184 L162 480 V460 H156 a16 16 0 0 1 -16 -16 V408 a16 16 0 0 1 16 -16 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M162 418 H228 M162 436 H204" stroke="#8A7D73" stroke-width="6" stroke-linecap="round"/>
+  <path d="M220 470 H268 a16 16 0 0 1 16 16 V516 a16 16 0 0 1 -16 16 V552 L248 532 H220 a16 16 0 0 1 -16 -16 V486 a16 16 0 0 1 16 -16 Z" fill="#FFE5D4" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <text x="212" y="610" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">聊天問答</text>
+
+  <!-- 結果二：整件交辦 -->
+  <ellipse cx="524" cy="660" rx="130" ry="10" fill="#1B1613" opacity="0.08"/>
+  <rect x="384" y="374" width="280" height="272" rx="24" fill="#F1E7DE"/>
+  <rect x="384" y="364" width="280" height="272" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <path d="M478 396 H544 L574 426 V546 H478 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M544 396 V426 H574" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M498 480 L518 500 L554 462" fill="none" stroke="#1B1613" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="524" y="610" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">整件交辦</text>
+
+  <!-- 結果三：桌面版 App（主角） -->
+  <ellipse cx="952" cy="664" rx="240" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="696" y="376" width="512" height="272" rx="28" fill="#B3470B"/>
+  <rect x="696" y="364" width="512" height="272" rx="28" fill="url(#og)"/>
+  <rect x="728" y="374" width="448" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <rect x="864" y="396" width="176" height="120" rx="12" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M846 516 H1058 L1070 536 H834 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M910 434 a8 8 0 0 1 8 -8 H942 l10 11 H986 a8 8 0 0 1 8 8 V486 a8 8 0 0 1 -8 8 H918 a8 8 0 0 1 -8 -8 Z" fill="#FFE5D4" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M910 452 H994" stroke="#1B1613" stroke-width="5"/>
+  <text x="952" y="610" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">桌面版 App</text>
+</svg>

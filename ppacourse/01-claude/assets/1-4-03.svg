@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">密碼外洩，也登不進去</text>
+
+  <!-- 步驟一：釣魚信騙走密碼 -->
+  <ellipse cx="228" cy="606" rx="140" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="88" y="230" width="280" height="360" rx="24" fill="#F1E7DE"/>
+  <rect x="88" y="220" width="280" height="360" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <path d="M244 236 V282 a16 16 0 0 1 -32 0 V272" fill="none" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+  <path d="M206 280 L212 270 L218 280" fill="none" stroke="#1B1613" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="164" y="300" width="128" height="88" rx="10" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M166 306 L228 348 L290 306" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="124" y="414" width="208" height="56" rx="14" fill="#FFFFFF" stroke="#8A7D73" stroke-width="3"/>
+  <g fill="#1B1613">
+    <circle cx="160" cy="442" r="9"/>
+    <circle cx="192" cy="442" r="9"/>
+    <circle cx="224" cy="442" r="9"/>
+    <circle cx="256" cy="442" r="9"/>
+    <circle cx="288" cy="442" r="9"/>
+  </g>
+  <text x="228" y="544" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">密碼被騙走</text>
+
+  <!-- 箭頭 -->
+  <path d="M384 400 H410" stroke="#8A7D73" stroke-width="8" stroke-linecap="round"/>
+  <path d="M408 388 L424 400 L408 412 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟二：手機再確認一次（主角） -->
+  <ellipse cx="640" cy="630" rx="190" ry="14" fill="#1B1613" opacity="0.08"/>
+  <rect x="440" y="208" width="400" height="400" rx="28" fill="#B3470B"/>
+  <rect x="440" y="196" width="400" height="400" rx="28" fill="url(#og)"/>
+  <rect x="472" y="206" width="336" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <rect x="574" y="244" width="132" height="240" rx="22" fill="#B3470B"/>
+  <rect x="574" y="236" width="132" height="240" rx="22" fill="#FFFFFF"/>
+  <rect x="618" y="248" width="44" height="8" rx="4" fill="#F1E7DE"/>
+  <circle cx="640" cy="348" r="38" fill="#F6630F"/>
+  <path d="M621 348 L634 361 L660 333" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="598" y="408" width="84" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="610" y="432" width="60" height="14" rx="7" fill="#F1E7DE"/>
+  <text x="640" y="552" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">手機再確認</text>
+
+  <!-- 箭頭 -->
+  <path d="M856 400 H882" stroke="#F6630F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M880 388 L896 400 L880 412 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟三：對方登不進去 -->
+  <ellipse cx="1052" cy="606" rx="140" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="912" y="230" width="280" height="360" rx="24" fill="#F1E7DE"/>
+  <rect x="912" y="220" width="280" height="360" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <path d="M1012 336 V308 a40 40 0 0 1 80 0 V336" fill="none" stroke="#1B1613" stroke-width="12" stroke-linecap="round"/>
+  <rect x="992" y="332" width="120" height="100" rx="16" fill="#1B1613"/>
+  <circle cx="1052" cy="372" r="11" fill="#FFFFFF"/>
+  <rect x="1047" y="378" width="10" height="26" rx="4" fill="#FFFFFF"/>
+  <circle cx="1112" cy="440" r="28" fill="#1B1613" stroke="#FFFFFF" stroke-width="5"/>
+  <path d="M1101 429 L1123 451 M1123 429 L1101 451" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  <text x="1052" y="544" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">登不進去</text>
+</svg>

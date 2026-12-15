@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">先手動跑順，再交給排程</text>
+
+  <!-- 步驟一：立即執行 -->
+  <ellipse cx="214" cy="606" rx="134" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="72" y="238" width="284" height="352" rx="24" fill="#F1E7DE"/>
+  <rect x="72" y="228" width="284" height="352" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="122" y="316" width="184" height="88" rx="44" fill="#FFF8F3" stroke="#1B1613" stroke-width="5"/>
+  <path d="M200 338 L232 360 L200 382 Z" fill="#1B1613" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M0 0 V46 L12 35 L21 55 L30 51 L21 31 H37 Z" transform="translate(252 380)" fill="#1B1613" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+  <text x="214" y="534" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">立即執行</text>
+
+  <!-- 箭頭 -->
+  <path d="M368 404 H394" stroke="#F6630F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M392 392 L408 404 L392 416 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟二：對照來源（重點） -->
+  <ellipse cx="640" cy="630" rx="220" ry="14" fill="#1B1613" opacity="0.08"/>
+  <rect x="420" y="216" width="440" height="392" rx="28" fill="#B3470B"/>
+  <rect x="420" y="204" width="440" height="392" rx="28" fill="url(#og)"/>
+  <rect x="452" y="214" width="376" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <!-- 早報 -->
+  <rect x="456" y="246" width="232" height="232" rx="16" fill="#FFFFFF"/>
+  <rect x="456" y="246" width="232" height="40" rx="16" fill="#F1E7DE"/>
+  <rect x="456" y="270" width="232" height="16" fill="#F1E7DE"/>
+  <rect x="478" y="310" width="112" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="604" y="306" width="62" height="24" rx="12" fill="#FFE5D4"/>
+  <rect x="478" y="362" width="96" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="604" y="358" width="62" height="24" rx="12" fill="#FFE5D4"/>
+  <rect x="478" y="414" width="120" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="604" y="410" width="62" height="24" rx="12" fill="#FFE5D4"/>
+  <!-- 放大鏡對照 -->
+  <path d="M662 352 L700 390" stroke="#1B1613" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="635" cy="318" r="40" fill="#FFE5D4" fill-opacity="0.55" stroke="#1B1613" stroke-width="7"/>
+  <path d="M676 300 Q 700 280 724 290" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 11"/>
+  <!-- 行事曆原始資料 -->
+  <rect x="730" y="252" width="104" height="104" rx="14" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M730 284 V266 a14 14 0 0 1 14 -14 H820 a14 14 0 0 1 14 14 V284 Z" fill="#1B1613"/>
+  <rect x="746" y="298" width="20" height="16" rx="3" fill="#F1E7DE"/>
+  <rect x="772" y="298" width="20" height="16" rx="3" fill="#1B1613"/>
+  <rect x="798" y="298" width="20" height="16" rx="3" fill="#F1E7DE"/>
+  <rect x="746" y="322" width="20" height="16" rx="3" fill="#F1E7DE"/>
+  <rect x="772" y="322" width="20" height="16" rx="3" fill="#F1E7DE"/>
+  <rect x="798" y="322" width="20" height="16" rx="3" fill="#F1E7DE"/>
+  <text x="640" y="552" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">對照來源驗收</text>
+
+  <!-- 箭頭 -->
+  <path d="M872 404 H898" stroke="#8A7D73" stroke-width="8" stroke-linecap="round"/>
+  <path d="M896 392 L912 404 L896 416 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟三：填空改指令 -->
+  <ellipse cx="1066" cy="606" rx="134" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="924" y="238" width="284" height="352" rx="24" fill="#F1E7DE"/>
+  <rect x="924" y="228" width="284" height="352" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="980" y="270" width="172" height="190" rx="12" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <rect x="1000" y="302" width="40" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="1048" y="296" width="80" height="24" rx="6" fill="none" stroke="#8A7D73" stroke-width="3" stroke-dasharray="7 6"/>
+  <rect x="1000" y="346" width="64" height="24" rx="6" fill="none" stroke="#8A7D73" stroke-width="3" stroke-dasharray="7 6"/>
+  <rect x="1074" y="352" width="54" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="1000" y="402" width="40" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="1048" y="396" width="80" height="24" rx="6" fill="none" stroke="#8A7D73" stroke-width="3" stroke-dasharray="7 6"/>
+  <text x="1066" y="534" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">填空改指令</text>
+</svg>

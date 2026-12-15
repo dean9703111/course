@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">功能一層層疊上去</text>
+
+  <ellipse cx="400" cy="672" rx="250" ry="14" fill="#1B1613" opacity="0.08"/>
+  <!-- 第一層：Connector -->
+  <path d="M180 580 L400 640 L400 664 L180 604 Z" fill="#F1E7DE" stroke="#F1E7DE" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M400 640 L620 580 L620 604 L400 664 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M180 580 L400 520 L620 580 L400 640 Z" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3" stroke-linejoin="round"/>
+  <!-- 第二層：Project -->
+  <path d="M180 492 L400 552 L400 576 L180 516 Z" fill="#F1E7DE" stroke="#F1E7DE" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M400 552 L620 492 L620 516 L400 576 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M180 492 L400 432 L620 492 L400 552 Z" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3" stroke-linejoin="round"/>
+  <!-- 第三層：Skill -->
+  <path d="M180 404 L400 464 L400 488 L180 428 Z" fill="#F1E7DE" stroke="#F1E7DE" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M400 464 L620 404 L620 428 L400 488 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M180 404 L400 344 L620 404 L400 464 Z" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3" stroke-linejoin="round"/>
+  <!-- 第四層：排程，最後才放上去 -->
+  <path d="M180 240 L400 300 L400 324 L180 264 Z" fill="#B3470B" stroke="#B3470B" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M400 300 L620 240 L620 264 L400 324 Z" fill="#B3470B" stroke="#B3470B" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M180 240 L400 180 L620 240 L400 300 Z" fill="url(#og)" stroke="#F6630F" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M206 238 L398 186" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.4"/>
+  <!-- 往下放 -->
+  <path d="M120 236 V300" stroke="#F6630F" stroke-width="9" stroke-linecap="round"/>
+  <path d="M106 296 L120 316 L134 296 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 標籤 -->
+  <path d="M640 240 H684 M640 404 H684 M640 492 H684 M640 580 H684" stroke="#8A7D73" stroke-width="4" stroke-linecap="round"/>
+  <!-- 排程 -->
+  <circle cx="732" cy="240" r="36" fill="url(#og)"/>
+  <circle cx="732" cy="240" r="18" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+  <path d="M732 230 V240 H741" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="788" y="254" font-family="Inter, Noto Sans TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">排程　時間到自己做</text>
+  <!-- Skill -->
+  <circle cx="732" cy="404" r="36" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <rect x="718" y="386" width="28" height="36" rx="4" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M725 398 H739 M725 410 H735" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
+  <text x="788" y="418" font-family="Inter, Noto Sans TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">Skill　固定做法</text>
+  <!-- Project -->
+  <circle cx="732" cy="492" r="36" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M714 478 H726 L731 484 H750 V506 H714 Z" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <text x="788" y="506" font-family="Inter, Noto Sans TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">專案　記背景</text>
+  <!-- Connector -->
+  <circle cx="732" cy="580" r="36" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <rect x="720" y="574" width="24" height="20" rx="5" fill="none" stroke="#1B1613" stroke-width="5"/>
+  <path d="M726 574 V564 M738 574 V564 M732 594 V602" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+  <text x="788" y="594" font-family="Inter, Noto Sans TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">連接器　拿資料</text>
+</svg>

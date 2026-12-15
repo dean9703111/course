@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">專案存背景，Skill 存做法</text>
+
+  <!-- 左：Project 存背景，只在這個 Project 有效 -->
+  <rect x="72" y="184" width="540" height="456" rx="28" fill="#F1E7DE"/>
+  <rect x="72" y="172" width="540" height="456" rx="28" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <text x="112" y="240" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="48" font-weight="700" fill="#1B1613">背景</text>
+  <rect x="124" y="270" width="436" height="270" rx="24" fill="#FFF8F3" stroke="#8A7D73" stroke-width="4" stroke-dasharray="12 10"/>
+  <path d="M192 322 a16 16 0 0 1 16 -16 H286 a12 12 0 0 1 10 5 L312 330 H476 a16 16 0 0 1 16 16 V494 a16 16 0 0 1 -16 16 H208 a16 16 0 0 1 -16 -16 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M192 364 H492" stroke="#1B1613" stroke-width="5"/>
+  <!-- 你是誰 -->
+  <circle cx="262" cy="420" r="18" fill="#FFE5D4" stroke="#1B1613" stroke-width="4"/>
+  <path d="M232 470 a30 24 0 0 1 60 0" fill="#FFE5D4" stroke="#1B1613" stroke-width="4" stroke-linejoin="round"/>
+  <!-- 有哪些資料 -->
+  <rect x="322" y="398" width="44" height="58" rx="6" fill="#FFFFFF" stroke="#1B1613" stroke-width="4"/>
+  <path d="M332 416 H356 M332 430 H352" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
+  <!-- 要守哪些規則 -->
+  <circle cx="410" cy="410" r="4" fill="#1B1613"/>
+  <circle cx="410" cy="428" r="4" fill="#1B1613"/>
+  <circle cx="410" cy="446" r="4" fill="#1B1613"/>
+  <path d="M422 410 H446 M422 428 H446 M422 446 H440" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+  <text x="342" y="604" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">只在這個專案有效</text>
+
+  <!-- 右：Skill 存做法，每個 Project 都能用 -->
+  <rect x="668" y="184" width="540" height="456" rx="28" fill="#F1E7DE"/>
+  <rect x="668" y="172" width="540" height="456" rx="28" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <text x="708" y="240" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="48" font-weight="700" fill="#1B1613">做法</text>
+  <rect x="818" y="268" width="240" height="150" rx="24" fill="#B3470B"/>
+  <rect x="818" y="256" width="240" height="150" rx="24" fill="url(#og)"/>
+  <rect x="842" y="266" width="192" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <circle cx="852" cy="298" r="9" fill="#FFFFFF"/>
+  <rect x="872" y="291" width="150" height="14" rx="7" fill="#FFFFFF"/>
+  <circle cx="852" cy="334" r="9" fill="#FFFFFF"/>
+  <rect x="872" y="327" width="120" height="14" rx="7" fill="#FFFFFF"/>
+  <circle cx="852" cy="370" r="9" fill="#FFFFFF"/>
+  <rect x="872" y="363" width="140" height="14" rx="7" fill="#FFFFFF"/>
+  <!-- 分給每個 Project -->
+  <path d="M938 428 V446 M760 446 H1116 M760 446 V462 M938 446 V462 M1116 446 V462" fill="none" stroke="#F6630F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M748 460 L760 476 L772 460 Z M926 460 L938 476 L950 460 Z M1104 460 L1116 476 L1128 460 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M705 498 a10 10 0 0 1 10 -10 H738 l8 10 H805 a10 10 0 0 1 10 10 V548 a10 10 0 0 1 -10 10 H715 a10 10 0 0 1 -10 -10 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M883 498 a10 10 0 0 1 10 -10 H916 l8 10 H983 a10 10 0 0 1 10 10 V548 a10 10 0 0 1 -10 10 H893 a10 10 0 0 1 -10 -10 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M1061 498 a10 10 0 0 1 10 -10 H1094 l8 10 H1161 a10 10 0 0 1 10 10 V548 a10 10 0 0 1 -10 10 H1071 a10 10 0 0 1 -10 -10 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <text x="938" y="604" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">每個專案都能用</text>
+</svg>

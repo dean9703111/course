@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">AI 是初稿引擎</text>
+
+  <g transform="translate(0 28)">
+  <!-- 輸送帶 -->
+  <ellipse cx="660" cy="616" rx="580" ry="14" fill="#1B1613" opacity="0.08"/>
+  <rect x="500" y="560" width="704" height="28" rx="14" fill="#1B1613"/>
+  <circle cx="536" cy="574" r="7" fill="#8A7D73"/>
+  <circle cx="676" cy="574" r="7" fill="#8A7D73"/>
+  <circle cx="816" cy="574" r="7" fill="#8A7D73"/>
+  <circle cx="956" cy="574" r="7" fill="#8A7D73"/>
+  <circle cx="1096" cy="574" r="7" fill="#8A7D73"/>
+
+  <!-- 引擎 -->
+  <rect x="96" y="268" width="420" height="300" rx="32" fill="#B3470B"/>
+  <rect x="96" y="256" width="420" height="300" rx="32" fill="url(#og)"/>
+  <rect x="128" y="266" width="356" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <!-- 進料口：空白的一頁 -->
+  <rect x="196" y="170" width="84" height="66" rx="8" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" transform="rotate(-8 238 203)"/>
+  <path d="M176 258 L154 200 H322 L300 258 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <!-- 齒輪 -->
+  <g fill="#FFFFFF">
+    <rect x="204" y="356" width="24" height="22" rx="5"/>
+    <rect x="204" y="356" width="24" height="22" rx="5" transform="rotate(45 216 420)"/>
+    <rect x="204" y="356" width="24" height="22" rx="5" transform="rotate(90 216 420)"/>
+    <rect x="204" y="356" width="24" height="22" rx="5" transform="rotate(135 216 420)"/>
+    <rect x="204" y="356" width="24" height="22" rx="5" transform="rotate(180 216 420)"/>
+    <rect x="204" y="356" width="24" height="22" rx="5" transform="rotate(225 216 420)"/>
+    <rect x="204" y="356" width="24" height="22" rx="5" transform="rotate(270 216 420)"/>
+    <rect x="204" y="356" width="24" height="22" rx="5" transform="rotate(315 216 420)"/>
+    <circle cx="216" cy="420" r="52"/>
+    <rect x="298" y="306" width="16" height="18" rx="4" transform="rotate(22.5 306 350)"/>
+    <rect x="298" y="306" width="16" height="18" rx="4" transform="rotate(82.5 306 350)"/>
+    <rect x="298" y="306" width="16" height="18" rx="4" transform="rotate(142.5 306 350)"/>
+    <rect x="298" y="306" width="16" height="18" rx="4" transform="rotate(202.5 306 350)"/>
+    <rect x="298" y="306" width="16" height="18" rx="4" transform="rotate(262.5 306 350)"/>
+    <rect x="298" y="306" width="16" height="18" rx="4" transform="rotate(322.5 306 350)"/>
+    <circle cx="306" cy="350" r="32"/>
+  </g>
+  <circle cx="216" cy="420" r="18" fill="#F6630F"/>
+  <circle cx="306" cy="350" r="11" fill="#F6630F"/>
+  <!-- 儀表 -->
+  <circle cx="430" cy="340" r="38" fill="#FFFFFF"/>
+  <path d="M404 352 A28 28 0 0 1 456 352" fill="none" stroke="#F1E7DE" stroke-width="6" stroke-linecap="round"/>
+  <path d="M430 348 L450 322" stroke="#1B1613" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="430" cy="348" r="6" fill="#1B1613"/>
+  <!-- AI 名牌 -->
+  <rect x="372" y="462" width="112" height="64" rx="16" fill="#FFFFFF"/>
+  <text x="428" y="508" text-anchor="middle" font-family="Inter, Noto Sans TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">AI</text>
+  <!-- 出口 -->
+  <rect x="496" y="452" width="36" height="96" rx="12" fill="#1B1613"/>
+
+  <!-- 速度線 -->
+  <path d="M546 400 H574 M540 430 H570 M546 460 H574" stroke="#8A7D73" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- 產出一：草稿 -->
+  <rect x="592" y="352" width="184" height="204" rx="24" fill="#F1E7DE"/>
+  <rect x="592" y="344" width="184" height="204" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="636" y="368" width="96" height="96" rx="20" fill="#FFE5D4"/>
+  <g transform="translate(646 378) scale(3.2)" fill="none" stroke="#1B1613" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m18 5-2.414-2.414A2 2 0 0 0 14.172 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2"/>
+    <path d="M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/>
+    <path d="M8 18h1"/>
+  </g>
+  <text x="684" y="522" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">草稿</text>
+
+  <!-- 產出二：加速 -->
+  <rect x="804" y="352" width="184" height="204" rx="24" fill="#F1E7DE"/>
+  <rect x="804" y="344" width="184" height="204" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="848" y="368" width="96" height="96" rx="20" fill="#FFE5D4"/>
+  <g transform="translate(858 378) scale(3.2)" fill="none" stroke="#1B1613" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>
+  </g>
+  <text x="896" y="522" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">加速</text>
+
+  <!-- 產出三：檢核 -->
+  <rect x="1016" y="352" width="184" height="204" rx="24" fill="#F1E7DE"/>
+  <rect x="1016" y="344" width="184" height="204" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="1060" y="368" width="96" height="96" rx="20" fill="#FFE5D4"/>
+  <g transform="translate(1070 378) scale(3.2)" fill="none" stroke="#1B1613" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m8 11 2 2 4-4"/>
+    <circle cx="11" cy="11" r="8"/>
+    <path d="m21 21-4.3-4.3"/>
+  </g>
+  <text x="1108" y="522" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">檢核</text>
+  </g>
+</svg>

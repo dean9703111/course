@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">電腦關機，早報照樣到</text>
+
+  <!-- 左半：整晚關機（灰調） -->
+  <rect x="72" y="176" width="428" height="476" rx="32" fill="#F1E7DE"/>
+  <g transform="translate(96 194) scale(5)">
+    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="1" stroke-linejoin="round"/>
+  </g>
+  <path d="M424 250 H448 L424 276 H448 M462 214 H478 L462 232 H478" fill="none" stroke="#8A7D73" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 筆電：螢幕全黑＋電源鍵 -->
+  <ellipse cx="286" cy="554" rx="186" ry="10" fill="#1B1613" opacity="0.08"/>
+  <rect x="136" y="306" width="300" height="196" rx="18" fill="#FFFFFF" stroke="#8A7D73" stroke-width="5"/>
+  <rect x="158" y="328" width="256" height="152" rx="8" fill="#1B1613"/>
+  <path d="M305 383 A30 30 0 1 1 267 383 M286 366 V400" fill="none" stroke="#8A7D73" stroke-width="8" stroke-linecap="round"/>
+  <path d="M110 502 H462 L484 530 a6 6 0 0 1 -5 9 H93 a6 6 0 0 1 -5 -9 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="5" stroke-linejoin="round"/>
+  <text x="286" y="618" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">整晚關機</text>
+
+  <!-- 中間箭頭 -->
+  <ellipse cx="550" cy="476" rx="34" ry="7" fill="#1B1613" opacity="0.08"/>
+  <circle cx="550" cy="424" r="42" fill="#B3470B"/>
+  <circle cx="550" cy="415" r="42" fill="url(#og)"/>
+  <path d="M528 415 H560" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  <path d="M555 401 L573 415 L555 429 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 右半：早上八點，早報到了（橘調） -->
+  <rect x="600" y="176" width="608" height="476" rx="32" fill="#FFE5D4"/>
+  <!-- 雲端執行 -->
+  <rect x="640" y="204" width="268" height="60" rx="30" fill="#FFFFFF"/>
+  <g transform="translate(660 210) scale(2)">
+    <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+  <text x="722" y="248" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">雲端執行</text>
+  <!-- 早報卡 -->
+  <ellipse cx="884" cy="626" rx="220" ry="10" fill="#1B1613" opacity="0.08"/>
+  <rect x="640" y="298" width="460" height="314" rx="24" fill="#F1E7DE"/>
+  <rect x="640" y="288" width="460" height="314" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <path d="M640 368 V312 a24 24 0 0 1 24 -24 H1076 a24 24 0 0 1 24 24 V368 Z" fill="url(#og)"/>
+  <rect x="664" y="296" width="300" height="5" rx="2.5" fill="#FFFFFF" opacity="0.4"/>
+  <text x="672" y="345" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">今天的早報</text>
+  <!-- 行事曆 -->
+  <rect x="676" y="392" width="52" height="50" rx="10" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M676 410 V402 a10 10 0 0 1 10 -10 H718 a10 10 0 0 1 10 10 V410 Z" fill="#1B1613" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="688" y="420" width="12" height="10" rx="2" fill="#1B1613"/>
+  <rect x="706" y="420" width="12" height="10" rx="2" fill="#F1E7DE"/>
+  <rect x="756" y="408" width="290" height="18" rx="9" fill="#F1E7DE"/>
+  <!-- 信件 -->
+  <rect x="674" y="464" width="56" height="42" rx="7" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M676 469 L702 488 L728 469" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="756" y="476" width="240" height="18" rx="9" fill="#F1E7DE"/>
+  <!-- 待辦 -->
+  <path d="M676 540 L684 548 L698 532 M676 566 L684 574 L698 558" fill="none" stroke="#1B1613" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M708 541 H728 M708 567 H728" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+  <rect x="756" y="544" width="264" height="18" rx="9" fill="#F1E7DE"/>
+  <!-- 8:00 -->
+  <circle cx="1100" cy="300" r="74" fill="#B3470B"/>
+  <circle cx="1100" cy="290" r="74" fill="url(#og)" stroke="#FFFFFF" stroke-width="6"/>
+  <path d="M1044 262 A64 64 0 0 1 1084 230" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.45"/>
+  <text x="1100" y="309" text-anchor="middle" font-family="Inter, Noto Sans TC, sans-serif" font-size="54" font-weight="700" fill="#FFFFFF">8:00</text>
+</svg>

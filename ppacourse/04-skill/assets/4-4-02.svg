@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">三個條件都符合，才做</text>
+
+  <!-- 三個條件 -->
+  <circle cx="520" cy="320" r="150" fill="#FFE5D4" fill-opacity="0.7" stroke="#FF8A3D" stroke-width="5"/>
+  <circle cx="408" cy="514" r="150" fill="#FFE5D4" fill-opacity="0.7" stroke="#FF8A3D" stroke-width="5"/>
+  <circle cx="632" cy="514" r="150" fill="#FFE5D4" fill-opacity="0.7" stroke="#FF8A3D" stroke-width="5"/>
+  <text x="520" y="268" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">高頻</text>
+  <text x="380" y="590" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">可規則化</text>
+  <text x="660" y="590" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">有正確答案</text>
+
+  <!-- 交集：值得做 -->
+  <path d="M596 450 H880" stroke="#F6630F" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/>
+  <circle cx="520" cy="460" r="78" fill="#B3470B"/>
+  <circle cx="520" cy="450" r="78" fill="url(#og)" stroke="#FFF8F3" stroke-width="5"/>
+  <path d="M464 418 A64 64 0 0 1 520 386" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+  <text x="520" y="466" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="900" fill="#FFFFFF">值得做</text>
+
+  <!-- 例子：週報 -->
+  <ellipse cx="1046" cy="530" rx="150" ry="10" fill="#1B1613" opacity="0.08"/>
+  <rect x="892" y="398" width="308" height="116" rx="24" fill="#F1E7DE"/>
+  <rect x="892" y="388" width="308" height="116" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="918" y="412" width="54" height="68" rx="8" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M918 430 V420 a8 8 0 0 1 8 -8 H964 a8 8 0 0 1 8 8 V430 Z" fill="#F6630F" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M930 446 H960 M930 460 H952" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
+  <text x="992" y="462" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">週報</text>
+  <circle cx="1104" cy="446" r="14" fill="#F6630F"/>
+  <path d="M1097 446 L1102 451 L1111 441" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1138" cy="446" r="14" fill="#F6630F"/>
+  <path d="M1131 446 L1136 451 L1145 441" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1172" cy="446" r="14" fill="#F6630F"/>
+  <path d="M1165 446 L1170 451 L1179 441" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

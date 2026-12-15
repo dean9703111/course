@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">雷同的 Skill，合併成一個</text>
+
+  <!-- 日報、週報、月報 -->
+  <rect x="72" y="204" width="260" height="100" rx="22" fill="#F1E7DE"/>
+  <rect x="72" y="196" width="260" height="100" rx="22" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="98" y="218" width="44" height="56" rx="6" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M110 218 V274" stroke="#1B1613" stroke-width="5"/>
+  <text x="168" y="262" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">日報</text>
+  <rect x="72" y="344" width="260" height="100" rx="22" fill="#F1E7DE"/>
+  <rect x="72" y="336" width="260" height="100" rx="22" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="98" y="358" width="44" height="56" rx="6" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M110 358 V414" stroke="#1B1613" stroke-width="5"/>
+  <text x="168" y="402" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">週報</text>
+  <rect x="72" y="484" width="260" height="100" rx="22" fill="#F1E7DE"/>
+  <rect x="72" y="476" width="260" height="100" rx="22" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="98" y="498" width="44" height="56" rx="6" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M110 498 V554" stroke="#1B1613" stroke-width="5"/>
+  <text x="168" y="542" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">月報</text>
+
+  <!-- 合併箭頭 -->
+  <path d="M352 246 C452 246 470 386 556 386 M352 386 H556 M352 526 C452 526 470 386 556 386" fill="none" stroke="#F6630F" stroke-width="9" stroke-linecap="round"/>
+  <path d="M554 371 L578 386 L554 401 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 合併成一個 Skill -->
+  <ellipse cx="718" cy="588" rx="140" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="596" y="234" width="248" height="334" rx="26" fill="#B3470B"/>
+  <rect x="596" y="222" width="248" height="334" rx="26" fill="url(#og)"/>
+  <rect x="630" y="222" width="10" height="334" fill="#B3470B"/>
+  <rect x="660" y="234" width="130" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <path d="M790 222 V290 L803 277 L816 290 V222 Z" fill="#1B1613"/>
+  <rect x="664" y="318" width="150" height="150" rx="16" fill="#FFFFFF"/>
+  <circle cx="690" cy="350" r="8" fill="#F6630F"/>
+  <rect x="706" y="343" width="86" height="14" rx="7" fill="#F1E7DE"/>
+  <circle cx="690" cy="392" r="8" fill="#F6630F"/>
+  <rect x="706" y="385" width="70" height="14" rx="7" fill="#F1E7DE"/>
+  <circle cx="690" cy="434" r="8" fill="#F6630F"/>
+  <rect x="706" y="427" width="86" height="14" rx="7" fill="#F1E7DE"/>
+
+  <!-- 維護的兩個約定 -->
+  <rect x="900" y="232" width="308" height="150" rx="24" fill="#F1E7DE"/>
+  <rect x="900" y="224" width="308" height="150" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="1010" y="248" width="88" height="46" rx="23" fill="#F1E7DE" stroke="#8A7D73" stroke-width="4"/>
+  <circle cx="1034" cy="271" r="15" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  <text x="1054" y="350" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">沒在用就關閉</text>
+  <rect x="900" y="426" width="308" height="150" rx="24" fill="#F1E7DE"/>
+  <rect x="900" y="418" width="308" height="150" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <circle cx="1040" cy="458" r="17" fill="#FFE5D4" stroke="#1B1613" stroke-width="4"/>
+  <path d="M1014 500 a26 22 0 0 1 52 0 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M1072 498 L1074 488 L1092 470 L1100 478 L1082 496 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="4" stroke-linejoin="round"/>
+  <text x="1054" y="546" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">用的人來維護</text>
+</svg>

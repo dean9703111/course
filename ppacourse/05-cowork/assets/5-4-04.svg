@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">抽查對得上，才存檔</text>
+
+  <!-- 左：摘要對照出處 -->
+  <rect x="72" y="180" width="588" height="472" rx="32" fill="#FFE5D4"/>
+
+  <!-- 摘要 -->
+  <rect x="104" y="218" width="260" height="348" rx="22" fill="#F1E7DE"/>
+  <rect x="104" y="208" width="260" height="348" rx="22" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <text x="132" y="262" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">摘要</text>
+  <rect x="132" y="309" width="100" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="250" y="300" width="88" height="32" rx="16" fill="#FFE5D4"/>
+  <rect x="262" y="307" width="14" height="18" rx="2" fill="none" stroke="#B3470B" stroke-width="3"/>
+  <rect x="284" y="312" width="42" height="8" rx="4" fill="#B3470B" opacity="0.6"/>
+  <rect x="132" y="373" width="88" height="18" rx="9" fill="#1B1613"/>
+  <rect x="250" y="366" width="88" height="32" rx="16" fill="#FFE5D4"/>
+  <rect x="262" y="373" width="14" height="18" rx="2" fill="none" stroke="#B3470B" stroke-width="3"/>
+  <rect x="284" y="378" width="42" height="8" rx="4" fill="#B3470B" opacity="0.6"/>
+  <rect x="132" y="441" width="100" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="250" y="432" width="88" height="32" rx="16" fill="#FFE5D4"/>
+  <rect x="262" y="439" width="14" height="18" rx="2" fill="none" stroke="#B3470B" stroke-width="3"/>
+  <rect x="284" y="444" width="42" height="8" rx="4" fill="#B3470B" opacity="0.6"/>
+  <rect x="132" y="507" width="84" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="250" y="498" width="88" height="32" rx="16" fill="#FFE5D4"/>
+  <rect x="262" y="505" width="14" height="18" rx="2" fill="none" stroke="#B3470B" stroke-width="3"/>
+  <rect x="284" y="510" width="42" height="8" rx="4" fill="#B3470B" opacity="0.6"/>
+  <!-- 挑出來抽查的那一條 -->
+  <rect x="118" y="352" width="234" height="60" rx="26" fill="none" stroke="#F6630F" stroke-width="7"/>
+
+  <!-- 出處檔案 -->
+  <path d="M412 224 H592 L632 264 V556 H412 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M592 224 V264 H632" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <text x="436" y="282" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">出處</text>
+  <rect x="436" y="320" width="150" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="436" y="346" width="120" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="436" y="386" width="92" height="18" rx="9" fill="#1B1613"/>
+  <rect x="436" y="432" width="160" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="436" y="458" width="130" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="436" y="484" width="150" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="436" y="510" width="100" height="12" rx="6" fill="#F1E7DE"/>
+  <path d="M352 382 C392 382 400 395 432 395" fill="none" stroke="#1B1613" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="round"/>
+  <path d="M520 431 L550 461" stroke="#1B1613" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="484" cy="395" r="48" fill="#FFE5D4" fill-opacity="0.55" stroke="#1B1613" stroke-width="7"/>
+  <text x="366" y="620" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">挑金額、日期、人名</text>
+
+  <!-- 對得上才往下走 -->
+  <ellipse cx="722" cy="480" rx="42" ry="8" fill="#1B1613" opacity="0.08"/>
+  <circle cx="722" cy="420" r="50" fill="#B3470B"/>
+  <circle cx="722" cy="408" r="50" fill="url(#og)"/>
+  <path d="M686 388 A42 42 0 0 1 722 366" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.4"/>
+  <path d="M700 410 L716 426 L746 394" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M784 392 L808 408 L784 424 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 右：存進資料夾 -->
+  <ellipse cx="1019" cy="568" rx="180" ry="10" fill="#1B1613" opacity="0.08"/>
+  <path d="M848 290 a12 12 0 0 1 12 -12 H936 l16 18 H1176 a12 12 0 0 1 12 12 V540 H848 Z" fill="#F1E7DE" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="878" y="318" width="80" height="130" rx="6" fill="#FFFFFF" stroke="#8A7D73" stroke-width="3" transform="rotate(-6 918 383)"/>
+  <rect x="1100" y="322" width="66" height="126" rx="6" fill="#FFFFFF" stroke="#8A7D73" stroke-width="3" transform="rotate(6 1133 385)"/>
+  <path d="M970 196 H1056 L1084 224 V450 H970 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M1056 196 V224 H1084" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="988" y="242" width="60" height="12" rx="6" fill="#1B1613"/>
+  <rect x="988" y="274" width="78" height="10" rx="5" fill="#F1E7DE"/>
+  <rect x="988" y="300" width="64" height="10" rx="5" fill="#F1E7DE"/>
+  <rect x="988" y="326" width="78" height="10" rx="5" fill="#F1E7DE"/>
+  <rect x="988" y="352" width="54" height="10" rx="5" fill="#F1E7DE"/>
+  <circle cx="1090" cy="246" r="24" fill="#1B1613" stroke="#FFFFFF" stroke-width="5"/>
+  <path d="M1090 234 V258 M1078 246 H1102" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  <path d="M834 424 H1204 L1192 540 a12 12 0 0 1 -12 12 H858 a12 12 0 0 1 -12 -12 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <text x="1019" y="502" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="36" font-weight="700" fill="#1B1613">原本 28 個檔案不動</text>
+  <text x="1019" y="620" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">專案摘要.docx</text>
+</svg>

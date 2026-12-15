@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">先看資料在哪裡</text>
+
+  <!-- 手機 -->
+  <ellipse cx="260" cy="672" rx="150" ry="11" fill="#1B1613" opacity="0.08"/>
+  <rect x="110" y="176" width="300" height="480" rx="48" fill="#1B1613"/>
+  <rect x="124" y="190" width="272" height="452" rx="36" fill="#FFFFFF"/>
+  <rect x="220" y="204" width="80" height="20" rx="10" fill="#1B1613"/>
+  <rect x="190" y="256" width="186" height="76" rx="22" fill="#FFE5D4"/>
+  <rect x="212" y="278" width="130" height="12" rx="6" fill="#B3470B" opacity="0.35"/>
+  <rect x="212" y="300" width="92" height="12" rx="6" fill="#B3470B" opacity="0.35"/>
+  <rect x="146" y="360" width="160" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="146" y="388" width="200" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="146" y="416" width="120" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="146" y="520" width="150" height="44" rx="22" fill="#F1E7DE"/>
+  <g transform="translate(160 528) scale(1.2)" fill="none" stroke="#1B1613" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/>
+  </g>
+  <path d="M260 536 L270 546 L280 536" fill="none" stroke="#1B1613" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="142" y="582" width="236" height="44" rx="22" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <circle cx="354" cy="604" r="16" fill="#F6630F"/>
+  <path d="M354 612 V597 M347 603 L354 596 L361 603" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 分岔 -->
+  <path d="M420 416 H470" stroke="#F6630F" stroke-width="10" stroke-linecap="round"/>
+  <path d="M470 416 C 524 416 520 286 574 286" fill="none" stroke="#F6630F" stroke-width="10" stroke-linecap="round"/>
+  <path d="M470 416 C 524 416 520 546 574 546" fill="none" stroke="#F6630F" stroke-width="10" stroke-linecap="round"/>
+  <path d="M570 268 L594 286 L570 304 Z M570 528 L594 546 L570 564 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="470" cy="416" r="16" fill="url(#og)" stroke="#FFFFFF" stroke-width="5"/>
+
+  <!-- 線上資料 -->
+  <rect x="612" y="196" width="596" height="190" rx="28" fill="#F1E7DE"/>
+  <rect x="612" y="186" width="596" height="190" rx="28" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <g transform="translate(636 206) scale(6)">
+    <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" fill="#FFE5D4" stroke="#1B1613" stroke-width="0.85" stroke-linejoin="round"/>
+  </g>
+  <text x="812" y="268" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">線上資料</text>
+  <rect x="812" y="292" width="224" height="54" rx="27" fill="#FFE5D4"/>
+  <text x="924" y="332" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="36" font-weight="700" fill="#B3470B">電腦可以關</text>
+
+  <!-- 電腦資料夾 -->
+  <rect x="612" y="456" width="596" height="190" rx="28" fill="#F1E7DE"/>
+  <rect x="612" y="446" width="596" height="190" rx="28" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="652" y="488" width="124" height="80" rx="10" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M638 568 H790 L798 582 a5 5 0 0 1 -4 7 H634 a5 5 0 0 1 -4 -7 Z" fill="#1B1613"/>
+  <g transform="translate(690 504) scale(2)">
+    <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" fill="#FFE5D4" stroke="#1B1613" stroke-width="2.2" stroke-linejoin="round"/>
+  </g>
+  <text x="812" y="528" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">電腦資料夾</text>
+  <rect x="812" y="552" width="366" height="54" rx="27" fill="#1B1613"/>
+  <text x="995" y="592" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="36" font-weight="700" fill="#FFFFFF">要醒著、App 開著</text>
+</svg>

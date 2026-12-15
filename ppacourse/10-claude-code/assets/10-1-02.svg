@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">Code 直接在你的電腦執行</text>
+
+  <!-- 左卡：Cowork，雲端沙盒（次要） -->
+  <ellipse cx="278" cy="674" rx="190" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="72" y="220" width="412" height="440" rx="28" fill="#F1E7DE"/>
+  <rect x="72" y="208" width="412" height="440" rx="28" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="98" y="234" width="360" height="254" rx="20" fill="#F1E7DE"/>
+  <!-- 雲 -->
+  <g transform="translate(134 218) scale(12)">
+    <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="0.42" stroke-linejoin="round"/>
+  </g>
+  <!-- 沙盒：虛線框裡只有授權的資料夾 -->
+  <rect x="194" y="328" width="112" height="80" rx="12" fill="#FFFFFF" stroke="#1B1613" stroke-width="4" stroke-dasharray="10 8"/>
+  <g transform="translate(223.6 342.7) scale(2.2)">
+    <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" fill="#F1E7DE" stroke="#1B1613" stroke-width="2.2" stroke-linejoin="round"/>
+  </g>
+  <text x="278" y="576" text-anchor="middle" font-family="Inter, Noto Sans TC, sans-serif" font-size="48" font-weight="700" fill="#1B1613">Cowork</text>
+  <text x="278" y="628" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">雲端沙盒，風險較低</text>
+
+  <!-- 右卡：Claude Code，你的電腦（主角） -->
+  <ellipse cx="864" cy="676" rx="340" ry="14" fill="#1B1613" opacity="0.08"/>
+  <rect x="520" y="184" width="688" height="476" rx="28" fill="#F1E7DE"/>
+  <rect x="520" y="172" width="688" height="476" rx="28" fill="#FFFFFF" stroke="#F6630F" stroke-width="8"/>
+  <rect x="544" y="196" width="640" height="320" rx="20" fill="#FFE5D4"/>
+  <!-- 筆電 -->
+  <rect x="566" y="224" width="596" height="254" rx="20" fill="#F1E7DE"/>
+  <rect x="566" y="216" width="596" height="262" rx="20" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="584" y="234" width="560" height="226" rx="10" fill="#241B15"/>
+  <path d="M552 486 H1176 L1158 508 H570 Z" fill="#F1E7DE"/>
+  <path d="M552 478 H1176 L1160 500 H568 Z" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- 建立檔案 -->
+  <rect x="629" y="266" width="96" height="96" rx="20" fill="#B3470B"/>
+  <rect x="629" y="256" width="96" height="96" rx="20" fill="url(#og)"/>
+  <rect x="645" y="262" width="64" height="4" rx="2" fill="#FFFFFF" opacity="0.4"/>
+  <g transform="translate(647 274) scale(2.5)" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+    <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+    <path d="M9 15h6 M12 18v-6"/>
+  </g>
+  <!-- 修改檔案 -->
+  <rect x="816" y="266" width="96" height="96" rx="20" fill="#B3470B"/>
+  <rect x="816" y="256" width="96" height="96" rx="20" fill="url(#og)"/>
+  <rect x="832" y="262" width="64" height="4" rx="2" fill="#FFFFFF" opacity="0.4"/>
+  <g transform="translate(834 274) scale(2.5)" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>
+    <path d="m15 5 4 4"/>
+  </g>
+  <!-- 執行程式 -->
+  <rect x="1003" y="266" width="96" height="96" rx="20" fill="#B3470B"/>
+  <rect x="1003" y="256" width="96" height="96" rx="20" fill="url(#og)"/>
+  <rect x="1019" y="262" width="64" height="4" rx="2" fill="#FFFFFF" opacity="0.4"/>
+  <g transform="translate(1024 274) scale(2.5)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2.3" stroke-linejoin="round">
+    <polygon points="6 3 20 12 6 21 6 3"/>
+  </g>
+  <text x="677" y="418" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF">建立檔案</text>
+  <text x="864" y="418" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF">修改檔案</text>
+  <text x="1051" y="418" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF">執行程式</text>
+
+  <text x="864" y="576" text-anchor="middle" font-family="Inter, Noto Sans TC, sans-serif" font-size="48" font-weight="700" fill="#1B1613">Claude Code</text>
+  <text x="864" y="628" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">你的電腦，風險較高</text>
+</svg>

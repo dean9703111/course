@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">二十張收據，寫進一份 Excel</text>
+
+  <!-- 左半：一張一張手動 Key-in（灰調） -->
+  <rect x="72" y="180" width="500" height="470" rx="32" fill="#F1E7DE"/>
+  <!-- 牆上的時鐘 -->
+  <circle cx="150" cy="262" r="44" fill="#FFFFFF" stroke="#8A7D73" stroke-width="5"/>
+  <path d="M150 262 V234 M150 262 L170 274" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="150" cy="262" r="5" fill="#1B1613"/>
+  <!-- 人 -->
+  <path d="M150 470 C150 420 192 400 250 400 C308 400 350 420 350 470 Z" fill="#8A7D73"/>
+  <circle cx="250" cy="346" r="46" fill="#FFE5D4"/>
+  <path d="M204 346 C200 302 230 288 254 292 C286 294 300 320 296 346 C284 326 262 318 240 322 C226 326 212 334 204 346 Z" fill="#1B1613"/>
+  <circle cx="234" cy="356" r="5" fill="#1B1613"/>
+  <circle cx="266" cy="356" r="5" fill="#1B1613"/>
+  <path d="M238 380 q6 -6 12 0 q6 6 12 0" fill="none" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
+  <path d="M302 296 L316 282 M310 314 L328 308 M290 280 L294 262" fill="none" stroke="#8A7D73" stroke-width="5" stroke-linecap="round"/>
+  <!-- 筆電背面 -->
+  <rect x="174" y="392" width="152" height="82" rx="10" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  <!-- 桌子 -->
+  <rect x="124" y="490" width="14" height="76" rx="4" fill="#8A7D73"/>
+  <rect x="506" y="490" width="14" height="76" rx="4" fill="#8A7D73"/>
+  <rect x="96" y="478" width="452" height="20" rx="8" fill="#8A7D73"/>
+  <rect x="96" y="468" width="452" height="20" rx="8" fill="#FFFFFF"/>
+  <!-- 單據堆 -->
+  <rect x="370" y="448" width="168" height="20" rx="4" fill="#FFFFFF" stroke="#8A7D73" stroke-width="3"/>
+  <rect x="380" y="428" width="168" height="20" rx="4" fill="#FFFFFF" stroke="#8A7D73" stroke-width="3" transform="rotate(-2 464 438)"/>
+  <rect x="364" y="408" width="168" height="20" rx="4" fill="#FFFFFF" stroke="#8A7D73" stroke-width="3" transform="rotate(1.5 448 418)"/>
+  <rect x="376" y="388" width="168" height="20" rx="4" fill="#FFFFFF" stroke="#8A7D73" stroke-width="3" transform="rotate(-1 460 398)"/>
+  <rect x="366" y="368" width="168" height="20" rx="4" fill="#FFFFFF" stroke="#8A7D73" stroke-width="3" transform="rotate(2 450 378)"/>
+  <rect x="374" y="348" width="168" height="20" rx="4" fill="#FFFFFF" stroke="#8A7D73" stroke-width="3" transform="rotate(-1.5 458 358)"/>
+  <rect x="368" y="328" width="168" height="20" rx="4" fill="#FFFFFF" stroke="#8A7D73" stroke-width="3" transform="rotate(2.5 452 338)"/>
+  <rect x="378" y="308" width="168" height="20" rx="4" fill="#FFFFFF" stroke="#8A7D73" stroke-width="3" transform="rotate(-1 462 318)"/>
+  <!-- 最上面兩張收據 -->
+  <g transform="translate(384 200) rotate(-9 42 56)">
+    <path d="M0 0 H84 V112 L70 102 L56 112 L42 102 L28 112 L14 102 L0 112 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M16 26 H68 M16 48 H68 M16 70 H50" stroke="#F1E7DE" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(450 196) rotate(8 42 56)">
+    <path d="M0 0 H84 V112 L70 102 L56 112 L42 102 L28 112 L14 102 L0 112 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M16 26 H68 M16 48 H68 M16 70 H50" stroke="#F1E7DE" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <text x="322" y="618" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">手動 Key-in 半天</text>
+
+  <!-- 中間箭頭 -->
+  <ellipse cx="640" cy="476" rx="34" ry="7" fill="#1B1613" opacity="0.08"/>
+  <circle cx="640" cy="424" r="42" fill="#B3470B"/>
+  <circle cx="640" cy="415" r="42" fill="url(#og)"/>
+  <path d="M618 415 H650" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  <path d="M645 401 L663 415 L645 429 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 右半：這個單元的三段（橘調） -->
+  <rect x="708" y="180" width="500" height="470" rx="32" fill="#FFE5D4"/>
+  <!-- 收據 → 試算表 -->
+  <path d="M826 204 H916 V304 L901 294 L886 304 L871 294 L856 304 L841 294 L826 304 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M846 230 H896 M846 252 H896 M846 274 H878" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+  <path d="M938 254 H968" stroke="#B3470B" stroke-width="6" stroke-linecap="round"/>
+  <path d="M964 242 L980 254 L964 266 Z" fill="#B3470B" stroke="#B3470B" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="1000" y="204" width="100" height="100" rx="14" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M1033 236 V304 M1067 236 V304 M1000 259 H1100 M1000 282 H1100" stroke="#1B1613" stroke-width="4"/>
+  <path d="M1000 236 V218 a14 14 0 0 1 14 -14 H1086 a14 14 0 0 1 14 14 V236 Z" fill="url(#og)" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <!-- 第一段：照片怎麼準備 -->
+  <rect x="740" y="332" width="436" height="76" rx="20" fill="#F1E7DE"/>
+  <rect x="740" y="326" width="436" height="76" rx="20" fill="#FFFFFF"/>
+  <path d="M760 326 H816 V402 H760 a20 20 0 0 1 -20 -20 V346 a20 20 0 0 1 20 -20 Z" fill="url(#og)"/>
+  <path d="M770 352 L775 344 H785 L790 352" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="760" y="352" width="38" height="28" rx="6" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+  <circle cx="779" cy="366" r="7" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+  <text x="840" y="378" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">照片怎麼準備</text>
+  <!-- 第二段：先試跑再整批 -->
+  <rect x="740" y="428" width="436" height="76" rx="20" fill="#F1E7DE"/>
+  <rect x="740" y="422" width="436" height="76" rx="20" fill="#FFFFFF"/>
+  <path d="M760 422 H816 V498 H760 a20 20 0 0 1 -20 -20 V442 a20 20 0 0 1 20 -20 Z" fill="url(#og)"/>
+  <rect x="762" y="444" width="34" height="32" rx="5" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+  <path d="M762 460 H796 M779 444 V476" stroke="#FFFFFF" stroke-width="4"/>
+  <text x="840" y="474" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">先試跑再整批</text>
+  <!-- 第三段：驗收後存成 Skill -->
+  <rect x="740" y="524" width="436" height="76" rx="20" fill="#F1E7DE"/>
+  <rect x="740" y="518" width="436" height="76" rx="20" fill="#FFFFFF"/>
+  <path d="M760 518 H816 V594 H760 a20 20 0 0 1 -20 -20 V538 a20 20 0 0 1 20 -20 Z" fill="url(#og)"/>
+  <path d="M764 557 L774 567 L793 545" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="840" y="570" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">驗收後存成 Skill</text>
+</svg>

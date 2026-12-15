@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">鑰匙只給用得到的那一把</text>
+
+  <!-- 做法一：複製副本 -->
+  <ellipse cx="216" cy="606" rx="130" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="72" y="230" width="288" height="360" rx="24" fill="#F1E7DE"/>
+  <rect x="72" y="220" width="288" height="360" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <path d="M104 286 a10 10 0 0 1 10 -10 H146 l12 14 H212 a10 10 0 0 1 10 10 V376 a10 10 0 0 1 -10 10 H114 a10 10 0 0 1 -10 -10 Z" fill="#F1E7DE" stroke="#8A7D73" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M104 310 H222" stroke="#8A7D73" stroke-width="5"/>
+  <path d="M206 346 a10 10 0 0 1 10 -10 H248 l12 14 H314 a10 10 0 0 1 10 10 V436 a10 10 0 0 1 -10 10 H216 a10 10 0 0 1 -10 -10 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M206 370 H324" stroke="#1B1613" stroke-width="5"/>
+  <circle cx="324" cy="344" r="22" fill="#1B1613" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M324 333 V355 M313 344 H335" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <text x="216" y="544" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">複製副本</text>
+
+  <!-- 箭頭 -->
+  <path d="M372 400 H392" stroke="#F6630F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M390 388 L406 400 L390 412 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 做法二：只授權這一個（主角） -->
+  <ellipse cx="640" cy="630" rx="210" ry="14" fill="#1B1613" opacity="0.08"/>
+  <rect x="418" y="208" width="444" height="400" rx="28" fill="#B3470B"/>
+  <rect x="418" y="196" width="444" height="400" rx="28" fill="url(#og)"/>
+  <rect x="450" y="206" width="380" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <!-- 其他資料夾：不給 -->
+  <path d="M446 310 a8 8 0 0 1 8 -8 H478 l9 11 H524 a8 8 0 0 1 8 8 V370 a8 8 0 0 1 -8 8 H454 a8 8 0 0 1 -8 -8 Z" fill="#FFE5D4" opacity="0.6"/>
+  <path d="M748 310 a8 8 0 0 1 8 -8 H780 l9 11 H826 a8 8 0 0 1 8 8 V370 a8 8 0 0 1 -8 8 H756 a8 8 0 0 1 -8 -8 Z" fill="#FFE5D4" opacity="0.6"/>
+  <!-- 這次要用的資料夾＋鑰匙 -->
+  <path d="M556 272 a12 12 0 0 1 12 -12 H604 l12 14 H712 a12 12 0 0 1 12 12 V404 a12 12 0 0 1 -12 12 H568 a12 12 0 0 1 -12 -12 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M556 302 H724" stroke="#1B1613" stroke-width="5"/>
+  <circle cx="610" cy="360" r="22" fill="#FFFFFF" stroke="#1B1613" stroke-width="7"/>
+  <path d="M632 360 H690 M674 360 V378 M690 360 V374" fill="none" stroke="#1B1613" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="640" y="544" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">只授權這一個</text>
+
+  <!-- 箭頭 -->
+  <path d="M874 400 H894" stroke="#8A7D73" stroke-width="8" stroke-linecap="round"/>
+  <path d="M892 388 L908 400 L892 412 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 做法三：核准改手動 -->
+  <ellipse cx="1064" cy="606" rx="130" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="920" y="230" width="288" height="360" rx="24" fill="#F1E7DE"/>
+  <rect x="920" y="220" width="288" height="360" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="1018" y="262" width="22" height="82" rx="11" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <rect x="1044" y="250" width="22" height="94" rx="11" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <rect x="1070" y="258" width="22" height="86" rx="11" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <rect x="1096" y="276" width="22" height="70" rx="11" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M1018 320 V400 a30 30 0 0 0 30 30 H1090 a28 28 0 0 0 28 -28 V330" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M1018 372 L994 342 a12 12 0 0 0 -20 13 L1012 412" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1022" y="318" width="92" height="30" fill="#FFFFFF"/>
+  <text x="1064" y="544" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">核准改手動</text>
+</svg>

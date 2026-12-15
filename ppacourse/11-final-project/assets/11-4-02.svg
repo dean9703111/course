@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">Pages 是公開的公布欄</text>
+
+  <!-- 公布欄 -->
+  <ellipse cx="435" cy="662" rx="300" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="190" y="560" width="22" height="100" rx="6" fill="#1B1613"/>
+  <rect x="658" y="560" width="22" height="100" rx="6" fill="#1B1613"/>
+  <g transform="translate(0 16)">
+  <rect x="108" y="196" width="654" height="390" rx="28" fill="#B3470B"/>
+  <rect x="108" y="184" width="654" height="390" rx="28" fill="url(#og)"/>
+  <rect x="144" y="194" width="582" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <rect x="136" y="214" width="598" height="332" rx="16" fill="#FFE5D4"/>
+  <!-- 頂端的地球牌：任何人都看得到 -->
+  <rect x="381" y="150" width="108" height="64" rx="18" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <circle cx="435" cy="182" r="20" fill="none" stroke="#1B1613" stroke-width="5"/>
+  <ellipse cx="435" cy="182" rx="8" ry="20" fill="none" stroke="#1B1613" stroke-width="4"/>
+  <path d="M415 182 H455" stroke="#1B1613" stroke-width="4"/>
+
+  <!-- 貼出去的網頁 -->
+  <g transform="rotate(-2 314 386)">
+    <rect x="178" y="250" width="280" height="276" rx="14" fill="#1B1613" opacity="0.08" transform="translate(8 8)"/>
+    <rect x="178" y="250" width="280" height="276" rx="14" fill="#FFFFFF"/>
+    <path d="M178 290 V264 a14 14 0 0 1 14 -14 H444 a14 14 0 0 1 14 14 V290 Z" fill="#F1E7DE"/>
+    <circle cx="240" cy="346" r="34" fill="#FFE5D4"/>
+    <path d="M206 346 C204 314 226 304 244 306 C266 308 276 326 274 346 C264 330 248 326 234 328 C222 330 212 336 206 346 Z" fill="#1B1613"/>
+    <rect x="290" y="326" width="140" height="16" rx="8" fill="#F1E7DE"/>
+    <rect x="290" y="354" width="96" height="16" rx="8" fill="#F1E7DE"/>
+    <rect x="202" y="404" width="232" height="58" rx="10" fill="#FFF8F3"/>
+    <rect x="202" y="480" width="96" height="22" rx="11" fill="#F6630F"/>
+    <rect x="310" y="480" width="96" height="22" rx="11" fill="#F1E7DE"/>
+  </g>
+  <circle cx="318" cy="262" r="13" fill="#1B1613"/>
+  <circle cx="314" cy="258" r="4" fill="#FFFFFF" opacity="0.6"/>
+
+  <!-- 規格文件 -->
+  <g transform="rotate(5 562 316)">
+    <rect x="500" y="246" width="124" height="148" rx="10" fill="#FFFFFF"/>
+    <path d="M520 284 H604 M520 310 H604 M520 336 H604 M520 362 H576" stroke="#F1E7DE" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <circle cx="562" cy="256" r="11" fill="#1B1613"/>
+  <!-- 素材照片 -->
+  <g transform="rotate(-4 604 468)">
+    <rect x="506" y="412" width="196" height="116" rx="10" fill="#FFFFFF"/>
+    <rect x="520" y="426" width="168" height="88" rx="6" fill="#F1E7DE"/>
+    <path d="M526 508 L574 462 L604 490 L626 470 L682 508 Z" fill="#8A7D73"/>
+    <circle cx="656" cy="448" r="11" fill="#8A7D73"/>
+  </g>
+  <circle cx="604" cy="420" r="11" fill="#1B1613"/>
+  </g>
+
+  <!-- 免費 -->
+  <rect x="812" y="242" width="396" height="84" rx="20" fill="#F1E7DE"/>
+  <rect x="812" y="236" width="396" height="84" rx="20" fill="#FFFFFF"/>
+  <path d="M832 236 H890 V320 H832 a20 20 0 0 1 -20 -20 V256 a20 20 0 0 1 20 -20 Z" fill="#FFE5D4"/>
+  <path d="M832 260 V286 L856 310 L878 288 L854 264 Z" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="845" cy="275" r="4" fill="#1B1613"/>
+  <text x="912" y="292" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">免費服務</text>
+  <!-- 專案必須公開 -->
+  <rect x="812" y="350" width="396" height="84" rx="20" fill="#F1E7DE"/>
+  <rect x="812" y="344" width="396" height="84" rx="20" fill="#FFFFFF"/>
+  <path d="M832 344 H890 V428 H832 a20 20 0 0 1 -20 -20 V364 a20 20 0 0 1 20 -20 Z" fill="#1B1613"/>
+  <path d="M831 386 Q851 364 871 386 Q851 408 831 386 Z" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="851" cy="386" r="6" fill="#FFFFFF"/>
+  <text x="912" y="400" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">專案必須公開</text>
+  <!-- 舊存檔點也公開 -->
+  <rect x="812" y="458" width="396" height="84" rx="20" fill="#F1E7DE"/>
+  <rect x="812" y="452" width="396" height="84" rx="20" fill="#FFFFFF"/>
+  <path d="M832 452 H890 V536 H832 a20 20 0 0 1 -20 -20 V472 a20 20 0 0 1 20 -20 Z" fill="#1B1613"/>
+  <g transform="translate(832 475) scale(1.6)" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+    <path d="M3 3v5h5"/>
+    <path d="M12 7v5l4 2"/>
+  </g>
+  <text x="904" y="508" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">舊存檔點也公開</text>
+</svg>

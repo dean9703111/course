@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">執行給 AI，判斷留給自己</text>
+
+  <!-- 兩條泳道 -->
+  <rect x="72" y="196" width="1136" height="190" rx="28" fill="#F1E7DE"/>
+  <rect x="72" y="416" width="1136" height="190" rx="28" fill="#FFE5D4"/>
+  <!-- AI -->
+  <circle cx="148" cy="291" r="52" fill="#FFFFFF"/>
+  <rect x="116" y="264" width="64" height="54" rx="18" fill="#8A7D73"/>
+  <rect x="126" y="278" width="44" height="22" rx="11" fill="#FFF8F3"/>
+  <circle cx="138" cy="289" r="5" fill="#1B1613"/>
+  <circle cx="158" cy="289" r="5" fill="#1B1613"/>
+  <!-- 我 -->
+  <circle cx="148" cy="511" r="52" fill="#FFFFFF"/>
+  <path d="M118 553 C118 531 130 521 148 521 C166 521 178 531 178 553 Z" fill="#8A7D73"/>
+  <circle cx="148" cy="495" r="20" fill="#FFE5D4"/>
+  <path d="M128 495 C126 475 140 469 150 471 C164 472 170 483 168 495 C162 485 152 482 142 484 C136 486 132 489 128 495 Z" fill="#1B1613"/>
+
+  <!-- 順序線 -->
+  <path d="M319 291 L514 511 L709 291 L904 401 L1099 511" fill="none" stroke="#8A7D73" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 1 整理脈絡（AI） -->
+  <rect x="227" y="241" width="184" height="120" rx="20" fill="#8A7D73" opacity="0.25"/>
+  <rect x="227" y="231" width="184" height="120" rx="20" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="319" y="305" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">整理脈絡</text>
+
+  <!-- 2 決定方向（我） -->
+  <rect x="422" y="463" width="184" height="120" rx="20" fill="#B3470B"/>
+  <rect x="422" y="451" width="184" height="120" rx="20" fill="url(#og)"/>
+  <rect x="442" y="459" width="144" height="5" rx="2.5" fill="#FFFFFF" opacity="0.4"/>
+  <text x="514" y="525" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF">決定方向</text>
+
+  <!-- 3 擬草稿（AI） -->
+  <rect x="617" y="241" width="184" height="120" rx="20" fill="#8A7D73" opacity="0.25"/>
+  <rect x="617" y="231" width="184" height="120" rx="20" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="709" y="305" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">擬草稿</text>
+
+  <!-- 4 檢查（AI 先看，我再看） -->
+  <rect x="812" y="243" width="184" height="340" rx="20" fill="#B3470B"/>
+  <rect x="812" y="231" width="184" height="340" rx="20" fill="#FFFFFF"/>
+  <path d="M812 401 H996 V551 a20 20 0 0 1 -20 20 H832 a20 20 0 0 1 -20 -20 Z" fill="url(#og)"/>
+  <text x="904" y="305" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">檢查</text>
+  <path d="M880 497 L896 513 L928 481" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 5 按傳送（我） -->
+  <rect x="1007" y="463" width="184" height="120" rx="20" fill="#B3470B"/>
+  <rect x="1007" y="451" width="184" height="120" rx="20" fill="url(#og)"/>
+  <rect x="1027" y="459" width="144" height="5" rx="2.5" fill="#FFFFFF" opacity="0.4"/>
+  <text x="1099" y="525" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF">按傳送</text>
+</svg>

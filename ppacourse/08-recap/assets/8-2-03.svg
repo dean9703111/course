@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">關鍵決策由你拍板</text>
+
+  <!-- 步驟一：AI 整理資料 -->
+  <ellipse cx="220" cy="606" rx="140" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="72" y="230" width="296" height="360" rx="24" fill="#F1E7DE"/>
+  <rect x="72" y="220" width="296" height="360" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="140" y="270" width="104" height="132" rx="10" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" transform="rotate(-10 192 336)"/>
+  <rect x="196" y="270" width="104" height="132" rx="10" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" transform="rotate(9 248 336)"/>
+  <rect x="166" y="290" width="108" height="140" rx="10" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M186 324 H254 M186 350 H254 M186 376 H254 M186 402 H232" stroke="#F1E7DE" stroke-width="10" stroke-linecap="round"/>
+  <path d="M186 324 H220" stroke="#8A7D73" stroke-width="10" stroke-linecap="round"/>
+  <text x="220" y="544" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">AI 整理資料</text>
+
+  <!-- 箭頭 -->
+  <path d="M384 400 H414" stroke="#8A7D73" stroke-width="8" stroke-linecap="round"/>
+  <path d="M412 388 L428 400 L412 412 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟二：AI 提出選項 -->
+  <ellipse cx="588" cy="606" rx="140" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="440" y="230" width="296" height="360" rx="24" fill="#F1E7DE"/>
+  <rect x="440" y="220" width="296" height="360" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <g transform="rotate(-14 588 460)">
+    <rect x="548" y="290" width="80" height="108" rx="12" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+    <path d="M572 344 L584 356 L606 332" fill="none" stroke="#1B1613" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="rotate(14 588 460)">
+    <rect x="548" y="290" width="80" height="108" rx="12" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+    <path d="M574 330 H598 L592 324 M602 356 H578 L584 362" fill="none" stroke="#1B1613" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <rect x="548" y="282" width="80" height="108" rx="12" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M576 324 L600 348 M600 324 L576 348" stroke="#1B1613" stroke-width="6" stroke-linecap="round"/>
+  <text x="588" y="544" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">AI 提出選項</text>
+
+  <!-- 箭頭 -->
+  <path d="M752 400 H782" stroke="#F6630F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M780 388 L796 400 L780 412 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟三：你來拍板 -->
+  <ellipse cx="1008" cy="630" rx="190" ry="14" fill="#1B1613" opacity="0.08"/>
+  <rect x="808" y="208" width="400" height="400" rx="28" fill="#B3470B"/>
+  <rect x="808" y="196" width="400" height="400" rx="28" fill="url(#og)"/>
+  <rect x="840" y="206" width="336" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <!-- 法槌 -->
+  <g transform="translate(930 226) scale(6.6)" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m14.5 12.5-8 8a2.119 2.119 0 1 1-3-3l8-8"/>
+    <path d="m16 16 6-6"/>
+    <path d="m8 8 6-6"/>
+    <path d="m9 7 8 8"/>
+    <path d="m21 11-8-8"/>
+  </g>
+  <rect x="848" y="420" width="320" height="60" rx="30" fill="#FFFFFF"/>
+  <text x="1008" y="464" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">錢、人、承諾</text>
+  <text x="1008" y="570" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">你來拍板</text>
+</svg>

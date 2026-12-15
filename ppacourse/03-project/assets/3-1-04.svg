@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">每個新對話，同一份背景</text>
+
+  <!-- Project：指示＋背景資訊 -->
+  <path d="M240 196 a24 24 0 0 1 24 -24 H392 a16 16 0 0 1 13 7 L428 204 H1016 a24 24 0 0 1 24 24 V392 a24 24 0 0 1 -24 24 H264 a24 24 0 0 1 -24 -24 Z" fill="#B3470B"/>
+  <rect x="240" y="228" width="800" height="196" rx="28" fill="#B3470B"/>
+  <rect x="240" y="216" width="800" height="196" rx="28" fill="url(#og)"/>
+  <rect x="272" y="226" width="736" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+
+  <!-- 指示 -->
+  <rect x="280" y="252" width="340" height="132" rx="20" fill="#FFFFFF"/>
+  <rect x="310" y="274" width="68" height="88" rx="10" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M326 298 H362 M326 316 H362 M326 334 H350" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+  <text x="408" y="335" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="48" font-weight="700" fill="#1B1613">指示</text>
+
+  <!-- 背景資訊 -->
+  <rect x="660" y="252" width="340" height="132" rx="20" fill="#FFFFFF"/>
+  <rect x="680" y="290" width="48" height="62" rx="8" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" transform="rotate(-8 704 321)"/>
+  <rect x="704" y="282" width="48" height="62" rx="8" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <rect x="728" y="290" width="48" height="62" rx="8" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" transform="rotate(8 752 321)"/>
+  <text x="798" y="333" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">背景資訊</text>
+
+  <!-- 往下分給每個新對話 -->
+  <path d="M300 440 V470" stroke="#F6630F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M288 468 L300 484 L312 468 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M640 440 V470" stroke="#F6630F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M628 468 L640 484 L652 468 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M980 440 V470" stroke="#F6630F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M968 468 L980 484 L992 468 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 三個新對話 -->
+  <rect x="160" y="514" width="280" height="122" rx="24" fill="#F1E7DE"/>
+  <rect x="160" y="504" width="280" height="122" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <path d="M196 538 H260 a10 10 0 0 1 10 10 V578 a10 10 0 0 1 -10 10 H222 L204 602 V588 H196 a10 10 0 0 1 -10 -10 V548 a10 10 0 0 1 10 -10 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <text x="292" y="580" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">新對話</text>
+  <rect x="500" y="514" width="280" height="122" rx="24" fill="#F1E7DE"/>
+  <rect x="500" y="504" width="280" height="122" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <path d="M536 538 H600 a10 10 0 0 1 10 10 V578 a10 10 0 0 1 -10 10 H562 L544 602 V588 H536 a10 10 0 0 1 -10 -10 V548 a10 10 0 0 1 10 -10 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <text x="632" y="580" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">新對話</text>
+  <rect x="840" y="514" width="280" height="122" rx="24" fill="#F1E7DE"/>
+  <rect x="840" y="504" width="280" height="122" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <path d="M876 538 H940 a10 10 0 0 1 10 10 V578 a10 10 0 0 1 -10 10 H902 L884 602 V588 H876 a10 10 0 0 1 -10 -10 V548 a10 10 0 0 1 10 -10 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <text x="972" y="580" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">新對話</text>
+</svg>

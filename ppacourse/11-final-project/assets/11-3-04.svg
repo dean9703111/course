@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">一次只改一件事</text>
+
+  <!-- 待改清單：一次拿一項 -->
+  <rect x="150" y="240" width="240" height="76" rx="18" fill="#FFFFFF" stroke="#F6630F" stroke-width="6"/>
+  <g transform="translate(173 257) scale(1.75)" fill="none" stroke="#1B1613" stroke-width="2.86" stroke-linecap="round" stroke-linejoin="round">
+    <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+    <circle cx="9" cy="9" r="2"/>
+    <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+  </g>
+  <rect x="230" y="264" width="110" height="12" rx="6" fill="#1B1613"/>
+  <rect x="230" y="286" width="130" height="10" rx="5" fill="#F1E7DE"/>
+  <rect x="150" y="340" width="240" height="76" rx="18" fill="#F1E7DE"/>
+  <g transform="translate(173 357) scale(1.75)" fill="none" stroke="#8A7D73" stroke-width="2.86" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+  </g>
+  <rect x="230" y="364" width="110" height="12" rx="6" fill="#FFFFFF"/>
+  <rect x="230" y="386" width="130" height="10" rx="5" fill="#FFFFFF"/>
+  <rect x="150" y="440" width="240" height="76" rx="18" fill="#F1E7DE"/>
+  <g transform="translate(173 457) scale(1.75)" fill="none" stroke="#8A7D73" stroke-width="2.86" stroke-linecap="round" stroke-linejoin="round">
+    <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/>
+    <path d="M12 18h.01"/>
+  </g>
+  <rect x="230" y="464" width="110" height="12" rx="6" fill="#FFFFFF"/>
+  <rect x="230" y="486" width="130" height="10" rx="5" fill="#FFFFFF"/>
+  <rect x="150" y="540" width="240" height="76" rx="18" fill="#F1E7DE"/>
+  <g transform="translate(173 557) scale(1.75)" fill="none" stroke="#8A7D73" stroke-width="2.86" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+    <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+    <path d="M16 13H8"/>
+    <path d="M16 17H8"/>
+  </g>
+  <rect x="230" y="564" width="110" height="12" rx="6" fill="#FFFFFF"/>
+  <rect x="230" y="586" width="130" height="10" rx="5" fill="#FFFFFF"/>
+  <path d="M402 278 H448" stroke="#F6630F" stroke-width="9" stroke-linecap="round"/>
+  <path d="M446 264 L468 278 L446 292 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 填空式提示詞 -->
+  <ellipse cx="805" cy="604" rx="320" ry="14" fill="#1B1613" opacity="0.08"/>
+  <rect x="480" y="208" width="650" height="376" rx="28" fill="#F1E7DE"/>
+  <rect x="480" y="196" width="650" height="376" rx="28" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <path d="M516 264 L532 278 L516 292" fill="none" stroke="#F6630F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="564" y="240" width="180" height="76" rx="38" fill="#FFE5D4"/>
+  <text x="654" y="293" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">在哪裡</text>
+  <rect x="760" y="271" width="56" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="832" y="240" width="224" height="76" rx="38" fill="#FFE5D4"/>
+  <text x="944" y="293" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">看到什麼</text>
+  <rect x="564" y="371" width="56" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="636" y="340" width="312" height="76" rx="38" fill="#FFE5D4"/>
+  <text x="792" y="393" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">希望變成怎樣</text>
+  <rect x="564" y="450" width="356" height="76" rx="38" fill="#B3470B"/>
+  <rect x="564" y="440" width="356" height="76" rx="38" fill="url(#og)"/>
+  <text x="742" y="493" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">其他地方不要動</text>
+  <circle cx="1074" cy="522" r="28" fill="#F1E7DE"/>
+  <path d="M1074 536 V510 M1063 520 L1074 509 L1085 520" fill="none" stroke="#8A7D73" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

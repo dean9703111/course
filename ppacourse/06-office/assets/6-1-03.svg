@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">先試跑五張，再整批</text>
+
+  <!-- 步驟一：試跑五張 -->
+  <ellipse cx="220" cy="566" rx="140" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="72" y="200" width="296" height="340" rx="24" fill="#F1E7DE"/>
+  <rect x="72" y="190" width="296" height="340" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <g transform="translate(112 286) rotate(-12 42 56)">
+    <path d="M0 0 H84 V112 L70 102 L56 112 L42 102 L28 112 L14 102 L0 112 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M16 26 H68 M16 48 H68 M16 70 H50" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(244 286) rotate(12 42 56)">
+    <path d="M0 0 H84 V112 L70 102 L56 112 L42 102 L28 112 L14 102 L0 112 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M16 26 H68 M16 48 H68 M16 70 H50" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(178 268)">
+    <path d="M0 0 H84 V112 L70 102 L56 112 L42 102 L28 112 L14 102 L0 112 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M16 26 H68 M16 48 H68 M16 70 H50" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <text x="220" y="500" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">試跑五張</text>
+
+  <!-- 箭頭 -->
+  <path d="M384 360 H414" stroke="#8A7D73" stroke-width="8" stroke-linecap="round"/>
+  <path d="M412 348 L428 360 L412 372 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟二：核對一筆 -->
+  <ellipse cx="588" cy="566" rx="140" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="440" y="200" width="296" height="340" rx="24" fill="#F1E7DE"/>
+  <rect x="440" y="190" width="296" height="340" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <g transform="translate(470 262)">
+    <path d="M0 0 H84 V112 L70 102 L56 112 L42 102 L28 112 L14 102 L0 112 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M16 26 H68 M16 48 H68 M16 70 H50" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <path d="M574 310 H602 M574 328 H602" stroke="#1B1613" stroke-width="6" stroke-linecap="round"/>
+  <rect x="622" y="268" width="92" height="104" rx="12" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M622 302 H714 M622 337 H714 M668 268 V372" stroke="#1B1613" stroke-width="4"/>
+  <rect x="674" y="308" width="34" height="23" rx="3" fill="#1B1613"/>
+  <text x="588" y="500" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">核對一筆</text>
+
+  <!-- 箭頭 -->
+  <path d="M752 360 H782" stroke="#F6630F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M780 348 L796 360 L780 372 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟三：整批二十張 -->
+  <ellipse cx="1008" cy="590" rx="190" ry="14" fill="#1B1613" opacity="0.08"/>
+  <rect x="808" y="180" width="400" height="384" rx="28" fill="#B3470B"/>
+  <rect x="808" y="168" width="400" height="384" rx="28" fill="url(#og)"/>
+  <rect x="840" y="178" width="336" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <rect x="868" y="222" width="280" height="226" rx="18" fill="#B3470B"/>
+  <rect x="868" y="212" width="280" height="226" rx="18" fill="#FFFFFF"/>
+  <path d="M868 257 H1148 M868 302 H1148 M868 347 H1148 M868 392 H1148 M962 212 V438 M1056 212 V438" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="884" y="228" width="60" height="12" rx="6" fill="#8A7D73"/>
+  <rect x="978" y="228" width="60" height="12" rx="6" fill="#8A7D73"/>
+  <rect x="1072" y="228" width="60" height="12" rx="6" fill="#8A7D73"/>
+  <rect x="884" y="273" width="62" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="978" y="273" width="52" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="1072" y="273" width="58" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="884" y="318" width="54" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="964" y="304" width="90" height="41" fill="#FFE5D4"/>
+  <rect x="1072" y="318" width="62" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="884" y="363" width="64" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="978" y="363" width="56" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="1072" y="363" width="54" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="884" y="408" width="58" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="978" y="408" width="50" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="1072" y="408" width="60" height="14" rx="7" fill="#F1E7DE"/>
+  <text x="1008" y="512" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">整批二十張</text>
+
+  <!-- 規則 -->
+  <rect x="410" y="600" width="460" height="64" rx="32" fill="#FFE5D4"/>
+  <text x="640" y="645" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#B3470B">看不清楚的留空標黃</text>
+</svg>

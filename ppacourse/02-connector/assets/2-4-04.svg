@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">AI 查完填表，我來抽查</text>
+
+  <!-- 步驟一：AI 自己開分頁查 -->
+  <ellipse cx="212" cy="606" rx="132" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="72" y="230" width="280" height="360" rx="24" fill="#F1E7DE"/>
+  <rect x="72" y="220" width="280" height="360" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="112" y="262" width="168" height="124" rx="12" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M112 294 V274 a12 12 0 0 1 12 -12 H268 a12 12 0 0 1 12 12 V294 Z" fill="#8A7D73" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="144" y="304" width="168" height="124" rx="12" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M144 336 V316 a12 12 0 0 1 12 -12 H300 a12 12 0 0 1 12 12 V336 Z" fill="#1B1613" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="166" y="356" width="112" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="166" y="384" width="80" height="14" rx="7" fill="#F1E7DE"/>
+  <path d="M0 0 V46 L12 35 L21 55 L30 51 L21 31 H37 Z" transform="translate(258 380)" fill="#1B1613" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+  <text x="212" y="536" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">自己開分頁</text>
+
+  <!-- 箭頭 -->
+  <path d="M368 400 H398" stroke="#8A7D73" stroke-width="8" stroke-linecap="round"/>
+  <path d="M396 388 L412 400 L396 412 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟二：填進試算表 -->
+  <ellipse cx="568" cy="606" rx="132" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="428" y="230" width="280" height="360" rx="24" fill="#F1E7DE"/>
+  <rect x="428" y="220" width="280" height="360" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="470" y="266" width="196" height="172" rx="12" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M470 304 V278 a12 12 0 0 1 12 -12 H654 a12 12 0 0 1 12 12 V304 Z" fill="#1B1613"/>
+  <path d="M530 304 V438 M590 304 V438 M470 349 H666 M470 394 H666" stroke="#1B1613" stroke-width="3"/>
+  <g fill="#F1E7DE">
+    <rect x="484" y="320" width="32" height="12" rx="6"/>
+    <rect x="484" y="365" width="32" height="12" rx="6"/>
+    <rect x="484" y="410" width="32" height="12" rx="6"/>
+    <rect x="542" y="320" width="36" height="12" rx="6"/>
+    <rect x="542" y="365" width="36" height="12" rx="6"/>
+    <rect x="542" y="410" width="36" height="12" rx="6"/>
+  </g>
+  <g fill="#FFE5D4" stroke="#B3470B" stroke-width="3">
+    <rect x="602" y="315" width="52" height="22" rx="11"/>
+    <rect x="602" y="360" width="52" height="22" rx="11"/>
+    <rect x="602" y="405" width="52" height="22" rx="11"/>
+  </g>
+  <text x="568" y="536" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">填進試算表</text>
+
+  <!-- 箭頭 -->
+  <path d="M724 400 H754" stroke="#F6630F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M752 388 L768 400 L752 412 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟三：我點開連結抽查（主角） -->
+  <ellipse cx="996" cy="630" rx="200" ry="14" fill="#1B1613" opacity="0.08"/>
+  <rect x="784" y="208" width="424" height="400" rx="28" fill="#B3470B"/>
+  <rect x="784" y="196" width="424" height="400" rx="28" fill="url(#og)"/>
+  <rect x="816" y="206" width="360" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <!-- 帳號頁 -->
+  <rect x="852" y="262" width="264" height="180" rx="18" fill="#B3470B"/>
+  <rect x="852" y="252" width="264" height="180" rx="18" fill="#FFFFFF"/>
+  <circle cx="918" cy="326" r="36" fill="#FFE5D4"/>
+  <path d="M882 326 C878 290 902 280 920 282 C946 284 958 304 954 326 C944 310 928 304 910 308 C898 312 888 318 882 326 Z" fill="#1B1613"/>
+  <rect x="974" y="300" width="112" height="16" rx="8" fill="#1B1613"/>
+  <rect x="974" y="330" width="84" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="882" y="384" width="204" height="14" rx="7" fill="#F1E7DE"/>
+  <!-- 打勾：確認是本人 -->
+  <circle cx="1112" cy="256" r="32" fill="#1B1613" stroke="#FFFFFF" stroke-width="5"/>
+  <path d="M1098 256 L1108 266 L1127 246" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 放大鏡 -->
+  <path d="M1086 446 L1120 480" stroke="#1B1613" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="1052" cy="412" r="46" fill="#FFE5D4" fill-opacity="0.6" stroke="#1B1613" stroke-width="9"/>
+  <text x="996" y="550" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">點開連結抽查</text>
+</svg>

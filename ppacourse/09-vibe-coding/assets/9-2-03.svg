@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">需求講清楚，做法交給 AI</text>
+
+  <!-- 需求卡 -->
+  <ellipse cx="386" cy="654" rx="270" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="96" y="188" width="580" height="444" rx="24" fill="#F1E7DE"/>
+  <rect x="96" y="176" width="580" height="444" rx="24" fill="#FFFFFF"/>
+  <path d="M96 236 V200 a24 24 0 0 1 24 -24 H652 a24 24 0 0 1 24 24 V236 Z" fill="url(#og)"/>
+  <rect x="128" y="198" width="170" height="18" rx="9" fill="#FFFFFF" opacity="0.9"/>
+  <rect x="310" y="198" width="70" height="18" rx="9" fill="#FFFFFF" opacity="0.5"/>
+
+  <!-- 要解決什麼問題 -->
+  <rect x="128" y="250" width="64" height="64" rx="16" fill="#FFF8F3"/>
+  <circle cx="160" cy="282" r="20" fill="none" stroke="#1B1613" stroke-width="5"/>
+  <circle cx="160" cy="282" r="7" fill="#1B1613"/>
+  <text x="220" y="298" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">要解決什麼問題</text>
+  <!-- 給誰用 -->
+  <rect x="128" y="334" width="64" height="64" rx="16" fill="#FFF8F3"/>
+  <circle cx="160" cy="356" r="10" fill="none" stroke="#1B1613" stroke-width="5"/>
+  <path d="M142 388 a18 16 0 0 1 36 0" fill="none" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+  <text x="220" y="382" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">給誰用</text>
+  <!-- 長什麼樣子 -->
+  <rect x="128" y="418" width="64" height="64" rx="16" fill="#FFF8F3"/>
+  <rect x="139" y="433" width="42" height="34" rx="6" fill="none" stroke="#1B1613" stroke-width="5"/>
+  <path d="M139 445 H181" stroke="#1B1613" stroke-width="5"/>
+  <text x="220" y="466" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">長什麼樣子</text>
+
+  <path d="M128 510 H644" stroke="#F1E7DE" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 10"/>
+
+  <!-- 一定要遵守的限制 -->
+  <rect x="112" y="528" width="548" height="76" rx="18" fill="#FFE5D4"/>
+  <rect x="128" y="534" width="64" height="64" rx="16" fill="#FFFFFF"/>
+  <rect x="146" y="564" width="28" height="22" rx="4" fill="none" stroke="#1B1613" stroke-width="5"/>
+  <path d="M152 564 V556 a8 8 0 0 1 16 0 V564" fill="none" stroke="#1B1613" stroke-width="5"/>
+  <text x="220" y="582" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">一定要遵守的限制</text>
+
+  <!-- 交給 AI -->
+  <path d="M704 380 H898" stroke="#F6630F" stroke-width="10" stroke-linecap="round"/>
+  <path d="M894 360 L920 380 L894 400 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+  <!-- 附範例：跟著需求一起送出 -->
+  <rect x="700" y="414" width="232" height="60" rx="30" fill="#FFE5D4"/>
+  <text x="816" y="458" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">附三個範例</text>
+  <ellipse cx="1052" cy="504" rx="100" ry="10" fill="#1B1613" opacity="0.08"/>
+  <g transform="translate(40 18)">
+  <rect x="912" y="262" width="200" height="200" rx="40" fill="#1B1613"/>
+  <path d="M976 302 H966 a10 10 0 0 0 -10 10 V346 a16 16 0 0 1 -16 16 a16 16 0 0 1 16 16 V412 a10 10 0 0 0 10 10 H976" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1048 302 H1058 a10 10 0 0 1 10 10 V346 a16 16 0 0 0 16 16 a16 16 0 0 0 -16 16 V412 a10 10 0 0 1 -10 10 H1048" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1012 336 C1015 354 1020 359 1038 362 C1020 365 1015 370 1012 388 C1009 370 1004 365 986 362 C1004 359 1009 354 1012 336 Z" fill="#FFFFFF"/>
+  </g>
+</svg>

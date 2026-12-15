@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+    <clipPath id="win"><rect x="760" y="236" width="360" height="280" rx="24"/></clipPath>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">用系統的人，自己做工具</text>
+
+  <!-- 左半：提需求、等好幾週（灰調） -->
+  <rect x="72" y="180" width="500" height="470" rx="32" fill="#F1E7DE"/>
+  <!-- 牆上的月曆：一格一格過去 -->
+  <rect x="100" y="212" width="104" height="92" rx="12" fill="#FFFFFF"/>
+  <path d="M100 238 V224 a12 12 0 0 1 12 -12 H192 a12 12 0 0 1 12 12 V238 Z" fill="#8A7D73"/>
+  <rect x="124" y="202" width="8" height="20" rx="4" fill="#1B1613"/>
+  <rect x="172" y="202" width="8" height="20" rx="4" fill="#1B1613"/>
+  <rect x="114" y="250" width="20" height="16" rx="4" fill="#8A7D73"/>
+  <rect x="142" y="250" width="20" height="16" rx="4" fill="#8A7D73"/>
+  <rect x="170" y="250" width="20" height="16" rx="4" fill="#8A7D73"/>
+  <rect x="114" y="276" width="20" height="16" rx="4" fill="#8A7D73"/>
+  <rect x="142" y="276" width="20" height="16" rx="4" fill="#8A7D73"/>
+  <rect x="170" y="276" width="20" height="16" rx="4" fill="#F1E7DE"/>
+  <!-- 人 -->
+  <path d="M150 470 C150 420 192 400 250 400 C308 400 350 420 350 470 Z" fill="#8A7D73"/>
+  <circle cx="250" cy="346" r="46" fill="#FFE5D4"/>
+  <path d="M204 346 C200 302 230 288 254 292 C286 294 300 320 296 346 C284 326 262 318 240 322 C226 326 212 334 204 346 Z" fill="#1B1613"/>
+  <circle cx="234" cy="356" r="5" fill="#1B1613"/>
+  <circle cx="266" cy="356" r="5" fill="#1B1613"/>
+  <path d="M238 380 q6 -6 12 0 q6 6 12 0" fill="none" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
+  <path d="M302 296 L316 282 M310 314 L328 308 M290 280 L294 262" fill="none" stroke="#8A7D73" stroke-width="5" stroke-linecap="round"/>
+  <!-- 筆電背面 -->
+  <rect x="174" y="392" width="152" height="82" rx="10" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  <!-- 桌子 -->
+  <rect x="124" y="490" width="14" height="76" rx="4" fill="#8A7D73"/>
+  <rect x="506" y="490" width="14" height="76" rx="4" fill="#8A7D73"/>
+  <rect x="96" y="478" width="452" height="20" rx="8" fill="#8A7D73"/>
+  <rect x="96" y="468" width="452" height="20" rx="8" fill="#FFFFFF"/>
+  <!-- 沙漏 -->
+  <rect x="396" y="268" width="128" height="16" rx="8" fill="#8A7D73"/>
+  <rect x="396" y="452" width="128" height="16" rx="8" fill="#8A7D73"/>
+  <path d="M412 284 H508 C508 334 472 350 472 368 C472 386 508 402 508 452 H412 C412 402 448 386 448 368 C448 350 412 334 412 284 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M428 312 H492 C484 334 468 346 460 354 C452 346 436 334 428 312 Z" fill="#8A7D73"/>
+  <path d="M460 364 V430" stroke="#8A7D73" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
+  <path d="M426 452 C436 430 484 430 494 452 Z" fill="#8A7D73"/>
+  <text x="322" y="618" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">提需求等好幾週</text>
+
+  <!-- 中間箭頭 -->
+  <ellipse cx="640" cy="476" rx="34" ry="7" fill="#1B1613" opacity="0.08"/>
+  <circle cx="640" cy="424" r="42" fill="#B3470B"/>
+  <circle cx="640" cy="415" r="42" fill="url(#og)"/>
+  <path d="M618 415 H650" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  <path d="M645 401 L663 415 L645 429 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 右半：自己做出來的工具（橘調） -->
+  <rect x="708" y="180" width="500" height="470" rx="32" fill="#FFE5D4"/>
+  <ellipse cx="940" cy="548" rx="196" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="760" y="248" width="360" height="280" rx="24" fill="#F1E7DE"/>
+  <rect x="760" y="236" width="360" height="280" rx="24" fill="#FFFFFF"/>
+  <g clip-path="url(#win)">
+    <rect x="760" y="236" width="360" height="48" fill="#F1E7DE"/>
+  </g>
+  <circle cx="790" cy="260" r="8" fill="#8A7D73"/>
+  <circle cx="816" cy="260" r="8" fill="#8A7D73"/>
+  <circle cx="842" cy="260" r="8" fill="#8A7D73"/>
+  <rect x="792" y="312" width="84" height="18" rx="9" fill="#F1E7DE"/>
+  <rect x="896" y="302" width="192" height="38" rx="10" fill="#FFF8F3" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="792" y="366" width="64" height="18" rx="9" fill="#F1E7DE"/>
+  <rect x="896" y="356" width="192" height="38" rx="10" fill="#FFF8F3" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="792" y="428" width="296" height="60" rx="14" fill="#B3470B"/>
+  <rect x="792" y="420" width="296" height="60" rx="14" fill="url(#og)"/>
+  <rect x="814" y="442" width="92" height="16" rx="8" fill="#FFFFFF" opacity="0.9"/>
+  <rect x="986" y="438" width="80" height="24" rx="12" fill="#FFFFFF"/>
+  <!-- 扳手徽章 -->
+  <circle cx="1112" cy="258" r="50" fill="#B3470B"/>
+  <circle cx="1112" cy="248" r="50" fill="url(#og)"/>
+  <path d="M1078 222 A42 42 0 0 1 1112 206" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" transform="translate(1075.2 211.2) scale(3.1)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="958" y="618" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">自己做出工具</text>
+</svg>

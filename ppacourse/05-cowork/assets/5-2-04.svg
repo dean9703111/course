@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE5D4"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">網頁版也做得出 Excel</text>
+
+  <!-- 左：原始 CSV -->
+  <ellipse cx="212" cy="574" rx="130" ry="10" fill="#1B1613" opacity="0.08"/>
+  <path d="M84 204 H292 L340 252 V560 H84 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M292 204 V252 H340" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <text x="112" y="258" font-family="Inter, Noto Sans TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">CSV</text>
+  <g fill="#F1E7DE">
+    <rect x="112" y="296" width="60" height="14" rx="7"/><rect x="190" y="296" width="44" height="14" rx="7"/><rect x="252" y="296" width="56" height="14" rx="7"/>
+    <rect x="112" y="336" width="60" height="14" rx="7"/><rect x="190" y="336" width="44" height="14" rx="7"/><rect x="252" y="336" width="56" height="14" rx="7"/>
+    <rect x="112" y="376" width="60" height="14" rx="7"/><rect x="190" y="376" width="44" height="14" rx="7"/><rect x="252" y="376" width="56" height="14" rx="7"/>
+    <rect x="112" y="456" width="60" height="14" rx="7"/><rect x="190" y="456" width="44" height="14" rx="7"/><rect x="252" y="456" width="56" height="14" rx="7"/>
+    <rect x="112" y="496" width="60" height="14" rx="7"/><rect x="190" y="496" width="44" height="14" rx="7"/><rect x="252" y="496" width="56" height="14" rx="7"/>
+  </g>
+  <g fill="#8A7D73">
+    <circle cx="181" cy="310" r="4"/><circle cx="243" cy="310" r="4"/>
+    <circle cx="181" cy="350" r="4"/><circle cx="243" cy="350" r="4"/>
+    <circle cx="181" cy="390" r="4"/><circle cx="243" cy="390" r="4"/>
+    <circle cx="181" cy="430" r="4"/><circle cx="243" cy="430" r="4"/>
+    <circle cx="181" cy="470" r="4"/><circle cx="243" cy="470" r="4"/>
+    <circle cx="181" cy="510" r="4"/><circle cx="243" cy="510" r="4"/>
+  </g>
+  <!-- 挑一個月份 -->
+  <rect x="112" y="416" width="60" height="14" rx="7" fill="#1B1613"/>
+  <rect x="190" y="416" width="44" height="14" rx="7" fill="#1B1613"/>
+  <rect x="252" y="416" width="56" height="14" rx="7" fill="#1B1613"/>
+  <rect x="100" y="402" width="224" height="42" rx="12" fill="none" stroke="#B3470B" stroke-width="5" stroke-dasharray="12 8"/>
+  <text x="212" y="634" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">挑一個月對照</text>
+
+  <!-- 箭頭 -->
+  <path d="M362 360 H416" stroke="#F6630F" stroke-width="10" stroke-linecap="round"/>
+  <path d="M412 342 L436 360 L412 378 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 右：回購率追蹤.xlsx -->
+  <ellipse cx="832" cy="664" rx="360" ry="14" fill="#1B1613" opacity="0.08"/>
+  <rect x="456" y="196" width="752" height="452" rx="26" fill="#F1E7DE"/>
+  <rect x="456" y="184" width="752" height="452" rx="26" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <path d="M456 250 V210 a26 26 0 0 1 26 -26 H1182 a26 26 0 0 1 26 26 V250 Z" fill="#F1E7DE"/>
+  <text x="488" y="232" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="36" font-weight="700" fill="#1B1613">回購率追蹤.xlsx</text>
+  <!-- 數據表 -->
+  <rect x="484" y="278" width="232" height="40" rx="8" fill="#FFE5D4"/>
+  <g fill="none" stroke="#F1E7DE" stroke-width="3">
+    <path d="M484 358 H716 M484 398 H716 M484 438 H716 M484 478 H716 M484 518 H716 M484 558 H716 M600 278 V598"/>
+    <rect x="484" y="278" width="232" height="320" rx="8"/>
+  </g>
+  <g fill="#F1E7DE">
+    <rect x="500" y="332" width="64" height="12" rx="6"/><rect x="620" y="332" width="56" height="12" rx="6"/>
+    <rect x="500" y="372" width="64" height="12" rx="6"/><rect x="620" y="372" width="56" height="12" rx="6"/>
+    <rect x="500" y="452" width="64" height="12" rx="6"/><rect x="620" y="452" width="56" height="12" rx="6"/>
+    <rect x="500" y="492" width="64" height="12" rx="6"/><rect x="620" y="492" width="56" height="12" rx="6"/>
+    <rect x="500" y="532" width="64" height="12" rx="6"/><rect x="620" y="532" width="56" height="12" rx="6"/>
+    <rect x="500" y="572" width="64" height="12" rx="6"/><rect x="620" y="572" width="56" height="12" rx="6"/>
+  </g>
+  <rect x="500" y="412" width="64" height="12" rx="6" fill="#1B1613"/>
+  <rect x="620" y="412" width="56" height="12" rx="6" fill="#1B1613"/>
+  <rect x="474" y="398" width="252" height="40" rx="10" fill="none" stroke="#B3470B" stroke-width="5" stroke-dasharray="12 8"/>
+  <!-- 每月回購率折線圖 -->
+  <path d="M770 288 V588 H1180" fill="none" stroke="#1B1613" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M790 528 L860 484 L930 500 L1000 420 L1070 392 L1150 330 V586 H790 Z" fill="url(#area)"/>
+  <path d="M790 528 L860 484 L930 500 L1000 420 L1070 392 L1150 330" fill="none" stroke="url(#og)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="790" cy="528" r="11" fill="#FFFFFF" stroke="#F6630F" stroke-width="6"/>
+  <circle cx="860" cy="484" r="11" fill="#FFFFFF" stroke="#F6630F" stroke-width="6"/>
+  <circle cx="930" cy="500" r="11" fill="#FFFFFF" stroke="#F6630F" stroke-width="6"/>
+  <circle cx="1000" cy="420" r="11" fill="#FFFFFF" stroke="#F6630F" stroke-width="6"/>
+  <circle cx="1070" cy="392" r="11" fill="#FFFFFF" stroke="#F6630F" stroke-width="6"/>
+  <circle cx="1150" cy="330" r="11" fill="#FFFFFF" stroke="#F6630F" stroke-width="6"/>
+</svg>

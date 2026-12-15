@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">用白話文，請 AI 做工具</text>
+
+  <!-- 步驟一：說清楚需求 -->
+  <ellipse cx="220" cy="564" rx="140" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="72" y="214" width="296" height="334" rx="24" fill="#F1E7DE"/>
+  <rect x="72" y="204" width="296" height="334" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <path d="M136 246 H304 a24 24 0 0 1 24 24 V358 a24 24 0 0 1 -24 24 H190 L148 418 V382 H136 a24 24 0 0 1 -24 -24 V270 a24 24 0 0 1 24 -24 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M146 288 H294 M146 316 H270 M146 344 H228" stroke="#1B1613" stroke-width="8" stroke-linecap="round"/>
+  <text x="220" y="500" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">說清楚需求</text>
+
+  <!-- 箭頭 -->
+  <path d="M384 371 H414" stroke="#8A7D73" stroke-width="8" stroke-linecap="round"/>
+  <path d="M412 359 L428 371 L412 383 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟二：AI 寫程式（不用看懂） -->
+  <ellipse cx="588" cy="564" rx="140" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="440" y="214" width="296" height="334" rx="24" fill="#F1E7DE"/>
+  <rect x="440" y="204" width="296" height="334" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="500" y="250" width="176" height="164" rx="14" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M546 280 H540 a8 8 0 0 0 -8 8 V316 a12 12 0 0 1 -12 12 a12 12 0 0 1 12 12 V368 a8 8 0 0 0 8 8 H546" fill="none" stroke="#8A7D73" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M630 280 H636 a8 8 0 0 1 8 8 V316 a12 12 0 0 0 12 12 a12 12 0 0 0 -12 12 V368 a8 8 0 0 1 -8 8 H630" fill="none" stroke="#8A7D73" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M562 302 H614 M562 328 H600 M562 354 H614" stroke="#F1E7DE" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="672" cy="254" r="30" fill="#1B1613" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M672 236 C674 248 678 252 690 254 C678 256 674 260 672 272 C670 260 666 256 654 254 C666 252 670 248 672 236 Z" fill="#FFFFFF"/>
+  <text x="588" y="500" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">AI 寫程式</text>
+  <rect x="418" y="586" width="340" height="64" rx="32" fill="#F1E7DE"/>
+  <text x="588" y="631" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">不用看懂程式碼</text>
+
+  <!-- 箭頭 -->
+  <path d="M752 371 H782" stroke="#F6630F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M780 359 L796 371 L780 383 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟三：調整成品 -->
+  <ellipse cx="1008" cy="590" rx="190" ry="14" fill="#1B1613" opacity="0.08"/>
+  <rect x="808" y="200" width="400" height="370" rx="28" fill="#B3470B"/>
+  <rect x="808" y="188" width="400" height="370" rx="28" fill="url(#og)"/>
+  <rect x="840" y="198" width="336" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <rect x="862" y="246" width="292" height="196" rx="18" fill="#B3470B"/>
+  <rect x="862" y="236" width="292" height="196" rx="18" fill="#FFFFFF"/>
+  <path d="M862 272 V254 a18 18 0 0 1 18 -18 H1136 a18 18 0 0 1 18 18 V272 Z" fill="#F1E7DE"/>
+  <circle cx="886" cy="254" r="6" fill="#8A7D73"/>
+  <circle cx="906" cy="254" r="6" fill="#8A7D73"/>
+  <circle cx="926" cy="254" r="6" fill="#8A7D73"/>
+  <rect x="888" y="296" width="92" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="1004" y="288" width="124" height="32" rx="10" fill="#FFF8F3" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="888" y="342" width="72" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="1004" y="334" width="124" height="32" rx="10" fill="#FFE5D4" stroke="#F6630F" stroke-width="4"/>
+  <rect x="888" y="384" width="240" height="30" rx="10" fill="#FFE5D4"/>
+  <path d="M0 0 V46 L12 35 L21 55 L30 51 L21 31 H37 Z" transform="translate(1086 348) scale(1.1)" fill="#1B1613" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
+  <text x="1008" y="512" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">調整成品</text>
+</svg>

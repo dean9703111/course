@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+    <clipPath id="diff"><rect x="704" y="196" width="504" height="324" rx="24"/></clipPath>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">每一版改了哪裡，都有紀錄</text>
+
+  <!-- 存檔點清單（新的在上） -->
+  <path d="M108 238 V478" stroke="#8A7D73" stroke-width="6" stroke-linecap="round"/>
+  <!-- 加上報價日期 -->
+  <rect x="148" y="204" width="500" height="84" rx="20" fill="#B3470B"/>
+  <rect x="148" y="196" width="500" height="84" rx="20" fill="url(#og)"/>
+  <circle cx="108" cy="238" r="20" fill="url(#og)" stroke="#FFFFFF" stroke-width="5"/>
+  <text x="178" y="252" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF">加上報價日期</text>
+  <rect x="560" y="232" width="60" height="12" rx="6" fill="#FFFFFF" opacity="0.6"/>
+  <!-- 報價單計算機第一版 -->
+  <rect x="148" y="326" width="500" height="84" rx="20" fill="#F1E7DE"/>
+  <rect x="148" y="316" width="500" height="84" rx="20" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <circle cx="108" cy="358" r="16" fill="#FFFFFF" stroke="#8A7D73" stroke-width="6"/>
+  <text x="178" y="372" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">報價單計算機第一版</text>
+  <rect x="560" y="352" width="60" height="12" rx="6" fill="#F1E7DE"/>
+  <!-- 建立 Repository -->
+  <rect x="148" y="446" width="500" height="84" rx="20" fill="#F1E7DE"/>
+  <rect x="148" y="436" width="500" height="84" rx="20" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <circle cx="108" cy="478" r="16" fill="#FFFFFF" stroke="#8A7D73" stroke-width="6"/>
+  <text x="178" y="492" font-family="Inter, Noto Sans TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">建立 Repository</text>
+  <rect x="560" y="472" width="60" height="12" rx="6" fill="#F1E7DE"/>
+
+  <!-- 點進最新一筆：改了哪裡 -->
+  <path d="M648 238 H704" stroke="#F6630F" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="956" cy="540" rx="240" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="704" y="206" width="504" height="324" rx="24" fill="#F1E7DE"/>
+  <rect x="704" y="196" width="504" height="324" rx="24" fill="#FFFFFF"/>
+  <g clip-path="url(#diff)">
+    <rect x="704" y="196" width="504" height="52" fill="#F1E7DE"/>
+  </g>
+  <rect x="704" y="196" width="504" height="324" rx="24" fill="none" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="732" y="214" width="150" height="16" rx="8" fill="#8A7D73"/>
+  <!-- 拿掉的 -->
+  <rect x="724" y="266" width="464" height="40" rx="8" fill="#F1E7DE"/>
+  <path d="M742 286 H760" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+  <rect x="782" y="280" width="220" height="12" rx="6" fill="#8A7D73"/>
+  <rect x="724" y="312" width="464" height="40" rx="8" fill="#F1E7DE"/>
+  <path d="M742 332 H760" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+  <rect x="782" y="326" width="170" height="12" rx="6" fill="#8A7D73"/>
+  <!-- 新增的 -->
+  <rect x="724" y="358" width="464" height="40" rx="8" fill="#FFE5D4"/>
+  <path d="M742 378 H760 M751 369 V387" stroke="#B3470B" stroke-width="5" stroke-linecap="round"/>
+  <rect x="782" y="372" width="250" height="12" rx="6" fill="#B3470B" opacity="0.5"/>
+  <rect x="724" y="404" width="464" height="40" rx="8" fill="#FFE5D4"/>
+  <path d="M742 424 H760 M751 415 V433" stroke="#B3470B" stroke-width="5" stroke-linecap="round"/>
+  <rect x="782" y="418" width="200" height="12" rx="6" fill="#B3470B" opacity="0.5"/>
+  <rect x="782" y="466" width="260" height="12" rx="6" fill="#F1E7DE"/>
+
+  <!-- 回到舊版 -->
+  <rect x="148" y="566" width="500" height="72" rx="36" fill="#F1E7DE"/>
+  <g transform="translate(176 584) scale(1.5)" fill="none" stroke="#1B1613" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+    <path d="M3 3v5h5"/>
+    <path d="M12 7v5l4 2"/>
+  </g>
+  <text x="230" y="616" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">有問題可以回到舊版</text>
+</svg>

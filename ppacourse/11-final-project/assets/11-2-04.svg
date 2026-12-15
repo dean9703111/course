@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">不公開的先移走再存檔</text>
+
+  <!-- 時間軸：之後的存檔點 -->
+  <path d="M664 440 H1180" stroke="#8A7D73" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round"/>
+  <circle cx="840" cy="440" r="50" fill="#FFF8F3" stroke="#8A7D73" stroke-width="4" stroke-dasharray="10 9"/>
+  <circle cx="1090" cy="440" r="50" fill="#FFF8F3" stroke="#8A7D73" stroke-width="4" stroke-dasharray="10 9"/>
+  <text x="965" y="560" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">之後每一版再加一筆</text>
+
+  <!-- 存進去的檔案 -->
+  <rect x="72" y="356" width="330" height="72" rx="36" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <g transform="translate(92 372) scale(1.66667)" fill="none" stroke="#1B1613" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" fill="#FFFFFF"/>
+    <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+    <path d="M16 13H8"/>
+    <path d="M16 17H8"/>
+  </g>
+  <text x="152" y="407" font-family="Inter, Noto Sans TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">spec.md</text>
+  <rect x="72" y="452" width="330" height="72" rx="36" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <path d="M98 470 a5 5 0 0 0 -5 5 V500 a5 5 0 0 0 5 5 H130 a5 5 0 0 0 5 -5 V482 a5 5 0 0 0 -5 -5 H114 l-6 -7 Z" fill="#B3470B"/>
+  <rect x="93" y="481" width="42" height="24" rx="5" fill="url(#og)"/>
+  <text x="152" y="503" font-family="Inter, Noto Sans TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">materials</text>
+  <path d="M416 440 H446" stroke="#F6630F" stroke-width="9" stroke-linecap="round"/>
+  <path d="M444 426 L466 440 L444 454 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 存檔前移出去的內部備註 -->
+  <rect x="72" y="564" width="330" height="72" rx="36" fill="#F1E7DE" stroke="#8A7D73" stroke-width="3" stroke-dasharray="10 8"/>
+  <g transform="translate(92 580) scale(1.66667)" fill="none" stroke="#8A7D73" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+    <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+    <path d="M16 13H8"/>
+    <path d="M16 17H8"/>
+  </g>
+  <text x="152" y="615" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">內部備註</text>
+  <circle cx="392" cy="568" r="26" fill="#1B1613" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M382 558 L402 578 M402 558 L382 578" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- 第一個存檔點 -->
+  <ellipse cx="560" cy="552" rx="76" ry="10" fill="#1B1613" opacity="0.08"/>
+  <circle cx="560" cy="452" r="84" fill="#B3470B"/>
+  <circle cx="560" cy="440" r="84" fill="url(#og)"/>
+  <path d="M502 403 A68 68 0 0 1 560 372" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.45"/>
+  <g transform="translate(516 396) scale(3.66667)" fill="none" stroke="#FFFFFF" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+    <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/>
+    <path d="M7 3v4a1 1 0 0 0 1 1h7"/>
+  </g>
+  <!-- 說明卡 -->
+  <rect x="310" y="224" width="500" height="96" rx="26" fill="#F1E7DE"/>
+  <rect x="310" y="214" width="500" height="96" rx="26" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <path d="M540 308 L560 332 L580 308 Z" fill="#FFFFFF"/>
+  <text x="560" y="278" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">專案起點：規格與素材</text>
+</svg>

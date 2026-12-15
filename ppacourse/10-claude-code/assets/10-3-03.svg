@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">Skill 登入就同步過來</text>
+
+  <!-- 步驟一：Claude 裡開啟的 Skill -->
+  <ellipse cx="222" cy="606" rx="140" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="72" y="230" width="300" height="360" rx="24" fill="#F1E7DE"/>
+  <rect x="72" y="220" width="300" height="360" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <path d="M166 256 H252 L282 286 V410 H166 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M252 256 V286 H282" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M188 318 H258 M188 346 H258 M188 374 H236" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+  <rect x="164" y="438" width="116" height="56" rx="28" fill="url(#og)"/>
+  <circle cx="252" cy="466" r="21" fill="#FFFFFF"/>
+  <text x="222" y="554" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">Claude 開啟</text>
+
+  <!-- 箭頭 -->
+  <path d="M382 400 H398" stroke="#8A7D73" stroke-width="8" stroke-linecap="round"/>
+  <path d="M396 388 L412 400 L396 412 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟二：Claude Code 的 /skills 清單 -->
+  <ellipse cx="600" cy="606" rx="160" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="420" y="230" width="360" height="360" rx="24" fill="#F1E7DE"/>
+  <rect x="420" y="220" width="360" height="360" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="446" y="248" width="308" height="236" rx="16" fill="#241B15"/>
+  <path d="M446 282 V264 a16 16 0 0 1 16 -16 H738 a16 16 0 0 1 16 16 V282 Z" fill="#1B1613"/>
+  <circle cx="466" cy="265" r="6" fill="#8A7D73"/>
+  <circle cx="486" cy="265" r="6" fill="#8A7D73"/>
+  <circle cx="506" cy="265" r="6" fill="#8A7D73"/>
+  <path d="M470 314 L482 325 L470 336" fill="none" stroke="#F6630F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="496" y="338" font-family="Inter, Noto Sans TC, sans-serif" font-size="36" font-weight="700" fill="#FFFFFF">/skills</text>
+  <rect x="462" y="362" width="276" height="56" rx="12" fill="#FFE5D4"/>
+  <text x="478" y="402" font-family="Inter, Noto Sans TC, sans-serif" font-size="36" font-weight="700" fill="#1B1613">work-report</text>
+  <rect x="478" y="440" width="180" height="14" rx="7" fill="#8A7D73"/>
+  <text x="600" y="554" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">自動同步過來</text>
+
+  <!-- 箭頭 -->
+  <path d="M790 400 H806" stroke="#F6630F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M804 388 L820 400 L804 412 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟三：一句話觸發，產出週報 -->
+  <ellipse cx="1018" cy="630" rx="180" ry="14" fill="#1B1613" opacity="0.08"/>
+  <rect x="828" y="208" width="380" height="400" rx="28" fill="#B3470B"/>
+  <rect x="828" y="196" width="380" height="400" rx="28" fill="url(#og)"/>
+  <rect x="860" y="206" width="316" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <rect x="852" y="232" width="332" height="66" rx="33" fill="#FFFFFF"/>
+  <text x="1018" y="278" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="36" font-weight="700" fill="#1B1613">幫我寫這週的週報</text>
+  <rect x="920" y="322" width="196" height="176" rx="12" fill="#FFFFFF"/>
+  <rect x="940" y="342" width="6" height="26" rx="3" fill="#F6630F"/>
+  <rect x="956" y="348" width="120" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="940" y="380" width="6" height="26" rx="3" fill="#F6630F"/>
+  <rect x="956" y="386" width="100" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="940" y="418" width="6" height="26" rx="3" fill="#F6630F"/>
+  <rect x="956" y="424" width="130" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="940" y="456" width="6" height="26" rx="3" fill="#F6630F"/>
+  <rect x="956" y="462" width="90" height="14" rx="7" fill="#F1E7DE"/>
+  <text x="1018" y="554" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">一句話就觸發</text>
+</svg>

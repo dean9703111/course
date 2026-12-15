@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">需求拆成四段來寫</text>
+
+  <!-- 規格文件 -->
+  <ellipse cx="640" cy="684" rx="540" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="72" y="180" width="1136" height="490" rx="26" fill="#F1E7DE"/>
+  <rect x="72" y="168" width="1136" height="490" rx="26" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <path d="M72 236 V194 a26 26 0 0 1 26 -26 H1182 a26 26 0 0 1 26 26 V236 Z" fill="#F1E7DE"/>
+  <text x="104" y="216" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">個人品牌頁規格</text>
+
+  <!-- 目的 -->
+  <rect x="96" y="256" width="532" height="180" rx="22" fill="#FFF8F3" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="124" y="280" width="72" height="72" rx="16" fill="#FFE5D4"/>
+  <g transform="translate(137 293) scale(1.91667)" fill="none" stroke="#1B1613" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/>
+    <circle cx="12" cy="12" r="6"/>
+    <circle cx="12" cy="12" r="2"/>
+  </g>
+  <text x="220" y="333" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="48" font-weight="900" fill="#1B1613">目的<tspan x="124" y="408" font-size="40" font-weight="700">要幫我達成什麼事</tspan></text>
+
+  <!-- 對象 -->
+  <rect x="652" y="256" width="532" height="180" rx="22" fill="#FFF8F3" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="680" y="280" width="72" height="72" rx="16" fill="#FFE5D4"/>
+  <g transform="translate(693 293) scale(1.91667)" fill="none" stroke="#1B1613" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+    <circle cx="12" cy="7" r="4"/>
+  </g>
+  <text x="776" y="333" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="48" font-weight="900" fill="#1B1613">對象<tspan x="680" y="408" font-size="40" font-weight="700">誰會來看、用什麼裝置</tspan></text>
+
+  <!-- 內容區塊（最重要） -->
+  <rect x="96" y="464" width="532" height="180" rx="22" fill="#B3470B"/>
+  <rect x="96" y="454" width="532" height="180" rx="22" fill="url(#og)"/>
+  <rect x="124" y="462" width="476" height="5" rx="2.5" fill="#FFFFFF" opacity="0.4"/>
+  <rect x="124" y="478" width="72" height="72" rx="16" fill="#FFFFFF"/>
+  <g transform="translate(137 491) scale(1.91667)" fill="none" stroke="#F6630F" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round">
+    <rect width="7" height="7" x="3" y="3" rx="1"/>
+    <rect width="7" height="7" x="3" y="14" rx="1"/>
+    <path d="M14 4h7 M14 9h7 M14 15h7 M14 20h7"/>
+  </g>
+  <text x="220" y="531" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="48" font-weight="900" fill="#FFFFFF">內容區塊<tspan x="124" y="606" font-size="40" font-weight="700">由上到下有哪幾區</tspan></text>
+  <rect x="456" y="486" width="144" height="56" rx="28" fill="#1B1613"/>
+  <text x="528" y="527" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="36" font-weight="700" fill="#FFFFFF">最重要</text>
+
+  <!-- 風格 -->
+  <rect x="652" y="454" width="532" height="180" rx="22" fill="#FFF8F3" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="680" y="478" width="72" height="72" rx="16" fill="#FFE5D4"/>
+  <g transform="translate(693 491) scale(1.91667)" fill="none" stroke="#1B1613" stroke-width="2.61" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="13.5" cy="6.5" r=".5" fill="#1B1613"/>
+    <circle cx="17.5" cy="10.5" r=".5" fill="#1B1613"/>
+    <circle cx="8.5" cy="7.5" r=".5" fill="#1B1613"/>
+    <circle cx="6.5" cy="12.5" r=".5" fill="#1B1613"/>
+    <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+  </g>
+  <text x="776" y="531" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="48" font-weight="900" fill="#1B1613">風格<tspan x="680" y="606" font-size="40" font-weight="700">整體的感覺、主要的顏色</tspan></text>
+</svg>

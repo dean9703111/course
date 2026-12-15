@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">把多輪對話，打包成 Skill</text>
+
+  <!-- 步驟一：先做一次（來回修改） -->
+  <ellipse cx="220" cy="606" rx="140" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="72" y="230" width="296" height="360" rx="24" fill="#F1E7DE"/>
+  <rect x="72" y="220" width="296" height="360" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="168" y="250" width="172" height="42" rx="21" fill="#FFE5D4"/>
+  <rect x="100" y="306" width="180" height="42" rx="21" fill="#FFFFFF" stroke="#1B1613" stroke-width="4"/>
+  <rect x="124" y="321" width="110" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="192" y="265" width="110" height="12" rx="6" fill="#B3470B" opacity="0.45"/>
+  <rect x="188" y="362" width="152" height="42" rx="21" fill="#FFE5D4"/>
+  <rect x="212" y="377" width="90" height="12" rx="6" fill="#B3470B" opacity="0.45"/>
+  <rect x="100" y="418" width="164" height="42" rx="21" fill="#FFFFFF" stroke="#1B1613" stroke-width="4"/>
+  <rect x="124" y="433" width="96" height="12" rx="6" fill="#F1E7DE"/>
+  <text x="220" y="544" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">先做一次</text>
+
+  <!-- 箭頭 -->
+  <path d="M384 400 H414" stroke="#8A7D73" stroke-width="8" stroke-linecap="round"/>
+  <path d="M412 388 L428 400 L412 412 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟二：拆步驟（刪掉只適用一次的） -->
+  <ellipse cx="588" cy="606" rx="140" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="440" y="230" width="296" height="360" rx="24" fill="#F1E7DE"/>
+  <rect x="440" y="220" width="296" height="360" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="510" y="256" width="156" height="200" rx="12" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <circle cx="536" cy="296" r="7" fill="#F6630F"/>
+  <rect x="552" y="290" width="88" height="12" rx="6" fill="#F1E7DE"/>
+  <circle cx="536" cy="336" r="7" fill="#F6630F"/>
+  <rect x="552" y="330" width="72" height="12" rx="6" fill="#F1E7DE"/>
+  <circle cx="536" cy="376" r="7" fill="#8A7D73"/>
+  <rect x="552" y="370" width="88" height="12" rx="6" fill="#F1E7DE"/>
+  <path d="M526 376 H650" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="536" cy="416" r="7" fill="#F6630F"/>
+  <rect x="552" y="410" width="64" height="12" rx="6" fill="#F1E7DE"/>
+  <text x="588" y="544" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">拆步驟</text>
+
+  <!-- 箭頭 -->
+  <path d="M752 400 H782" stroke="#F6630F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M780 388 L796 400 L780 412 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟三：打包 -->
+  <ellipse cx="1008" cy="630" rx="190" ry="14" fill="#1B1613" opacity="0.08"/>
+  <rect x="808" y="208" width="400" height="400" rx="28" fill="#B3470B"/>
+  <rect x="808" y="196" width="400" height="400" rx="28" fill="url(#og)"/>
+  <rect x="840" y="206" width="336" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <ellipse cx="1008" cy="470" rx="96" ry="10" fill="#1B1613" opacity="0.15"/>
+  <rect x="928" y="328" width="160" height="128" rx="8" fill="#FFFFFF"/>
+  <rect x="990" y="328" width="36" height="128" fill="#FFE5D4"/>
+  <rect x="928" y="328" width="160" height="128" rx="8" fill="none" stroke="#1B1613" stroke-width="5"/>
+  <rect x="914" y="290" width="188" height="44" rx="8" fill="#FFFFFF"/>
+  <rect x="990" y="290" width="36" height="44" fill="#FFE5D4"/>
+  <rect x="914" y="290" width="188" height="44" rx="8" fill="none" stroke="#1B1613" stroke-width="5"/>
+  <path d="M944 420 H972 M944 436 H962" stroke="#F1E7DE" stroke-width="6" stroke-linecap="round"/>
+  <text x="1008" y="544" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">打包</text>
+</svg>

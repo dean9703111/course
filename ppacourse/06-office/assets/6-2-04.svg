@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+    <clipPath id="sl"><rect x="316" y="192" width="648" height="364" rx="22"/></clipPath>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">交出去前，照五點驗收</text>
+
+  <g transform="translate(0 26)">
+  <!-- 產出的簡報 -->
+  <ellipse cx="640" cy="576" rx="320" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="316" y="204" width="648" height="364" rx="22" fill="#F1E7DE"/>
+  <rect x="316" y="192" width="648" height="364" rx="22" fill="#FFFFFF"/>
+  <g clip-path="url(#sl)">
+    <rect x="316" y="192" width="648" height="72" fill="#B3470B"/>
+  </g>
+  <rect x="316" y="192" width="648" height="364" rx="22" fill="none" stroke="#F1E7DE" stroke-width="3"/>
+  <!-- 標題文字＋可編輯游標 -->
+  <rect x="356" y="218" width="226" height="22" rx="11" fill="#FFFFFF"/>
+  <path d="M600 210 V248 M592 210 H608 M592 248 H608" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <!-- 模板的配色標記 -->
+  <rect x="890" y="210" width="38" height="38" rx="9" fill="#FFE5D4"/>
+  <!-- 內文框 -->
+  <rect x="350" y="292" width="266" height="134" rx="10" fill="none" stroke="#8A7D73" stroke-width="3" stroke-dasharray="10 8"/>
+  <rect x="370" y="312" width="170" height="18" rx="9" fill="#1B1613"/>
+  <rect x="370" y="348" width="220" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="370" y="374" width="196" height="12" rx="6" fill="#F1E7DE"/>
+  <rect x="370" y="400" width="214" height="12" rx="6" fill="#F1E7DE"/>
+  <!-- 數字卡 -->
+  <rect x="350" y="448" width="250" height="84" rx="16" fill="#FFE5D4"/>
+  <rect x="374" y="466" width="112" height="26" rx="13" fill="#1B1613"/>
+  <rect x="374" y="506" width="170" height="12" rx="6" fill="#B3470B" opacity="0.55"/>
+  <!-- 圖表 -->
+  <path d="M652 294 V528 H930" fill="none" stroke="#1B1613" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="676" y="458" width="40" height="70" rx="5" fill="#B3470B"/>
+  <rect x="732" y="408" width="40" height="120" rx="5" fill="#FFE5D4" stroke="#B3470B" stroke-width="4"/>
+  <rect x="788" y="432" width="40" height="96" rx="5" fill="#B3470B"/>
+  <rect x="844" y="368" width="40" height="160" rx="5" fill="#FFE5D4" stroke="#B3470B" stroke-width="4"/>
+
+  <!-- 引線 -->
+  <path d="M288 229 H340 M288 359 H350 M288 490 H350 M992 229 H948 M992 448 H904" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="340" cy="229" r="10" fill="#F6630F" stroke="#FFFFFF" stroke-width="4"/>
+  <circle cx="350" cy="359" r="10" fill="#F6630F" stroke="#FFFFFF" stroke-width="4"/>
+  <circle cx="350" cy="490" r="10" fill="#F6630F" stroke="#FFFFFF" stroke-width="4"/>
+  <circle cx="948" cy="229" r="10" fill="#F6630F" stroke="#FFFFFF" stroke-width="4"/>
+  <circle cx="904" cy="448" r="10" fill="#F6630F" stroke="#FFFFFF" stroke-width="4"/>
+
+  <!-- 左側三點 -->
+  <rect x="72" y="201" width="216" height="72" rx="36" fill="#F1E7DE"/>
+  <rect x="72" y="193" width="216" height="72" rx="36" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <circle cx="116" cy="229" r="24" fill="url(#og)"/>
+  <path d="M105 229 L113 237 L128 221" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="152" y="243" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">打得開</text>
+
+  <rect x="72" y="331" width="216" height="72" rx="36" fill="#F1E7DE"/>
+  <rect x="72" y="323" width="216" height="72" rx="36" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <circle cx="116" cy="359" r="24" fill="url(#og)"/>
+  <path d="M105 359 L113 367 L128 351" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="152" y="373" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">沒跑版</text>
+
+  <rect x="72" y="462" width="216" height="72" rx="36" fill="#F1E7DE"/>
+  <rect x="72" y="454" width="216" height="72" rx="36" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <circle cx="116" cy="490" r="24" fill="url(#og)"/>
+  <path d="M105 490 L113 498 L128 482" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="152" y="504" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">對得上</text>
+
+  <!-- 右側兩點 -->
+  <rect x="992" y="201" width="216" height="72" rx="36" fill="#F1E7DE"/>
+  <rect x="992" y="193" width="216" height="72" rx="36" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <circle cx="1036" cy="229" r="24" fill="url(#og)"/>
+  <path d="M1025 229 L1033 237 L1048 221" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1072" y="243" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">照模板</text>
+
+  <rect x="992" y="420" width="216" height="72" rx="36" fill="#F1E7DE"/>
+  <rect x="992" y="412" width="216" height="72" rx="36" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <circle cx="1036" cy="448" r="24" fill="url(#og)"/>
+  <path d="M1025 448 L1033 456 L1048 440" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1072" y="462" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">圖放對</text>
+  </g>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+    <clipPath id="av"><circle cx="322" cy="446" r="100"/></clipPath>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">接上工具，不再當搬運工</text>
+
+  <!-- 左半：在信箱與 AI 之間來回搬（灰調） -->
+  <rect x="72" y="180" width="500" height="470" rx="32" fill="#F1E7DE"/>
+  <!-- 信箱 -->
+  <rect x="100" y="208" width="136" height="100" rx="14" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  <rect x="128" y="230" width="80" height="56" rx="6" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  <path d="M130 234 L168 260 L206 234" fill="none" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  <!-- AI 對話 -->
+  <rect x="408" y="208" width="136" height="100" rx="14" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  <path d="M440 230 H512 a10 10 0 0 1 10 10 V264 a10 10 0 0 1 -10 10 H464 L448 288 V274 H440 a10 10 0 0 1 -10 -10 V240 a10 10 0 0 1 10 -10 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="456" cy="252" r="4.5" fill="#8A7D73"/>
+  <circle cx="476" cy="252" r="4.5" fill="#8A7D73"/>
+  <circle cx="496" cy="252" r="4.5" fill="#8A7D73"/>
+  <!-- 來回搬的路線 -->
+  <path d="M400 238 Q322 190 252 234" fill="none" stroke="#8A7D73" stroke-width="6" stroke-linecap="round" stroke-dasharray="12 12"/>
+  <path d="M-12 -10 L8 0 L-12 10 Z" transform="translate(250 236) rotate(147)" fill="#8A7D73"/>
+  <path d="M168 318 Q170 430 210 456" fill="none" stroke="#8A7D73" stroke-width="6" stroke-linecap="round" stroke-dasharray="12 12"/>
+  <path d="M-12 -10 L8 0 L-12 10 Z" transform="translate(212 458) rotate(34)" fill="#8A7D73"/>
+  <path d="M434 456 Q474 430 476 326" fill="none" stroke="#8A7D73" stroke-width="6" stroke-linecap="round" stroke-dasharray="12 12"/>
+  <path d="M-12 -10 L8 0 L-12 10 Z" transform="translate(476 322) rotate(-89)" fill="#8A7D73"/>
+  <!-- 人 -->
+  <circle cx="322" cy="446" r="100" fill="#FFFFFF"/>
+  <g clip-path="url(#av)">
+    <path d="M222 548 C222 480 266 452 322 452 C378 452 422 480 422 548 Z" fill="#8A7D73"/>
+  </g>
+  <circle cx="322" cy="400" r="46" fill="#FFE5D4"/>
+  <path d="M276 400 C272 356 302 342 326 346 C358 348 372 374 368 400 C356 380 334 372 312 376 C298 380 284 388 276 400 Z" fill="#1B1613"/>
+  <circle cx="306" cy="410" r="5" fill="#1B1613"/>
+  <circle cx="338" cy="410" r="5" fill="#1B1613"/>
+  <path d="M310 434 q6 -6 12 0 q6 6 12 0" fill="none" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
+  <path d="M376 352 L390 338 M384 370 L402 364" fill="none" stroke="#8A7D73" stroke-width="5" stroke-linecap="round"/>
+  <!-- 手上搬著一份文件 -->
+  <rect x="284" y="484" width="76" height="72" rx="6" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  <path d="M300 504 H344 M300 520 H344 M300 536 H330" stroke="#8A7D73" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="282" cy="522" r="11" fill="#FFE5D4"/>
+  <circle cx="362" cy="522" r="11" fill="#FFE5D4"/>
+  <text x="322" y="620" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">自己複製貼上</text>
+
+  <!-- 中間箭頭 -->
+  <ellipse cx="640" cy="476" rx="34" ry="7" fill="#1B1613" opacity="0.08"/>
+  <circle cx="640" cy="424" r="42" fill="#B3470B"/>
+  <circle cx="640" cy="415" r="42" fill="url(#og)"/>
+  <path d="M618 415 H650" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  <path d="M645 401 L663 415 L645 429 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 右半：Connector 直接連上（橘調） -->
+  <rect x="708" y="180" width="500" height="470" rx="32" fill="#FFE5D4"/>
+  <!-- Claude -->
+  <rect x="768" y="210" width="380" height="88" rx="24" fill="#F1E7DE"/>
+  <rect x="768" y="200" width="380" height="88" rx="24" fill="#FFFFFF"/>
+  <path d="M808 220 H848 a12 12 0 0 1 12 12 V250 a12 12 0 0 1 -12 12 H828 L812 276 V262 H808 a12 12 0 0 1 -12 -12 V232 a12 12 0 0 1 12 -12 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <text x="884" y="260" font-family="Inter, Noto Sans TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">Claude</text>
+  <!-- 連線 -->
+  <path d="M958 300 V330 M958 410 V440" stroke="#F6630F" stroke-width="10" stroke-linecap="round"/>
+  <rect x="828" y="344" width="260" height="68" rx="34" fill="#B3470B"/>
+  <rect x="828" y="334" width="260" height="68" rx="34" fill="url(#og)"/>
+  <rect x="862" y="342" width="192" height="5" rx="2.5" fill="#FFFFFF" opacity="0.4"/>
+  <text x="958" y="381" text-anchor="middle" font-family="Inter, Noto Sans TC, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF">連接器</text>
+  <!-- Gmail -->
+  <rect x="768" y="454" width="380" height="88" rx="24" fill="#F1E7DE"/>
+  <rect x="768" y="444" width="380" height="88" rx="24" fill="#FFFFFF"/>
+  <rect x="796" y="464" width="72" height="48" rx="7" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M799 469 L832 492 L865 469" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <text x="884" y="504" font-family="Inter, Noto Sans TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">Gmail</text>
+  <text x="958" y="620" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">AI 自己去讀信</text>
+</svg>

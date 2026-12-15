@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">建專案、貼指示、放文件</text>
+
+  <!-- 步驟一：新增專案 -->
+  <ellipse cx="220" cy="606" rx="140" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="72" y="230" width="296" height="360" rx="24" fill="#F1E7DE"/>
+  <rect x="72" y="220" width="296" height="360" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="110" y="258" width="212" height="190" rx="16" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <rect x="130" y="278" width="88" height="12" rx="6" fill="#1B1613"/>
+  <rect x="130" y="306" width="172" height="36" rx="8" fill="#FFF8F3" stroke="#8A7D73" stroke-width="3"/>
+  <rect x="130" y="354" width="172" height="36" rx="8" fill="#FFF8F3" stroke="#8A7D73" stroke-width="3"/>
+  <rect x="210" y="404" width="92" height="28" rx="14" fill="#1B1613"/>
+  <circle cx="318" cy="262" r="24" fill="#1B1613" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M318 250 V274 M306 262 H330" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <text x="220" y="544" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">新增專案</text>
+
+  <!-- 箭頭 -->
+  <path d="M384 400 H414" stroke="#8A7D73" stroke-width="8" stroke-linecap="round"/>
+  <path d="M412 388 L428 400 L412 412 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟二：貼上指示 -->
+  <ellipse cx="588" cy="606" rx="140" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="440" y="230" width="296" height="360" rx="24" fill="#F1E7DE"/>
+  <rect x="440" y="220" width="296" height="360" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="514" y="254" width="148" height="196" rx="12" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <rect x="534" y="276" width="48" height="10" rx="5" fill="#1B1613"/>
+  <rect x="534" y="296" width="104" height="8" rx="4" fill="#F1E7DE"/>
+  <rect x="534" y="312" width="84" height="8" rx="4" fill="#F1E7DE"/>
+  <rect x="534" y="336" width="48" height="10" rx="5" fill="#1B1613"/>
+  <rect x="534" y="356" width="104" height="8" rx="4" fill="#F1E7DE"/>
+  <rect x="534" y="372" width="72" height="8" rx="4" fill="#F1E7DE"/>
+  <rect x="534" y="396" width="48" height="10" rx="5" fill="#1B1613"/>
+  <rect x="534" y="416" width="96" height="8" rx="4" fill="#F1E7DE"/>
+  <text x="588" y="544" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">貼上指示</text>
+
+  <!-- 箭頭 -->
+  <path d="M752 400 H782" stroke="#F6630F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M780 388 L796 400 L780 412 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟三：上傳參考文件 -->
+  <ellipse cx="1008" cy="630" rx="190" ry="14" fill="#1B1613" opacity="0.08"/>
+  <rect x="808" y="208" width="400" height="400" rx="28" fill="#B3470B"/>
+  <rect x="808" y="196" width="400" height="400" rx="28" fill="url(#og)"/>
+  <rect x="840" y="206" width="336" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <rect x="898" y="246" width="72" height="92" rx="10" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" transform="rotate(-10 934 292)"/>
+  <rect x="972" y="236" width="72" height="92" rx="10" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <rect x="1046" y="246" width="72" height="92" rx="10" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" transform="rotate(10 1082 292)"/>
+  <path d="M988 262 H1028 M988 280 H1028 M988 298 H1016" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
+  <path d="M1008 350 V378" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  <path d="M994 374 L1008 392 L1022 374 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="896" y="414" width="224" height="70" rx="18" fill="#B3470B"/>
+  <rect x="896" y="404" width="224" height="70" rx="18" fill="#FFFFFF"/>
+  <rect x="920" y="432" width="176" height="14" rx="7" fill="#FFE5D4"/>
+  <text x="1008" y="544" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">上傳參考文件</text>
+</svg>

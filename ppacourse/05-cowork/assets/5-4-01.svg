@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">混亂資料夾，彙整成摘要</text>
+
+  <!-- 左半：一小時後要報告，檔案一個一個打開（灰調） -->
+  <rect x="72" y="180" width="500" height="470" rx="32" fill="#F1E7DE"/>
+  <!-- 牆上的時鐘 -->
+  <circle cx="148" cy="254" r="42" fill="#FFFFFF" stroke="#8A7D73" stroke-width="5"/>
+  <path d="M148 228 V256 L168 268" fill="none" stroke="#8A7D73" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 人 -->
+  <path d="M150 470 C150 420 192 400 250 400 C308 400 350 420 350 470 Z" fill="#8A7D73"/>
+  <circle cx="250" cy="346" r="46" fill="#FFE5D4"/>
+  <path d="M204 346 C200 302 230 288 254 292 C286 294 300 320 296 346 C284 326 262 318 240 322 C226 326 212 334 204 346 Z" fill="#1B1613"/>
+  <circle cx="234" cy="356" r="5" fill="#1B1613"/>
+  <circle cx="266" cy="356" r="5" fill="#1B1613"/>
+  <path d="M238 380 q6 -6 12 0 q6 6 12 0" fill="none" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
+  <path d="M302 296 L316 282 M310 314 L328 308 M290 280 L294 262" fill="none" stroke="#8A7D73" stroke-width="5" stroke-linecap="round"/>
+  <!-- 筆電背面 -->
+  <rect x="174" y="392" width="152" height="82" rx="10" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  <!-- 桌子 -->
+  <rect x="124" y="490" width="14" height="76" rx="4" fill="#8A7D73"/>
+  <rect x="506" y="490" width="14" height="76" rx="4" fill="#8A7D73"/>
+  <rect x="96" y="478" width="452" height="20" rx="8" fill="#8A7D73"/>
+  <rect x="96" y="468" width="452" height="20" rx="8" fill="#FFFFFF"/>
+  <!-- 各種格式、好幾個版本 -->
+  <g transform="rotate(-8 420 330)">
+    <path d="M372 270 H436 L460 294 V390 H372 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M436 270 V294 H460" fill="none" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M388 318 H440 M388 338 H440 M388 358 H426" stroke="#F1E7DE" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(7 500 320)">
+    <path d="M456 262 H520 L544 286 V382 H456 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M520 262 V286 H544" fill="none" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M470 306 H530 M470 328 H530 M470 350 H530 M500 298 V362" stroke="#F1E7DE" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(-3 448 424)">
+    <path d="M396 380 H476 L500 404 V466 H396 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M476 380 V404 H500" fill="none" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="410" y="414" width="52" height="34" rx="5" fill="#F1E7DE"/>
+  </g>
+  <rect x="356" y="232" width="72" height="48" rx="12" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  <text x="392" y="270" text-anchor="middle" font-family="Inter, Noto Sans TC, sans-serif" font-size="36" font-weight="700" fill="#1B1613">V1</text>
+  <rect x="482" y="218" width="72" height="48" rx="12" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  <text x="518" y="256" text-anchor="middle" font-family="Inter, Noto Sans TC, sans-serif" font-size="36" font-weight="700" fill="#1B1613">V2</text>
+  <text x="322" y="618" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">一個一個打開</text>
+
+  <!-- 中間箭頭 -->
+  <ellipse cx="640" cy="476" rx="34" ry="7" fill="#1B1613" opacity="0.08"/>
+  <circle cx="640" cy="424" r="42" fill="#B3470B"/>
+  <circle cx="640" cy="415" r="42" fill="url(#og)"/>
+  <path d="M618 415 H650" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  <path d="M645 401 L663 415 L645 429 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 右半：附出處的摘要（橘調） -->
+  <rect x="708" y="180" width="500" height="470" rx="32" fill="#FFE5D4"/>
+  <rect x="786" y="222" width="344" height="340" rx="20" fill="#F1E7DE"/>
+  <rect x="786" y="212" width="344" height="340" rx="20" fill="#FFFFFF"/>
+  <path d="M786 268 V232 a20 20 0 0 1 20 -20 H1110 a20 20 0 0 1 20 20 V268 Z" fill="url(#og)"/>
+  <rect x="814" y="232" width="140" height="16" rx="8" fill="#FFFFFF" opacity="0.9"/>
+  <rect x="814" y="300" width="150" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="992" y="292" width="110" height="32" rx="16" fill="#FFE5D4"/>
+  <rect x="1006" y="300" width="14" height="16" rx="2" fill="#B3470B"/>
+  <rect x="1028" y="303" width="60" height="10" rx="5" fill="#B3470B" opacity="0.45"/>
+  <rect x="814" y="364" width="120" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="992" y="356" width="110" height="32" rx="16" fill="#FFE5D4"/>
+  <rect x="1006" y="364" width="14" height="16" rx="2" fill="#B3470B"/>
+  <rect x="1028" y="367" width="52" height="10" rx="5" fill="#B3470B" opacity="0.45"/>
+  <rect x="814" y="428" width="160" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="992" y="420" width="110" height="32" rx="16" fill="#FFE5D4"/>
+  <rect x="1006" y="428" width="14" height="16" rx="2" fill="#B3470B"/>
+  <rect x="1028" y="431" width="60" height="10" rx="5" fill="#B3470B" opacity="0.45"/>
+  <rect x="814" y="492" width="132" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="992" y="484" width="110" height="32" rx="16" fill="#FFE5D4"/>
+  <rect x="1006" y="492" width="14" height="16" rx="2" fill="#B3470B"/>
+  <rect x="1028" y="495" width="46" height="10" rx="5" fill="#B3470B" opacity="0.45"/>
+  <text x="958" y="618" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">附出處的摘要</text>
+</svg>

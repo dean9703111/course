@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">三種積木，不再重複交代</text>
+
+  <!-- 左半：每開新對話都要重講（灰調） -->
+  <rect x="72" y="180" width="500" height="470" rx="32" fill="#F1E7DE"/>
+  <!-- 疊在後面的舊對話 -->
+  <rect x="104" y="206" width="330" height="170" rx="16" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  <rect x="256" y="252" width="150" height="40" rx="20" fill="#F1E7DE"/>
+  <rect x="134" y="246" width="330" height="170" rx="16" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  <rect x="286" y="292" width="150" height="40" rx="20" fill="#F1E7DE"/>
+  <!-- 最前面的新對話 -->
+  <rect x="164" y="286" width="370" height="230" rx="16" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
+  <rect x="166" y="322" width="366" height="3" fill="#F1E7DE"/>
+  <circle cx="190" cy="305" r="7" fill="#8A7D73"/>
+  <circle cx="214" cy="305" r="7" fill="#8A7D73"/>
+  <circle cx="238" cy="305" r="7" fill="#8A7D73"/>
+  <rect x="222" y="350" width="288" height="66" rx="33" fill="#F1E7DE"/>
+  <text x="366" y="397" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">請用繁體中文</text>
+  <rect x="190" y="444" width="200" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="190" y="472" width="140" height="16" rx="8" fill="#F1E7DE"/>
+  <text x="322" y="614" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">每次都要重新交代</text>
+
+  <!-- 中間箭頭 -->
+  <ellipse cx="640" cy="476" rx="34" ry="7" fill="#1B1613" opacity="0.08"/>
+  <circle cx="640" cy="424" r="42" fill="#B3470B"/>
+  <circle cx="640" cy="415" r="42" fill="url(#og)"/>
+  <path d="M618 415 H650" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  <path d="M645 401 L663 415 L645 429 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 右半：三種積木（橘調） -->
+  <rect x="708" y="180" width="500" height="470" rx="32" fill="#FFE5D4"/>
+  <ellipse cx="958" cy="608" rx="200" ry="12" fill="#1B1613" opacity="0.08"/>
+  <!-- Command（最上） -->
+  <rect x="860" y="236" width="40" height="22" rx="8" fill="#B3470B"/>
+  <rect x="1016" y="236" width="40" height="22" rx="8" fill="#B3470B"/>
+  <rect x="816" y="262" width="284" height="96" rx="18" fill="#B3470B"/>
+  <rect x="816" y="250" width="284" height="96" rx="18" fill="url(#og)"/>
+  <rect x="838" y="258" width="240" height="5" rx="2.5" fill="#FFFFFF" opacity="0.4"/>
+  <text x="958" y="314" text-anchor="middle" font-family="Inter, Noto Sans TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">Command</text>
+  <!-- Skill（中間） -->
+  <rect x="796" y="374" width="324" height="96" rx="18" fill="#B3470B"/>
+  <rect x="796" y="362" width="324" height="96" rx="18" fill="url(#og)"/>
+  <rect x="818" y="370" width="280" height="5" rx="2.5" fill="#FFFFFF" opacity="0.4"/>
+  <text x="958" y="426" text-anchor="middle" font-family="Inter, Noto Sans TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">Skill</text>
+  <!-- Rule（最下） -->
+  <rect x="776" y="486" width="364" height="96" rx="18" fill="#B3470B"/>
+  <rect x="776" y="474" width="364" height="96" rx="18" fill="url(#og)"/>
+  <rect x="798" y="482" width="320" height="5" rx="2.5" fill="#FFFFFF" opacity="0.4"/>
+  <text x="958" y="538" text-anchor="middle" font-family="Inter, Noto Sans TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">Rule</text>
+</svg>

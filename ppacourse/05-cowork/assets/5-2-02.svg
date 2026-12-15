@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">改完存檔，AI 就讀到新版</text>
+
+  <!-- 步驟一：先問一次 -->
+  <ellipse cx="220" cy="566" rx="140" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="72" y="200" width="296" height="340" rx="24" fill="#F1E7DE"/>
+  <rect x="72" y="190" width="296" height="340" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <path d="M138 236 H302 a18 18 0 0 1 18 18 V378 a18 18 0 0 1 -18 18 H180 L146 428 L154 396 H138 a18 18 0 0 1 -18 -18 V254 a18 18 0 0 1 18 -18 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="158" cy="280" r="8" fill="#1B1613"/>
+  <rect x="176" y="272" width="110" height="16" rx="8" fill="#F1E7DE"/>
+  <circle cx="158" cy="318" r="8" fill="#1B1613"/>
+  <rect x="176" y="310" width="90" height="16" rx="8" fill="#F1E7DE"/>
+  <circle cx="158" cy="356" r="8" fill="#1B1613"/>
+  <rect x="176" y="348" width="120" height="16" rx="8" fill="#F1E7DE"/>
+  <text x="220" y="500" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">先問一次</text>
+
+  <!-- 箭頭 -->
+  <path d="M384 360 H414" stroke="#8A7D73" stroke-width="8" stroke-linecap="round"/>
+  <path d="M412 348 L428 360 L412 372 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟二：加一筆、存檔 -->
+  <ellipse cx="588" cy="566" rx="140" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="440" y="200" width="296" height="340" rx="24" fill="#F1E7DE"/>
+  <rect x="440" y="190" width="296" height="340" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <path d="M500 228 H624 L660 264 V420 H500 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M624 228 V264 H660" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="520" y="284" width="90" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="520" y="312" width="110" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="520" y="340" width="70" height="14" rx="7" fill="#F1E7DE"/>
+  <path d="M528 376 H556 M542 362 V390" stroke="#1B1613" stroke-width="6" stroke-linecap="round"/>
+  <rect x="566" y="369" width="56" height="14" rx="7" fill="#1B1613"/>
+  <!-- 存檔 -->
+  <rect x="628" y="372" width="76" height="76" rx="12" fill="#1B1613" stroke="#FFFFFF" stroke-width="5"/>
+  <rect x="646" y="380" width="40" height="22" rx="3" fill="#FFFFFF"/>
+  <rect x="644" y="418" width="44" height="22" rx="4" fill="#FFFFFF"/>
+  <text x="588" y="500" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">加一筆、存檔</text>
+
+  <!-- 箭頭 -->
+  <path d="M752 360 H782" stroke="#F6630F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M780 348 L796 360 L780 372 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟三：再問，讀到新版 -->
+  <ellipse cx="1008" cy="590" rx="190" ry="14" fill="#1B1613" opacity="0.08"/>
+  <rect x="808" y="180" width="400" height="384" rx="28" fill="#B3470B"/>
+  <rect x="808" y="168" width="400" height="384" rx="28" fill="url(#og)"/>
+  <rect x="840" y="178" width="336" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <rect x="868" y="222" width="280" height="226" rx="18" fill="#B3470B"/>
+  <rect x="868" y="212" width="280" height="226" rx="18" fill="#FFFFFF"/>
+  <circle cx="900" cy="250" r="8" fill="#1B1613"/>
+  <rect x="918" y="242" width="150" height="16" rx="8" fill="#F1E7DE"/>
+  <circle cx="900" cy="288" r="8" fill="#1B1613"/>
+  <rect x="918" y="280" width="120" height="16" rx="8" fill="#F1E7DE"/>
+  <circle cx="900" cy="326" r="8" fill="#1B1613"/>
+  <rect x="918" y="318" width="160" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="882" y="352" width="252" height="68" rx="14" fill="#FFE5D4"/>
+  <path d="M888 386 H912 M900 374 V398" stroke="#F6630F" stroke-width="6" stroke-linecap="round"/>
+  <rect x="924" y="378" width="132" height="16" rx="8" fill="#1B1613"/>
+  <text x="1008" y="512" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">再問就是新版</text>
+
+  <!-- 條件 -->
+  <rect x="430" y="600" width="420" height="64" rx="32" fill="#FFE5D4"/>
+  <text x="640" y="645" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">桌面版 App 要開著</text>
+</svg>

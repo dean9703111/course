@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">看場景選，不是越難越好</text>
+
+  <!-- 場景（橘）→ 工具（白） -->
+  <g fill="#B3470B">
+    <rect x="120" y="182" width="320" height="68" rx="34"/>
+    <rect x="480" y="182" width="320" height="68" rx="34"/>
+    <rect x="840" y="182" width="320" height="68" rx="34"/>
+  </g>
+  <g fill="url(#og)">
+    <rect x="120" y="172" width="320" height="68" rx="34"/>
+    <rect x="480" y="172" width="320" height="68" rx="34"/>
+    <rect x="840" y="172" width="320" height="68" rx="34"/>
+  </g>
+  <g fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round">
+    <path d="M266 262 L280 280 L294 262 Z M626 262 L640 280 L654 262 Z M986 262 L1000 280 L1014 262 Z"/>
+  </g>
+
+  <!-- 工具卡 -->
+  <g fill="#F1E7DE">
+    <rect x="120" y="302" width="320" height="228" rx="26"/>
+    <rect x="480" y="302" width="320" height="228" rx="26"/>
+    <rect x="840" y="302" width="320" height="228" rx="26"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3">
+    <rect x="120" y="292" width="320" height="228" rx="26"/>
+    <rect x="480" y="292" width="320" height="228" rx="26"/>
+    <rect x="840" y="292" width="320" height="228" rx="26"/>
+  </g>
+  <!-- 網頁版 -->
+  <g transform="translate(280 386) scale(1.25)">
+    <rect x="-56" y="-40" width="112" height="80" rx="12" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+    <path d="M-56 -18 H56" stroke="#1B1613" stroke-width="5"/>
+    <circle cx="-40" cy="-29" r="4" fill="#1B1613"/>
+    <circle cx="-27" cy="-29" r="4" fill="#1B1613"/>
+    <circle cx="0" cy="12" r="19" fill="none" stroke="#1B1613" stroke-width="5"/>
+    <ellipse cx="0" cy="12" rx="8" ry="19" fill="none" stroke="#1B1613" stroke-width="4"/>
+    <path d="M-19 12 H19" stroke="#1B1613" stroke-width="4"/>
+  </g>
+  <!-- 桌面版 -->
+  <g transform="translate(640 386) scale(1.25)">
+    <rect x="-58" y="-44" width="116" height="74" rx="10" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+    <path d="M0 30 V42 M-26 44 H26" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-26 -22 H-8 L-2 -15 H26 V16 H-26 Z" fill="#FFE5D4" stroke="#1B1613" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+  <!-- Claude Code -->
+  <g transform="translate(1000 386) scale(1.25)">
+    <rect x="-58" y="-40" width="116" height="80" rx="12" fill="#1B1613"/>
+    <path d="M-34 -14 L-16 0 L-34 14" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-6 18 H24" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- 越強的工具，風險越高 -->
+  <path d="M120 640 L1160 554 V640 Z" fill="#F1E7DE"/>
+
+  <text font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700"><tspan x="280" y="220" text-anchor="middle" fill="#FFFFFF">資料在線上</tspan><tspan x="280" y="490" text-anchor="middle" fill="#1B1613" font-size="44">網頁版</tspan></text>
+  <text font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700"><tspan x="640" y="220" text-anchor="middle" fill="#FFFFFF">資料在電腦裡</tspan><tspan x="640" y="490" text-anchor="middle" fill="#1B1613" font-size="44">桌面版</tspan></text>
+  <text font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700"><tspan x="1000" y="220" text-anchor="middle" fill="#FFFFFF">長期使用的工具</tspan><tspan x="1000" y="490" text-anchor="middle" fill="#1B1613" font-size="44" font-family="Inter, Noto Sans TC, sans-serif">Claude Code</tspan></text>
+  <text x="1136" y="626" text-anchor="end" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">能力越強，風險越高</text>
+</svg>

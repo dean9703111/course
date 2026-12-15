@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">一個 Skill，最少三部分</text>
+
+  <!-- SKILL.md 文件 -->
+  <ellipse cx="475" cy="670" rx="290" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="205" y="182" width="540" height="472" rx="24" fill="#F1E7DE"/>
+  <rect x="205" y="172" width="540" height="472" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <path d="M205 240 V196 a24 24 0 0 1 24 -24 H721 a24 24 0 0 1 24 24 V240 Z" fill="#1B1613"/>
+  <text x="237" y="221" font-family="Inter, Noto Sans TC, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF">SKILL.md</text>
+  <rect x="627" y="200" width="56" height="12" rx="6" fill="#FFFFFF" opacity="0.3"/>
+  <rect x="693" y="200" width="24" height="12" rx="6" fill="#FFFFFF" opacity="0.3"/>
+  <path d="M237 380 H713 M237 516 H713" stroke="#F1E7DE" stroke-width="4" stroke-dasharray="12 10" stroke-linecap="round"/>
+
+  <!-- 一：描述＝什麼時候用（一句話的泡泡） -->
+  <path d="M385 268 H565 a40 40 0 0 1 40 40 a40 40 0 0 1 -40 40 H424 L382 376 L390 348 H385 a40 40 0 0 1 -40 -40 a40 40 0 0 1 40 -40 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <text x="475" y="324" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">寫週報</text>
+
+  <!-- 二：步驟＝照順序（日期 → 信件 → 合併） -->
+  <circle cx="315" cy="448" r="48" fill="#FFE5D4"/>
+  <circle cx="475" cy="448" r="48" fill="#FFE5D4"/>
+  <circle cx="635" cy="448" r="48" fill="#FFE5D4"/>
+  <rect x="288" y="426" width="54" height="48" rx="8" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M288 442 H342" stroke="#1B1613" stroke-width="5"/>
+  <path d="M302 418 V432 M328 418 V432" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+  <rect x="318" y="452" width="12" height="11" rx="2" fill="#1B1613"/>
+  <rect x="446" y="428" width="58" height="42" rx="7" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M448 433 L475 452 L502 433" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="608" y="424" width="40" height="30" rx="6" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <rect x="622" y="442" width="40" height="30" rx="6" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M374 448 H400" stroke="#8A7D73" stroke-width="7" stroke-linecap="round"/>
+  <path d="M400 438 L414 448 L400 458 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M534 448 H560" stroke="#8A7D73" stroke-width="7" stroke-linecap="round"/>
+  <path d="M560 438 L574 448 L560 458 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- 三：輸出格式＝長什麼樣子（四個區塊） -->
+  <rect x="289" y="532" width="178" height="44" rx="11" fill="#FFE5D4"/>
+  <rect x="483" y="532" width="178" height="44" rx="11" fill="#FFE5D4"/>
+  <rect x="289" y="588" width="178" height="44" rx="11" fill="#FFE5D4"/>
+  <rect x="483" y="588" width="178" height="44" rx="11" fill="#FFE5D4"/>
+  <rect x="305" y="543" width="8" height="22" rx="4" fill="#B3470B"/>
+  <rect x="499" y="543" width="8" height="22" rx="4" fill="#B3470B"/>
+  <rect x="305" y="599" width="8" height="22" rx="4" fill="#B3470B"/>
+  <rect x="499" y="599" width="8" height="22" rx="4" fill="#B3470B"/>
+  <rect x="325" y="547" width="118" height="14" rx="7" fill="#FFFFFF"/>
+  <rect x="519" y="547" width="96" height="14" rx="7" fill="#FFFFFF"/>
+  <rect x="325" y="603" width="104" height="14" rx="7" fill="#FFFFFF"/>
+  <rect x="519" y="603" width="118" height="14" rx="7" fill="#FFFFFF"/>
+
+  <!-- 引線 -->
+  <path d="M713 308 H835 M713 448 H835 M713 582 H835" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="713" cy="308" r="9" fill="#1B1613"/>
+  <circle cx="713" cy="448" r="9" fill="#1B1613"/>
+  <circle cx="713" cy="582" r="9" fill="#1B1613"/>
+
+  <!-- 三個部分的名稱 -->
+  <rect x="835" y="278" width="240" height="76" rx="38" fill="#B3470B"/>
+  <rect x="835" y="270" width="240" height="76" rx="38" fill="url(#og)"/>
+  <rect x="865" y="278" width="180" height="4" rx="2" fill="#FFFFFF" opacity="0.4"/>
+  <text x="955" y="325" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="48" font-weight="700" fill="#FFFFFF">描述</text>
+  <rect x="835" y="418" width="240" height="76" rx="38" fill="#B3470B"/>
+  <rect x="835" y="410" width="240" height="76" rx="38" fill="url(#og)"/>
+  <rect x="865" y="418" width="180" height="4" rx="2" fill="#FFFFFF" opacity="0.4"/>
+  <text x="955" y="465" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="48" font-weight="700" fill="#FFFFFF">步驟</text>
+  <rect x="835" y="552" width="240" height="76" rx="38" fill="#B3470B"/>
+  <rect x="835" y="544" width="240" height="76" rx="38" fill="url(#og)"/>
+  <rect x="865" y="552" width="180" height="4" rx="2" fill="#FFFFFF" opacity="0.4"/>
+  <text x="955" y="599" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="48" font-weight="700" fill="#FFFFFF">輸出格式</text>
+</svg>

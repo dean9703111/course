@@ -1,0 +1,21 @@
+# ===================================================
+# Claude AI 實戰落地 — 多章課程設定
+# 各章的章名、副標、單元清單由 build 從每一章的 config.yaml 與 content.md 讀，這裡只列順序
+# build：node .agents/skills/course-page-generator/scripts/build.mjs course/ppacourse
+# ===================================================
+
+title: "Claude AI 實戰落地"
+description: "從聊天到自動化，再到做出自己的工具：11 章帶你把 Claude 用進每天的工作"
+
+chapters:
+  - 01-claude
+  - 02-connector
+  - 03-project
+  - 04-skill
+  - 05-cowork
+  - 06-office
+  - 07-schedule-dispatch
+  - 08-recap
+  - 09-vibe-coding
+  - 10-claude-code
+  - 11-final-project
