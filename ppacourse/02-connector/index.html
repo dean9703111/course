@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="generator" content="course-page-generator 24a4dc88-dirty">
+  <meta name="generator" content="course-page-generator 238c3eca-dirty">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -6962,10 +6962,8 @@ html.og-mode .cx-fab, html.og-mode .cx-fly, html.og-mode .cx-pager { display: no
 </style>
   <style>/* 多章課程的課程地圖頁（<collection>/index.html）：放在 theme.css、collection.css 之後。
    版面：一欄到底。每章一列，左邊大章號＋章名（捲動時停住），右邊單元清單；只用細線分隔。
-   地圖頁沒有 app.js：側邊欄讓位、.reveal 進場動畫都要在這裡關掉，講師區塊才看得到。 */
+   地圖頁沒有 app.js：側邊欄讓位要在這裡關掉。 */
 body.cx-map-page { padding-left: 0 !important; }
-.cx-map-page .reveal { opacity: 1; }
-.cx-map-page .reveal > * { transform: none; }
 .cx-wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.75rem; }
 
 .cx-top { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 1.5rem; height: 56px; padding: 0 1.75rem; background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
@@ -7031,9 +7029,6 @@ a.cx-row-head:hover, a.cx-top-title:hover { color: var(--text); }
 .cx-row-units a:hover .cx-u-id, .cx-row-units a:focus-visible .cx-u-id { color: var(--accent); }
 .cx-row-units a:hover .cx-arrow, .cx-row-units a:focus-visible .cx-arrow { opacity: 1; transform: none; }
 
-/* 講師簡介：章節清單之後、頁尾之前（章節頁不放，只出現在這裡）；左右邊界跟章節清單對齊 */
-.cx-map-page > .section { width: calc(100% - 3.5rem); max-width: calc(1120px - 3.5rem); padding: 4.5rem 0 5rem; border-top: 1px solid var(--border); }
-
 @media (max-width: 820px) {
   .cx-wrap, .cx-top { padding-inline: 1.25rem; }
   .cx-top { gap: .75rem; }
@@ -7045,7 +7040,6 @@ a.cx-row-head:hover, a.cx-top-title:hover { color: var(--text); }
   .cx-row-head .cx-num { font-size: 3rem; }
   .cx-row-units .cx-arrow { display: none; }
   .cx-row .cx-row-units a { grid-template-columns: 2.8rem minmax(0, 1fr); }
-  .cx-map-page > .section { width: calc(100% - 2.5rem); padding-top: 3rem; }
 }
 /* 開場：標題區依序浮上來，只有這一段動（keyframes 另取名字，不跟章清單的 cx-rise 互蓋） */
 @media (prefers-reduced-motion: no-preference) {
