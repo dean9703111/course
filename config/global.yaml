@@ -57,5 +57,4 @@ seo:
   site_name: "林鼎淵 Dean Lin"
   type: "article"
   description: "AI 開發工作流與實戰教學"
-  default_image: "config/assets/og-default.jpg"
   url: ""

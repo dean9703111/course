@@ -11,3 +11,6 @@ tahoho/_scripts/__pycache__/
 # Office 開檔時產生的鎖定暫存檔（~$xxx.docx / .xlsx / .pptx）
 ~$*
 .visual-check/
+
+# 多章課程還沒開放的章：完整內容只留在自己電腦預覽
+preview.html

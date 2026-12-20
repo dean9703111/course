@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">每次新對話，背景重貼</text>
+
+  <!-- 要貼的背景：身分、語氣、署名 -->
+  <g fill="#F1E7DE">
+    <rect x="96" y="236" width="300" height="96" rx="24"/>
+    <rect x="96" y="352" width="300" height="96" rx="24"/>
+    <rect x="96" y="468" width="300" height="96" rx="24"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3">
+    <rect x="96" y="226" width="300" height="96" rx="24"/>
+    <rect x="96" y="342" width="300" height="96" rx="24"/>
+    <rect x="96" y="458" width="300" height="96" rx="24"/>
+  </g>
+  <circle cx="162" cy="259" r="13" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M134 302 a28 24 0 0 1 56 0 Z" fill="#FFE5D4" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M146 400 L141 420 L164 400" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="128" y="356" width="70" height="46" rx="12" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <rect x="148" y="398" width="14" height="6" fill="#FFFFFF"/>
+  <circle cx="148" cy="379" r="4.5" fill="#1B1613"/>
+  <circle cx="163" cy="379" r="4.5" fill="#1B1613"/>
+  <circle cx="178" cy="379" r="4.5" fill="#1B1613"/>
+  <g transform="rotate(-45 162 508)">
+    <rect x="128" y="498" width="66" height="20" rx="3" fill="#FFE5D4" stroke="#1B1613" stroke-width="5"/>
+    <path d="M128 498 L110 508 L128 518 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+  <g fill="#F1E7DE">
+    <rect x="222" y="258" width="146" height="16" rx="8"/>
+    <rect x="222" y="284" width="110" height="14" rx="7"/>
+    <rect x="222" y="374" width="146" height="16" rx="8"/>
+    <rect x="222" y="400" width="96" height="14" rx="7"/>
+    <rect x="222" y="490" width="146" height="16" rx="8"/>
+    <rect x="222" y="516" width="120" height="14" rx="7"/>
+  </g>
+  <text x="246" y="652" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">身分、語氣、署名</text>
+
+  <!-- 貼進去 -->
+  <path d="M418 400 H676" stroke="#F6630F" stroke-width="10" stroke-linecap="round"/>
+  <path d="M672 382 L698 400 L672 418 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 主角：一直重來的迴圈 -->
+  <ellipse cx="910" cy="606" rx="170" ry="10" fill="#1B1613" opacity="0.08"/>
+  <path d="M1019 270 A170 170 0 1 1 880 233" fill="none" stroke="#B3470B" stroke-width="32" stroke-linecap="round" transform="translate(0 8)"/>
+  <path d="M1019 270 A170 170 0 1 1 880 233" fill="none" stroke="#F6630F" stroke-width="32" stroke-linecap="round"/>
+  <path d="M868 196 L928 228 L876 274 Z" fill="#F6630F" stroke="#F6630F" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- 迴圈中間：又是一個空白的新對話 -->
+  <rect x="810" y="342" width="200" height="150" rx="20" fill="#F1E7DE"/>
+  <rect x="810" y="332" width="200" height="150" rx="20" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <path d="M810 366 V352 a20 20 0 0 1 20 -20 H990 a20 20 0 0 1 20 20 V366 Z" fill="#F1E7DE"/>
+  <circle cx="834" cy="349" r="6" fill="#8A7D73"/>
+  <circle cx="854" cy="349" r="6" fill="#8A7D73"/>
+  <circle cx="874" cy="349" r="6" fill="#8A7D73"/>
+  <text x="910" y="428" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">新對話</text>
+  <rect x="834" y="448" width="152" height="18" rx="9" fill="#F1E7DE"/>
+  <text x="910" y="652" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">隔天又要重貼</text>
+</svg>

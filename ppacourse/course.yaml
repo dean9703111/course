@@ -7,6 +7,12 @@
 title: "Claude AI 實戰落地"
 description: "從聊天到自動化，再到做出自己的工具：11 章帶你把 Claude 用進每天的工作"
 
+# 已經開放的章。沒列在這裡的，網頁會顯示「課程設計中」
+# 做好一章就把資料夾名稱加進來，再重新 build 整個 ppacourse
+published:
+  - 01-claude
+
+# 全部章節與順序
 chapters:
   - 01-claude
   - 02-connector

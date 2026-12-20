@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="generator" content="course-page-generator 6d44489-dirty">
+  <meta name="generator" content="course-page-generator 35262f9-dirty">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Claude AI 實戰落地</title>
@@ -6823,13 +6823,26 @@
    章節頁注入這一支；課程地圖頁注入這一支＋collection-map.css。全部吃 theme.css 的變數（深淺色、主題色跟著走）。
    視覺主軸：大號襯線章號是唯一的重點，在切換器、章清單、上下章、地圖四處重複出現；其餘只用細線與留白。
    注意：theme.css 的連結規則權重偏高（[data-theme="light"] a 是 0,1,1、:hover 是 0,2,1），
-   下面幾條連結選擇器刻意寫成 .cx-panel a.cx-panel-map、.cx-pager > a[href] 這類權重，淺色版字色才不會被蓋掉。 */
+   下面幾條連結選擇器刻意寫成 .cx-panel a.cx-panel-map、.cx-pager > a[class] 這類權重，淺色版字色才不會被蓋掉。 */
 
 /* 兩種頁面共用：章號用的字、壓在強調色上的字色 */
 :root { --cx-on-accent: #1a1005; --cx-ease: cubic-bezier(.2, .7, .2, 1); }
 [data-theme="light"] { --cx-on-accent: #fff; }
 .cx-num { font-family: 'Noto Serif TC', serif; font-weight: 900; font-variant-numeric: tabular-nums lining-nums; line-height: 1; letter-spacing: -.02em; }
 .cx-arrow { flex-shrink: 0; transition: transform .25s var(--cx-ease), opacity .25s; }
+/* 還沒開放的章（course.yaml 的 published 沒列到） */
+.cx-tag { flex-shrink: 0; padding: .1rem .5rem; border: 1px dashed rgb(var(--accent-rgb) / .6); border-radius: 100px; font-family: 'Noto Sans TC', sans-serif; font-size: .68rem; font-style: normal; font-weight: 500; letter-spacing: .04em; line-height: 1.5; white-space: nowrap; color: var(--accent); }
+.cx-panel li .cx-tag, .cx-fly-h .cx-tag { margin-left: auto; }
+/* 停用：沒有 href 的 <a>。文字退到次要色、游標改成禁止，滑過不變色；「設計中」標記維持原色 */
+.cx-panel li a[aria-disabled], .cx-fly li a[aria-disabled], .cx-pager > a[aria-disabled], .cx-row-head[aria-disabled] { cursor: not-allowed; }
+.cx-panel li a[aria-disabled] > :not(.cx-tag), .cx-pager > a[aria-disabled] .cx-ttl, .cx-pager > a[aria-disabled] small, .cx-pager > a[aria-disabled] .cx-arrow { opacity: .6; }
+.cx-pager > a[class][aria-disabled] { border-style: dashed; background: transparent; }
+.cx-pager > a[aria-disabled] .cx-num { opacity: .6; }
+/* 單元名稱：上面短名（襯線粗體），下面完整標題（黑體、次要色）。短名的顏色也表示能不能點：強調色＝可以點，深灰＝設計中 */
+.cx-u-t { display: grid; gap: .1rem; min-width: 0; }
+.cx-u-s { font-family: 'Noto Serif TC', serif; font-weight: 700; line-height: 1.5; color: var(--accent); }
+[aria-disabled] .cx-u-s, .cx-u-off .cx-u-s, .cx-plan .cx-u-s { color: color-mix(in srgb, var(--text) 82%, var(--bg)); }
+.cx-u-l { font-size: .86em; line-height: 1.65; color: var(--text-dim); text-wrap: pretty; }
 
 /* 章節切換器：課名下面一顆下拉按鈕，不搶內容。側邊欄是固定的，捲動時它一直都在 */
 .cx-switch { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: .6rem; width: 100%; min-height: 40px; padding: .4rem .7rem .4rem .8rem; border: 1px solid var(--border); border-radius: 10px; color: var(--text); cursor: pointer; transition: border-color .2s, background .2s; }
@@ -6850,7 +6863,8 @@
 .cx-panel li a { position: relative; display: flex; align-items: baseline; gap: .9rem; padding: .62rem 1.5rem; font-size: .9rem; line-height: 1.5; color: var(--text-dim); text-decoration: none; transition: color .2s, background .2s; }
 .cx-panel li a::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 0 2px 2px 0; background: var(--accent); opacity: 0; transition: opacity .2s; }
 .cx-panel .cx-n { flex-shrink: 0; width: 1.5rem; font-family: 'JetBrains Mono', monospace; font-size: .72rem; font-variant-numeric: tabular-nums; }
-.cx-panel li a:hover { color: var(--text); background: rgb(var(--accent-rgb) / .05); }
+.cx-panel li a[aria-disabled]:hover { color: var(--text-dim); }
+.cx-panel li a[href]:hover { color: var(--text); background: rgb(var(--accent-rgb) / .05); }
 .cx-panel li a[aria-current] { color: var(--accent); font-weight: 700; background: rgb(var(--accent-rgb) / .08); }
 .cx-panel li a[aria-current]::before { opacity: 1; }
 /* 課程地圖入口：釘在側邊欄底部，章再多也不用捲到最下面找 */
@@ -6882,12 +6896,13 @@
 @media (prefers-reduced-motion: reduce) { .cx-fly { transition: none; } }
 @keyframes cx-fly-in { from { opacity: 0; transform: translateX(-6px); } }
 .cx-fly-h { display: flex; align-items: baseline; gap: .6rem; margin-bottom: .35rem; padding: .55rem .75rem .65rem; border-bottom: 1px solid var(--border); font-family: 'Noto Serif TC', serif; font-size: .98rem; font-weight: 700; line-height: 1.4; color: var(--text); }
-.cx-fly-h span { font-family: 'JetBrains Mono', monospace; font-size: .72rem; font-weight: 500; color: var(--accent); }
+.cx-fly-h span:first-child { font-family: 'JetBrains Mono', monospace; font-size: .72rem; font-weight: 500; color: var(--accent); }
 .cx-fly ol { list-style: none; margin: 0; padding: 0; }
-.cx-fly li a { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: .4rem; align-items: baseline; padding: .5rem .75rem; border-radius: 8px; font-size: .84rem; line-height: 1.6; color: var(--text); text-decoration: none; transition: background .15s; }
-.cx-fly li a:hover, .cx-fly li a:focus-visible { color: var(--text); background: rgb(var(--accent-rgb) / .1); outline: none; }
+.cx-fly li a { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: .4rem; align-items: baseline; padding: .5rem .75rem; border-radius: 8px; font-size: .92rem; line-height: 1.6; color: var(--text); text-decoration: none; transition: background .15s; }
+.cx-fly li a[aria-disabled], .cx-fly li a[aria-disabled]:hover { color: var(--text-dim); background: none; }
+.cx-fly li a[href]:hover, .cx-fly li a:focus-visible { color: var(--text); background: rgb(var(--accent-rgb) / .1); outline: none; }
 .cx-fly .cx-u { font-family: 'JetBrains Mono', monospace; font-size: .7rem; font-variant-numeric: tabular-nums; color: var(--text-dim); }
-.cx-fly li a:hover .cx-u, .cx-fly li a:focus-visible .cx-u { color: var(--accent); }
+.cx-fly li a[href]:hover .cx-u, .cx-fly li a:focus-visible .cx-u { color: var(--accent); }
 
 /* 左下章節按鈕：側邊欄不在畫面上時（手機、平板、桌機收合）才出現，點了直接開章清單 */
 .cx-fab { all: unset; box-sizing: border-box; position: fixed; left: 1.25rem; bottom: 1.25rem; z-index: 90; display: inline-flex; align-items: center; gap: .6rem; max-width: calc(100vw - 2.5rem - 48px - .75rem); height: 48px; padding: 0 .9rem 0 .4rem; border-radius: 100px; background: color-mix(in srgb, var(--bg-card) 86%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--border); box-shadow: 0 8px 28px rgb(0 0 0 / .3); color: var(--text); cursor: pointer; transition: border-color .2s, transform .25s var(--cx-ease); }
@@ -6910,23 +6925,35 @@ a.hero-badge:hover { border-color: var(--accent); color: var(--text); }
 
 /* 頁尾上下章：同一個章號，放大當主角 */
 .cx-pager { max-width: min(1020px, 88%); margin: 0 auto; padding: 1rem 1.5rem 4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.cx-pager > a[href] { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1.25rem; padding: 1.4rem 1.5rem; border: 1px solid var(--border); border-radius: 16px; background: var(--bg-card); text-decoration: none; color: var(--text); transition: border-color .25s, transform .25s var(--cx-ease); }
-.cx-pager > a:hover { border-color: rgb(var(--accent-rgb) / .6); transform: translateY(-3px); }
+.cx-pager > a[class] { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1.25rem; padding: 1.4rem 1.5rem; border: 1px solid var(--border); border-radius: 16px; background: var(--bg-card); text-decoration: none; color: var(--text); transition: border-color .25s, transform .25s var(--cx-ease); }
+.cx-pager > a[href]:hover { border-color: rgb(var(--accent-rgb) / .6); transform: translateY(-3px); }
 .cx-pager .cx-num { font-size: 3rem; color: rgb(var(--accent-rgb) / .3); transition: color .25s; }
-.cx-pager > a:hover .cx-num { color: var(--accent); }
+.cx-pager > a[href]:hover .cx-num { color: var(--accent); }
 .cx-pg-t { display: grid; gap: .2rem; min-width: 0; }
 .cx-pager .cx-dir { display: inline-flex; align-items: center; gap: .4rem; font-size: .72rem; letter-spacing: .12em; color: var(--text-dim); }
 .cx-pager .cx-ttl { font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: 1.15rem; line-height: 1.45; }
-.cx-pager small { font-size: .8rem; color: var(--text-dim); line-height: 1.6; }
+.cx-pager small { font-size: .8rem; color: var(--text-dim); line-height: 1.6; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
 .cx-pager .cx-prev .cx-arrow { transform: rotate(180deg); }
-/* 權重要高過 .cx-pager > a[href]（0,2,1），否則下一章卡沿用「章號在左」的欄寬，副標一長章號就被擠窄 */
-.cx-pager > a.cx-next[href] { grid-column: 2; grid-template-columns: minmax(0, 1fr) auto; text-align: right; }
+/* 權重要高過 .cx-pager > a[class]（0,2,1），否則下一章卡沿用「章號在左」的欄寬，副標一長章號就被擠窄 */
+.cx-pager > a.cx-next[class] { grid-column: 2; grid-template-columns: minmax(0, 1fr) auto; }
 .cx-pager .cx-next .cx-num { order: 2; }
-.cx-pager .cx-next .cx-dir { justify-content: flex-end; }
-.cx-pager-map { grid-column: 1 / -1; text-align: center; font-size: .85rem; padding-top: .75rem; }
-.cx-pager .cx-pager-map a { color: var(--text-dim); text-underline-offset: 4px; }
-.cx-pager .cx-pager-map a:hover { color: var(--accent); }
-@media (max-width: 640px) { .cx-pager { grid-template-columns: 1fr; } .cx-pager .cx-next { grid-column: 1; } .cx-pager .cx-num { font-size: 2.4rem; } }
+/* 回課程地圖：跟上下章同一種卡片，右邊是章節路線圖（collection.mjs 的 routeMap） */
+.cx-pager > a.cx-pager-map[class] { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr); gap: 2rem; padding-block: 1.1rem; }
+.cx-pager-map .cx-ttl { display: inline-flex; align-items: center; gap: .6rem; white-space: nowrap; }
+.cx-pager-map .cx-arrow { color: var(--accent); }
+.cx-pager-map:hover .cx-arrow { transform: translateX(4px); }
+.cx-route { justify-self: end; width: 100%; max-width: 440px; height: auto; overflow: visible; }
+.cx-route path, .cx-route circle { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.cx-route .cx-rt-done { stroke: var(--accent); stroke-width: 2.5; }
+.cx-route .cx-rt-todo { stroke: var(--text-dim); stroke-width: 2.5; stroke-dasharray: .1 7; opacity: .55; }
+.cx-route .cx-rt-on { fill: var(--accent); }
+.cx-route .cx-rt-off { fill: var(--bg-card); stroke: var(--text-dim); stroke-width: 2; }
+.cx-route .cx-rt-flag { fill: rgb(var(--accent-rgb) / .3); stroke: var(--accent); stroke-width: 2; }
+.cx-rt-pin { transition: transform .3s var(--cx-ease); }
+.cx-route .cx-rt-pin path { fill: var(--accent); }
+.cx-rt-pin text { fill: var(--cx-on-accent); font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: 17px; }
+.cx-pager-map:hover .cx-rt-pin { transform: translateY(-4px); }
+@media (max-width: 640px) { .cx-pager { grid-template-columns: 1fr; } .cx-pager > a.cx-next[class] { grid-column: 1; } .cx-pager .cx-num { font-size: 2.4rem; } .cx-pager > a.cx-pager-map[class] { grid-template-columns: 1fr; gap: .9rem; } }
 
 /* 簡報、列印、OG 縮圖模式：導覽元件一律不出現（側邊欄本身已由 theme.css 隱藏） */
 body.pres-active .cx-fab, body.pres-active .cx-fly, body.pres-active .cx-pager,
@@ -6972,7 +6999,7 @@ a.cx-start { display: inline-flex; align-items: center; gap: .7rem; margin-top: 
 .cx-row + .cx-row { border-top: 1px solid var(--border); }
 a.cx-row-head { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.6rem; align-content: start; align-self: start; position: sticky; top: calc(56px + 2rem); text-decoration: none; color: var(--text); }
 .cx-row-head .cx-num { grid-row: 1 / span 3; min-width: 2.25ch; font-size: clamp(3.4rem, 6.2vw, 5rem); color: rgb(var(--accent-rgb) / .36); transition: color .35s; }
-.cx-row:hover .cx-row-head .cx-num, .cx-row:focus-within .cx-row-head .cx-num { color: var(--accent); }
+.cx-row:not(.cx-row-draft):hover .cx-row-head .cx-num, .cx-row:focus-within .cx-row-head .cx-num { color: var(--accent); }
 .cx-row-title { font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: clamp(1.5rem, 2.5vw, 1.9rem); line-height: 1.35; text-wrap: balance; padding-top: .2rem; }
 .cx-row-tag { margin-top: .5rem; font-size: .92rem; color: var(--text-dim); line-height: 1.75; }
 .cx-row-go { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.1rem; font-size: .8rem; letter-spacing: .06em; color: var(--text-dim); transition: color .2s; }
@@ -6983,8 +7010,15 @@ a.cx-row-head:hover, a.cx-top-title:hover { color: var(--text); }
 .cx-row-units li + li { border-top: 1px solid color-mix(in srgb, var(--border) 55%, transparent); }
 .cx-row .cx-row-units a { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr) auto; gap: .5rem; align-items: baseline; padding: .95rem 0; font-size: 1rem; line-height: 1.7; color: var(--text); text-decoration: none; }
 .cx-row-units li:first-child a { padding-top: .45rem; }
+/* 設計中的章：整列停用，章名退到次要色，單元只列出來 */
+.cx-row-draft .cx-row-head .cx-num { opacity: .6; }
+.cx-row-draft a.cx-row-head, .cx-row-draft a.cx-row-head:hover { color: var(--text-dim); }
+.cx-row .cx-u-off { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); gap: .5rem; align-items: baseline; padding: .95rem 0; line-height: 1.7; color: var(--text-dim); }
+.cx-row-units li:first-child .cx-u-off { padding-top: .45rem; }
+.cx-row-go .cx-tag { font-size: .8rem; padding: .2rem .75rem; }
 .cx-u-id { font-family: 'JetBrains Mono', monospace; font-size: .78rem; font-variant-numeric: tabular-nums; color: var(--text-dim); transition: color .2s; }
-.cx-u-t { text-wrap: pretty; transition: color .2s; }
+.cx-u-t { transition: color .2s; }
+.cx-u-s { font-size: 1.08em; }
 .cx-row-units .cx-arrow { align-self: center; color: var(--accent); opacity: 0; transform: translateX(-6px); }
 .cx-row-units a:hover .cx-u-t, .cx-row-units a:focus-visible .cx-u-t { color: var(--accent); }
 .cx-row-units a:hover .cx-u-id, .cx-row-units a:focus-visible .cx-u-id { color: var(--accent); }
@@ -7049,152 +7083,153 @@ a.cx-row-head:hover, a.cx-top-title:hover { color: var(--text); }
         <a class="cx-row-head" href="01-claude/index.html">
           <span class="cx-num" aria-hidden="true">01</span>
           <span class="cx-row-title">認識 Claude</span>
-          <span class="cx-row-tag">比較三家 AI 的定位、找出自己卡住的時間黑洞、分清 Claude 三種型態的使用時機，把資料交給 AI 之前先設好隱私防護</span>
+          <span class="cx-row-tag">看懂三家 AI 的對應功能、找出自己卡住的時間黑洞、分清 Claude 三種型態的使用時機，學會查證答案，並在交出資料之前設好隱私防護</span>
           <span class="cx-row-go">進入第 1 章<svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </a>
         <ol class="cx-row-units">
-          <li><a href="01-claude/index.html#ai-chatgptgeminiclaude"><span class="cx-u-id">1-1</span><span class="cx-u-t">ChatGPT、Gemini、Claude，用三個問題選出你的那一家</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="01-claude/index.html#ai"><span class="cx-u-id">1-2</span><span class="cx-u-t">用 AI 卻越用越累，找出你卡住的真正原因</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="01-claude/index.html#claude-ai"><span class="cx-u-id">1-3</span><span class="cx-u-t">為什麼有人用 AI 一小時，你用一整天</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="01-claude/index.html#ai-2"><span class="cx-u-id">1-4</span><span class="cx-u-t">避免你的資料變成 AI 訓練素材</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="01-claude/index.html#ai"><span class="cx-u-id">1-1</span><span class="cx-u-t"><span class="cx-u-s">三家 AI 定位</span><span class="cx-u-l">與其每一家都註冊，不如先把一套用熟</span></span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="01-claude/index.html#ai-2"><span class="cx-u-id">1-2</span><span class="cx-u-t"><span class="cx-u-s">三大時間黑洞</span><span class="cx-u-l">用 AI 卻越用越累，找出你卡住的真正原因</span></span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="01-claude/index.html#claude-claude-code"><span class="cx-u-id">1-3</span><span class="cx-u-t"><span class="cx-u-s">Claude 三種型態</span><span class="cx-u-l">網頁版、桌面版、Claude Code 該用哪一個？</span></span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="01-claude/index.html#ai-3"><span class="cx-u-id">1-4</span><span class="cx-u-t"><span class="cx-u-s">不要完全相信 AI</span><span class="cx-u-l">講得很篤定，也可能是錯的</span></span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="01-claude/index.html#ai-4"><span class="cx-u-id">1-5</span><span class="cx-u-t"><span class="cx-u-s">隱私設定</span><span class="cx-u-l">避免你的資料變成 AI 的訓練素材</span></span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
         </ol>
       </li>
-      <li class="cx-row" id="c02">
-        <a class="cx-row-head" href="02-connector/index.html">
+      <li class="cx-row cx-row-draft" id="c02">
+        <a class="cx-row-head" role="link" aria-disabled="true">
           <span class="cx-num" aria-hidden="true">02</span>
           <span class="cx-row-title">Connector</span>
           <span class="cx-row-tag">連上信箱、行事曆、雲端硬碟與 Notion，讓 AI 自己去讀資料。每連一個工具都先設定權限、再驗證，寄出與送出的動作留給人按</span>
-          <span class="cx-row-go">進入第 2 章<svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="cx-row-go"><span class="cx-tag">課程設計中</span></span>
         </a>
         <ol class="cx-row-units">
-          <li><a href="02-connector/index.html#mcp-claude"><span class="cx-u-id">2-1</span><span class="cx-u-t">讓 Claude 從會聊天，變成會用你工具的代理人</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="02-connector/index.html#gmail-ai"><span class="cx-u-id">2-2</span><span class="cx-u-t">讓 AI 整理今天的待辦、這週的週報，再擬好回信草稿</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="02-connector/index.html#notion-ai"><span class="cx-u-id">2-3</span><span class="cx-u-t">讓 AI 直接讀雲端那一份，回答時附上出處</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="02-connector/index.html#chrome-ai"><span class="cx-u-id">2-4</span><span class="cx-u-t">沒有連接器的網站，也能請 AI 讀網頁、查資料、填表單</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">2-1</span><span class="cx-u-t"><span class="cx-u-s">MCP 與連接器</span><span class="cx-u-l">讓 Claude 從會聊天，變成會用你工具的代理人</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">2-2</span><span class="cx-u-t"><span class="cx-u-s">Gmail 與行事曆</span><span class="cx-u-l">讓 AI 整理今天的待辦、這週的週報，再擬好回信草稿</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">2-3</span><span class="cx-u-t"><span class="cx-u-s">雲端硬碟與 Notion</span><span class="cx-u-l">讓 AI 直接讀雲端那一份，回答時附上出處</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">2-4</span><span class="cx-u-t"><span class="cx-u-s">Chrome 外掛</span><span class="cx-u-l">沒有連接器的網站，也能請 AI 讀網頁、查資料、填表單</span></span></span></li>
         </ol>
       </li>
-      <li class="cx-row" id="c03">
-        <a class="cx-row-head" href="03-project/index.html">
+      <li class="cx-row cx-row-draft" id="c03">
+        <a class="cx-row-head" role="link" aria-disabled="true">
           <span class="cx-num" aria-hidden="true">03</span>
           <span class="cx-row-title">Project</span>
           <span class="cx-row-tag">把每次都要重講的背景存進專案的指示與文件，用四段式把指令寫穩，再用三道測試題驗收，把核對過的結果存回專案</span>
-          <span class="cx-row-go">進入第 3 章<svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="cx-row-go"><span class="cx-tag">課程設計中</span></span>
         </a>
         <ol class="cx-row-units">
-          <li><a href="03-project/index.html#ai"><span class="cx-u-id">3-1</span><span class="cx-u-t">建立後，AI 不用重複交代背景資訊</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="03-project/index.html#ai-2"><span class="cx-u-id">3-2</span><span class="cx-u-t">把工作背景一次餵給 AI</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="03-project/index.html#section-3"><span class="cx-u-id">3-3</span><span class="cx-u-t">把角色、目標、規則、輸出寫清楚，格式就不再飄</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="03-project/index.html#ai-3"><span class="cx-u-id">3-4</span><span class="cx-u-t">用三道測試題檢查 AI 有沒有偷懶，再把好結果存回專案</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">3-1</span><span class="cx-u-t"><span class="cx-u-s">專案是什麼</span><span class="cx-u-l">建立後，AI 不用重複交代背景資訊</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">3-2</span><span class="cx-u-t"><span class="cx-u-s">建立第一個專案</span><span class="cx-u-l">把工作背景一次餵給 AI</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">3-3</span><span class="cx-u-t"><span class="cx-u-s">四段式指令</span><span class="cx-u-l">把角色、目標、規則、輸出寫清楚，格式就不再飄</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">3-4</span><span class="cx-u-t"><span class="cx-u-s">驗收與沉澱</span><span class="cx-u-l">用三道測試題檢查 AI 有沒有偷懶，再把好結果存回專案</span></span></span></li>
         </ol>
       </li>
-      <li class="cx-row" id="c04">
-        <a class="cx-row-head" href="04-skill/index.html">
+      <li class="cx-row cx-row-draft" id="c04">
+        <a class="cx-row-head" role="link" aria-disabled="true">
           <span class="cx-num" aria-hidden="true">04</span>
           <span class="cx-row-title">Skill</span>
           <span class="cx-row-tag">把每週重貼的週報提示詞做成 Skill，開新對話說一句話就觸發。說不出步驟就先做一次再請 AI 整理，挑對任務再做，裝別人的 Skill 之前先檢查</span>
-          <span class="cx-row-go">進入第 4 章<svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="cx-row-go"><span class="cx-tag">課程設計中</span></span>
         </a>
         <ol class="cx-row-units">
-          <li><a href="04-skill/index.html#skillai"><span class="cx-u-id">4-1</span><span class="cx-u-t">AI 寫的週報還要改半小時，問題出在做法沒存下來</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="04-skill/index.html#sop-skill"><span class="cx-u-id">4-2</span><span class="cx-u-t">先做一次再拆成步驟，把你的判斷標準變成 Skill</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="04-skill/index.html#skill-work-report"><span class="cx-u-id">4-3</span><span class="cx-u-t">把每週重貼的週報提示詞，做成一句話就觸發的 work-report</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="04-skill/index.html#skill-skill"><span class="cx-u-id">4-4</span><span class="cx-u-t">用三個條件挑出值得做的任務，安裝別人的 Skill 前先做三個檢查</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">4-1</span><span class="cx-u-t"><span class="cx-u-s">為什麼需要 Skill</span><span class="cx-u-l">AI 寫的週報還要改半小時，問題出在做法沒存下來</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">4-2</span><span class="cx-u-t"><span class="cx-u-s">把經驗打包成 SOP</span><span class="cx-u-l">先做一次再拆成步驟，把你的判斷標準變成 Skill</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">4-3</span><span class="cx-u-t"><span class="cx-u-s">第一個 Skill</span><span class="cx-u-l">把每週重貼的週報提示詞，做成一句話就觸發的 work-report</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">4-4</span><span class="cx-u-t"><span class="cx-u-s">Skill 篩選與踩雷</span><span class="cx-u-l">用三個條件挑出值得做的任務，安裝別人的 Skill 前先做三個檢查</span></span></span></li>
         </ol>
       </li>
-      <li class="cx-row" id="c05">
-        <a class="cx-row-head" href="05-cowork/index.html">
+      <li class="cx-row cx-row-draft" id="c05">
+        <a class="cx-row-head" role="link" aria-disabled="true">
           <span class="cx-num" aria-hidden="true">05</span>
           <span class="cx-row-title">Cowork</span>
           <span class="cx-row-tag">分清楚聊天問答、整件交辦與開桌面版的時機，動手前先設好兩條紅線，再讓 AI 讀過整個專案資料夾，交出附出處的摘要</span>
-          <span class="cx-row-go">進入第 5 章<svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="cx-row-go"><span class="cx-tag">課程設計中</span></span>
         </a>
         <ol class="cx-row-units">
-          <li><a href="05-cowork/index.html#cowork-ai"><span class="cx-u-id">5-1</span><span class="cx-u-t">讓 AI 從聊天框走出來，直接在你的電腦動手做事</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="05-cowork/index.html#cowork"><span class="cx-u-id">5-2</span><span class="cx-u-t">哪些事要開桌面版，哪些到處都能用</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="05-cowork/index.html#section-3"><span class="cx-u-id">5-3</span><span class="cx-u-t">第一次按下「允許」之前，先設好兩條紅線</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="05-cowork/index.html#ai"><span class="cx-u-id">5-4</span><span class="cx-u-t">讓 AI 讀過整個資料夾，交出附出處的摘要</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">5-1</span><span class="cx-u-t"><span class="cx-u-s">Cowork 是什麼</span><span class="cx-u-l">讓 AI 從聊天框走出來，直接在你的電腦動手做事</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">5-2</span><span class="cx-u-t"><span class="cx-u-s">Cowork 新能力</span><span class="cx-u-l">哪些事要開桌面版，哪些到處都能用</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">5-3</span><span class="cx-u-t"><span class="cx-u-s">動電腦前的風險</span><span class="cx-u-l">第一次按下「允許」之前，先設好兩條紅線</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">5-4</span><span class="cx-u-t"><span class="cx-u-s">彙整專案資料夾</span><span class="cx-u-l">讓 AI 讀過整個資料夾，交出附出處的摘要</span></span></span></li>
         </ol>
       </li>
-      <li class="cx-row" id="c06">
-        <a class="cx-row-head" href="06-office/index.html">
+      <li class="cx-row cx-row-draft" id="c06">
+        <a class="cx-row-head" role="link" aria-disabled="true">
           <span class="cx-num" aria-hidden="true">06</span>
           <span class="cx-row-title">多工具串接實戰</span>
           <span class="cx-row-tag">把一疊照片變成 Excel、照公司的版型做出簡報、用同一個資料夾填好三份 Word 表單。每一樣都先講清規則、動到檔案前先確認，成品照檢查表驗收</span>
-          <span class="cx-row-go">進入第 6 章<svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="cx-row-go"><span class="cx-tag">課程設計中</span></span>
         </a>
         <ol class="cx-row-units">
-          <li><a href="06-office/index.html#excel"><span class="cx-u-id">6-1</span><span class="cx-u-t">手寫單據、菜單、報表，拍下來就能寫進試算表</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="06-office/index.html#ppt"><span class="cx-u-id">6-2</span><span class="cx-u-t">用公司模板做簡報，提案、月報不再從空白開始</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="06-office/index.html#word"><span class="cx-u-id">6-3</span><span class="cx-u-t">用同一個資料夾，一次填好三份 Word 表單</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">6-1</span><span class="cx-u-t"><span class="cx-u-s">圖片轉 Excel</span><span class="cx-u-l">手寫單據、菜單、報表，拍下來就能寫進試算表</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">6-2</span><span class="cx-u-t"><span class="cx-u-s">版型產出 PPT</span><span class="cx-u-l">用公司模板做簡報，提案、月報不再從空白開始</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">6-3</span><span class="cx-u-t"><span class="cx-u-s">自動填寫表單</span><span class="cx-u-l">用同一個資料夾，一次填好三份 Word 表單</span></span></span></li>
         </ol>
       </li>
-      <li class="cx-row" id="c07">
-        <a class="cx-row-head" href="07-schedule-dispatch/index.html">
+      <li class="cx-row cx-row-draft" id="c07">
+        <a class="cx-row-head" role="link" aria-disabled="true">
           <span class="cx-num" aria-hidden="true">07</span>
           <span class="cx-row-title">排程任務 + Dispatch</span>
           <span class="cx-row-tag">挑出適合排程的事，讓每日早報與週報草稿時間到自己產出，人不在電腦前也能用手機派工。每個排程都先手動跑順、點回來源核對，AI 交出的草稿審過才交</span>
-          <span class="cx-row-go">進入第 7 章<svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="cx-row-go"><span class="cx-tag">課程設計中</span></span>
         </a>
         <ol class="cx-row-units">
-          <li><a href="07-schedule-dispatch/index.html#3-ai"><span class="cx-u-id">7-1</span><span class="cx-u-t">找出每週讓你最痛的 3 件重複事，交給 AI 排程</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="07-schedule-dispatch/index.html#800"><span class="cx-u-id">7-2</span><span class="cx-u-t">每天早上 8:00 自動到貨的一頁早報</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="07-schedule-dispatch/index.html#1600"><span class="cx-u-id">7-3</span><span class="cx-u-t">週五 16:00 自動產出，你審過再交出去</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="07-schedule-dispatch/index.html#section-4"><span class="cx-u-id">7-4</span><span class="cx-u-t">通勤路上丟一句，到公司／回家時發現任務已經做完</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">7-1</span><span class="cx-u-t"><span class="cx-u-s">盤點可排程任務</span><span class="cx-u-l">找出每週讓你最痛的 3 件重複事，交給 AI 排程</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">7-2</span><span class="cx-u-t"><span class="cx-u-s">每日早報</span><span class="cx-u-l">每天早上 8:00 自動到貨的一頁早報</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">7-3</span><span class="cx-u-t"><span class="cx-u-s">週報草稿</span><span class="cx-u-l">週五 16:00 自動產出，你審過再交出去</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">7-4</span><span class="cx-u-t"><span class="cx-u-s">手機派工</span><span class="cx-u-l">通勤路上丟一句，到公司／回家時發現任務已經做完</span></span></span></li>
         </ol>
       </li>
-      <li class="cx-row" id="c08">
-        <a class="cx-row-head" href="08-recap/index.html">
+      <li class="cx-row cx-row-draft" id="c08">
+        <a class="cx-row-head" role="link" aria-disabled="true">
           <span class="cx-num" aria-hidden="true">08</span>
           <span class="cx-row-title">上半場總結</span>
           <span class="cx-row-tag">挑出第一個要交給 AI 的流程、排好四週行動表，畫出三條不能交給 AI 的紅線，再把 AI 跟自己的分工講清楚</span>
-          <span class="cx-row-go">進入第 8 章<svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="cx-row-go"><span class="cx-tag">課程設計中</span></span>
         </a>
         <ol class="cx-row-units">
-          <li><a href="08-recap/index.html#30"><span class="cx-u-id">8-1</span><span class="cx-u-t">從痛點挑一個流程，週週都有小勝利</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="08-recap/index.html#ai-3-ai"><span class="cx-u-id">8-2</span><span class="cx-u-t">這 3 件事，再聰明的 AI 也不該替你決定</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="08-recap/index.html#ai-ai"><span class="cx-u-id">8-3</span><span class="cx-u-t">不是最終責任人，把 AI 變成不會累的搭檔</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">8-1</span><span class="cx-u-t"><span class="cx-u-s">30 天行動清單</span><span class="cx-u-l">從痛點挑一個流程，週週都有小勝利</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">8-2</span><span class="cx-u-t"><span class="cx-u-s">AI 三條紅線</span><span class="cx-u-l">這 3 件事，再聰明的 AI 也不該替你決定</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">8-3</span><span class="cx-u-t"><span class="cx-u-s">AI 是初稿引擎</span><span class="cx-u-l">不是最終責任人，把 AI 變成不會累的搭檔</span></span></span></li>
         </ol>
       </li>
-      <li class="cx-row" id="c09">
-        <a class="cx-row-head" href="09-vibe-coding/index.html">
+      <li class="cx-row cx-row-draft" id="c09">
+        <a class="cx-row-head" role="link" aria-disabled="true">
           <span class="cx-num" aria-hidden="true">09</span>
           <span class="cx-row-title">Vibe Coding 入門</span>
           <span class="cx-row-tag">用白話文請 Claude 做出報價單計算機，先拿自己算的答案對過、一次只改一件事，再放上 GitHub 留下每一版的存檔點</span>
-          <span class="cx-row-go">進入第 9 章<svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="cx-row-go"><span class="cx-tag">課程設計中</span></span>
         </a>
         <ol class="cx-row-units">
-          <li><a href="09-vibe-coding/index.html#vibe-coding"><span class="cx-u-id">9-1</span><span class="cx-u-t">沒寫過程式也能做工具，不用再等別人開發</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="09-vibe-coding/index.html#section-2"><span class="cx-u-id">9-2</span><span class="cx-u-t">把幾句白話需求，變成可以實際使用的網頁</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="09-vibe-coding/index.html#github"><span class="cx-u-id">9-3</span><span class="cx-u-t">把作品放上雲端，這裡就是你的作品集</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">9-1</span><span class="cx-u-t"><span class="cx-u-s">Vibe Coding</span><span class="cx-u-l">沒寫過程式也能做工具，不用再等別人開發</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">9-2</span><span class="cx-u-t"><span class="cx-u-s">第一個網頁工具</span><span class="cx-u-l">把幾句白話需求，變成可以實際使用的網頁</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">9-3</span><span class="cx-u-t"><span class="cx-u-s">GitHub 入門</span><span class="cx-u-l">把作品放上雲端，這裡就是你的作品集</span></span></span></li>
         </ol>
       </li>
-      <li class="cx-row" id="c10">
-        <a class="cx-row-head" href="10-claude-code/index.html">
+      <li class="cx-row cx-row-draft" id="c10">
+        <a class="cx-row-head" role="link" aria-disabled="true">
           <span class="cx-num" aria-hidden="true">10</span>
           <span class="cx-row-title">Claude Code 終端機</span>
           <span class="cx-row-tag">裝好 Claude Code，動手前先設好三道安全防線，用 Rule、Skill、Command 讓它照你的方式工作，再把同一份 Skill 帶到其他 AI 工具</span>
-          <span class="cx-row-go">進入第 10 章<svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="cx-row-go"><span class="cx-tag">課程設計中</span></span>
         </a>
         <ol class="cx-row-units">
-          <li><a href="10-claude-code/index.html#claude-code-cowork"><span class="cx-u-id">10-1</span><span class="cx-u-t">從 Cowork 換到終端機，完成第一次對話</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="10-claude-code/index.html#section-2"><span class="cx-u-id">10-2</span><span class="cx-u-t">先上保險再上路，隱私設定、禁止清單、權限模式一次設好</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="10-claude-code/index.html#ruleskillcommand-ai-agent"><span class="cx-u-id">10-3</span><span class="cx-u-t">所有 AI Agent 都通用的三種積木</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="10-claude-code/index.html#skill-skill-ai-agent"><span class="cx-u-id">10-4</span><span class="cx-u-t">不要害怕工具轉換，同一套 Skill 帶著走到任何 AI Agent</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">10-1</span><span class="cx-u-t"><span class="cx-u-s">安裝 Claude Code</span><span class="cx-u-l">從 Cowork 換到終端機，完成第一次對話</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">10-2</span><span class="cx-u-t"><span class="cx-u-s">三道安全防線</span><span class="cx-u-l">先上保險再上路，隱私設定、禁止清單、權限模式一次設好</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">10-3</span><span class="cx-u-t"><span class="cx-u-s">Rule、Skill、Command</span><span class="cx-u-l">所有 AI Agent 都通用的三種積木</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">10-4</span><span class="cx-u-t"><span class="cx-u-s">Skill 跨工具</span><span class="cx-u-l">不要害怕工具轉換，同一套 Skill 帶著走到任何 AI Agent</span></span></span></li>
         </ol>
       </li>
-      <li class="cx-row" id="c11">
-        <a class="cx-row-head" href="11-final-project/index.html">
+      <li class="cx-row cx-row-draft" id="c11">
+        <a class="cx-row-head" role="link" aria-disabled="true">
           <span class="cx-num" aria-hidden="true">11</span>
           <span class="cx-row-title">終極實戰</span>
           <span class="cx-row-tag">把需求寫成規格、用 Git 留下存檔點，請 Claude Code 做出網頁，再用 GitHub Pages 公開成手機也打得開的網址。每一步都自己確認過才放行</span>
-          <span class="cx-row-go">進入第 11 章<svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="cx-row-go"><span class="cx-tag">課程設計中</span></span>
         </a>
         <ol class="cx-row-units">
-          <li><a href="11-final-project/index.html#ai"><span class="cx-u-id">11-1</span><span class="cx-u-t">開工前先想清楚，把需求寫成 AI 看得懂的規格</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="11-final-project/index.html#git"><span class="cx-u-id">11-2</span><span class="cx-u-t">改壞了也不怕的「存檔點」思維</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="11-final-project/index.html#claude-code"><span class="cx-u-id">11-3</span><span class="cx-u-t">用 Claude Code 生成、迭代、驗收你的網頁</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="11-final-project/index.html#github-pages"><span class="cx-u-id">11-4</span><span class="cx-u-t">免費、免伺服器，網址分享給全世界</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="11-final-project/index.html#ai-ai"><span class="cx-u-id">11-5</span><span class="cx-u-t">你已經走完「會用 AI」到「用 AI 做出作品」的路</span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">11-1</span><span class="cx-u-t"><span class="cx-u-s">網頁規格</span><span class="cx-u-l">開工前先想清楚，把需求寫成 AI 看得懂的規格</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">11-2</span><span class="cx-u-t"><span class="cx-u-s">Git 版本控制</span><span class="cx-u-l">改壞了也不怕的「存檔點」思維</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">11-3</span><span class="cx-u-t"><span class="cx-u-s">動手做網頁</span><span class="cx-u-l">用 Claude Code 生成、迭代、驗收你的網頁</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">11-4</span><span class="cx-u-t"><span class="cx-u-s">GitHub Pages 部署</span><span class="cx-u-l">免費、免伺服器，網址分享給全世界</span></span></span></li>
+          <li><span class="cx-u-off"><span class="cx-u-id">11-5</span><span class="cx-u-t"><span class="cx-u-s">畢業總結</span><span class="cx-u-l">你已經走完「會用 AI」到「用 AI 做出作品」的路</span></span></span></li>
         </ol>
       </li>
     </ol>

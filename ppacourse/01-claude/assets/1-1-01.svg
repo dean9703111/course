@@ -6,72 +6,47 @@
     </linearGradient>
   </defs>
   <rect width="1280" height="720" fill="#FFF8F3"/>
-  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">與其追新，不如用熟一套</text>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">AI 放大你原本的經驗</text>
 
-  <!-- 左半：每套都註冊，都只用皮毛（灰調） -->
-  <rect x="72" y="180" width="500" height="470" rx="32" fill="#F1E7DE"/>
-  <g transform="translate(-50 0)">
-    <path d="M150 470 C150 420 192 400 250 400 C308 400 350 420 350 470 Z" fill="#8A7D73"/>
-    <circle cx="250" cy="346" r="46" fill="#FFE5D4"/>
-    <path d="M204 346 C200 302 230 288 254 292 C286 294 300 320 296 346 C284 326 262 318 240 322 C226 326 212 334 204 346 Z" fill="#1B1613"/>
-    <circle cx="234" cy="356" r="5" fill="#1B1613"/>
-    <circle cx="266" cy="356" r="5" fill="#1B1613"/>
-    <path d="M238 380 q6 -6 12 0 q6 6 12 0" fill="none" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
-    <path d="M302 296 L316 282 M310 314 L328 308 M290 280 L294 262" fill="none" stroke="#8A7D73" stroke-width="5" stroke-linecap="round"/>
-    <rect x="174" y="392" width="152" height="82" rx="10" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
-  </g>
-  <rect x="124" y="490" width="14" height="76" rx="4" fill="#8A7D73"/>
-  <rect x="506" y="490" width="14" height="76" rx="4" fill="#8A7D73"/>
-  <rect x="96" y="478" width="452" height="20" rx="8" fill="#8A7D73"/>
-  <rect x="96" y="468" width="452" height="20" rx="8" fill="#FFFFFF"/>
-  <!-- 三套都註冊了 -->
-  <g transform="rotate(-4 454 251)">
-    <rect x="356" y="212" width="196" height="78" rx="14" fill="#FFFFFF" stroke="#8A7D73" stroke-width="3"/>
-    <path d="M356 232 V226 a14 14 0 0 1 14 -14 H538 a14 14 0 0 1 14 14 V232 Z" fill="#8A7D73"/>
-    <text x="454" y="276" text-anchor="middle" font-family="Inter, Noto Sans TC, sans-serif" font-size="36" font-weight="700" fill="#1B1613">ChatGPT</text>
-  </g>
-  <g transform="rotate(3 454 337)">
-    <rect x="356" y="298" width="196" height="78" rx="14" fill="#FFFFFF" stroke="#8A7D73" stroke-width="3"/>
-    <path d="M356 318 V312 a14 14 0 0 1 14 -14 H538 a14 14 0 0 1 14 14 V318 Z" fill="#8A7D73"/>
-    <text x="454" y="362" text-anchor="middle" font-family="Inter, Noto Sans TC, sans-serif" font-size="36" font-weight="700" fill="#1B1613">Gemini</text>
-  </g>
-  <g transform="rotate(-2 454 423)">
-    <rect x="356" y="384" width="196" height="78" rx="14" fill="#FFFFFF" stroke="#8A7D73" stroke-width="3"/>
-    <path d="M356 404 V398 a14 14 0 0 1 14 -14 H538 a14 14 0 0 1 14 14 V404 Z" fill="#8A7D73"/>
-    <text x="454" y="448" text-anchor="middle" font-family="Inter, Noto Sans TC, sans-serif" font-size="36" font-weight="700" fill="#1B1613">Claude</text>
-  </g>
-  <text x="322" y="618" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">每套都只用皮毛</text>
+  <!-- 過去累積的筆記本 -->
+  <ellipse cx="280" cy="628" rx="190" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="120" y="560" width="320" height="52" rx="10" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <rect x="120" y="560" width="40" height="52" rx="10" fill="#F1E7DE" stroke="#1B1613" stroke-width="5"/>
+  <rect x="146" y="506" width="284" height="52" rx="10" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <rect x="146" y="506" width="40" height="52" rx="10" fill="#F1E7DE" stroke="#1B1613" stroke-width="5"/>
+  <rect x="130" y="452" width="300" height="52" rx="10" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <rect x="130" y="452" width="40" height="52" rx="10" fill="#F1E7DE" stroke="#1B1613" stroke-width="5"/>
 
-  <!-- 中間箭頭 -->
-  <ellipse cx="640" cy="476" rx="34" ry="7" fill="#1B1613" opacity="0.08"/>
-  <circle cx="640" cy="424" r="42" fill="#B3470B"/>
-  <circle cx="640" cy="415" r="42" fill="url(#og)"/>
-  <path d="M618 415 H650" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
-  <path d="M645 401 L663 415 L645 429 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+  <!-- 放大鏡（AI） -->
+  <path d="M382 432 L470 520" stroke="#1B1613" stroke-width="36" stroke-linecap="round"/>
+  <path d="M374 424 L398 448" stroke="#B3470B" stroke-width="46" stroke-linecap="round"/>
+  <circle cx="290" cy="350" r="124" fill="#B3470B"/>
+  <circle cx="290" cy="340" r="124" fill="url(#og)"/>
+  <path d="M185 302 A112 112 0 0 1 252 235" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.4"/>
+  <circle cx="290" cy="340" r="96" fill="#FFFFFF"/>
+  <text x="290" y="366" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="72" font-weight="900" fill="#1B1613">經驗</text>
+  <rect x="235" y="390" width="110" height="14" rx="7" fill="#F1E7DE"/>
+  <rect x="250" y="414" width="80" height="14" rx="7" fill="#F1E7DE"/>
 
-  <!-- 右半：一套放進工作流程（橘調） -->
-  <rect x="708" y="180" width="500" height="470" rx="32" fill="#FFE5D4"/>
-  <!-- 用熟的那一套 -->
-  <rect x="826" y="226" width="264" height="168" rx="24" fill="#B3470B"/>
-  <rect x="826" y="214" width="264" height="168" rx="24" fill="url(#og)"/>
-  <rect x="852" y="222" width="212" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
-  <rect x="852" y="250" width="150" height="34" rx="17" fill="#FFFFFF"/>
-  <rect x="914" y="296" width="150" height="34" rx="17" fill="#FFFFFF" opacity="0.85"/>
-  <rect x="852" y="342" width="108" height="22" rx="11" fill="#FFFFFF" opacity="0.6"/>
-  <!-- 接到每天的工作 -->
-  <path d="M958 394 V430 M800 462 V430 H1116 V462 M958 430 V462" fill="none" stroke="#F6630F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- 信 -->
-  <rect x="752" y="478" width="96" height="68" rx="9" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
-  <path d="M754 484 L800 516 L846 484" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
-  <!-- 文件 -->
-  <rect x="926" y="472" width="64" height="80" rx="9" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
-  <path d="M940 494 H976 M940 510 H976 M940 526 H964" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
-  <!-- 行事曆 -->
-  <rect x="1078" y="472" width="76" height="80" rx="12" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
-  <path d="M1078 498 V484 a12 12 0 0 1 12 -12 H1142 a12 12 0 0 1 12 12 V498 Z" fill="#1B1613" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
-  <rect x="1092" y="510" width="18" height="14" rx="3" fill="#F1E7DE"/>
-  <rect x="1122" y="510" width="18" height="14" rx="3" fill="#1B1613"/>
-  <rect x="1092" y="530" width="18" height="12" rx="3" fill="#F1E7DE"/>
-  <rect x="1122" y="530" width="18" height="12" rx="3" fill="#F1E7DE"/>
-  <text x="958" y="618" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">放進工作流程</text>
+  <!-- 箭頭 -->
+  <path d="M440 340 H596" stroke="#F6630F" stroke-width="9" stroke-linecap="round"/>
+  <path d="M592 324 L616 340 L592 356 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 完成的書 -->
+  <ellipse cx="770" cy="530" rx="150" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="662" y="212" width="230" height="304" rx="14" fill="#F1E7DE"/>
+  <rect x="650" y="200" width="230" height="304" rx="14" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M690 204 V500" stroke="#1B1613" stroke-width="5"/>
+  <rect x="718" y="250" width="132" height="18" rx="9" fill="#F1E7DE"/>
+  <rect x="718" y="284" width="96" height="18" rx="9" fill="#F1E7DE"/>
+  <circle cx="830" cy="448" r="34" fill="url(#og)"/>
+  <path d="M814 448 L826 460 L848 436" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 兩個數字標籤 -->
+  <rect x="920" y="248" width="296" height="84" rx="16" fill="#F1E7DE"/>
+  <rect x="920" y="236" width="296" height="84" rx="16" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <text x="1068" y="292" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">11 天完成草稿</text>
+  <rect x="920" y="372" width="296" height="84" rx="16" fill="#F1E7DE"/>
+  <rect x="920" y="360" width="296" height="84" rx="16" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <text x="1068" y="416" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">22 天後交稿</text>
 </svg>
