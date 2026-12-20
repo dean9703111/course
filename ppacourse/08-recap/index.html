@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="generator" content="course-page-generator 238c3eca-dirty">
+  <meta name="generator" content="course-page-generator f261c132">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -1639,7 +1639,7 @@
       }
     }
 
-    /* 列印版相簿換行排。不能只放在 @media print：greedy packer 在螢幕規則下量高度，
+    /* 列印版相簿換行排。不能只放在 @media print：PDF 分頁在螢幕規則下量高度，
        量到的是單列橫捲的相簿，套上列印規則才換成兩列，頁面就溢出 720px */
     #print-slides .gallery {
       flex-wrap: wrap;
@@ -2455,7 +2455,7 @@
 
     /* 列印（PDF 匯出）與簡報模式：全部 pane 展開、分頁列隱藏、chip 顯示。
        注意：#print-slides 的展開規則不能只放在 @media print——
-       greedy packer 在螢幕上量測高度時就需要 pane 可見。 */
+       PDF 分頁在螢幕上量測高度時就需要 pane 可見。 */
     #print-slides .tab-pane-el,
     #pres-deck .tab-pane-el {
       display: block;
@@ -4072,6 +4072,9 @@
 
     /* Section title slide */
     #print-slides .section-title-heading {
+      text-wrap: balance;
+      word-break: keep-all; /* 只在標點、空格換行，不把詞拆成兩行 */
+      overflow-wrap: anywhere;
       background: none !important;
       -webkit-background-clip: initial !important;
       background-clip: initial !important;
@@ -4109,6 +4112,10 @@
     }
 
     #print-slides .slide-hero .hero-sub {
+      max-width: 960px;
+      text-wrap: balance;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
       font-size: 1.25rem;
       margin-bottom: .6rem;
     }
@@ -4143,6 +4150,25 @@
         linear-gradient(90deg, rgb(var(--accent-rgb) / .18) 0 10px, transparent 10px),
         linear-gradient(135deg, rgb(var(--accent2-rgb) / .08), transparent 42%),
         var(--bg);
+    }
+
+    /* PDF 不支援漸層文字裁切：標題會多出殘框、裝飾齒輪變成一塊壓在內容上的色塊 */
+    #print-slides .slide-lab .lab-session__deco {
+      display: none !important;
+    }
+
+    #print-slides .slide-lab .lab-session__title {
+      background: none !important;
+      -webkit-background-clip: initial !important;
+      background-clip: initial !important;
+      -webkit-text-fill-color: var(--text) !important;
+      color: var(--text) !important;
+    }
+
+    #print-slides .slide-lab .lab-session__hint {
+      text-wrap: balance;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
     }
 
     #print-slides .slide-qa .qa-page {
@@ -4290,30 +4316,28 @@
       font-size: .8rem;
     }
 
+    #print-slides .slide:not(.slide-hero, .slide-quote) {
+      padding: 1.2rem 2.2rem 1.1rem;
+    }
+
+    /* 每頁同一套尺寸：含圖、不含圖的頁標題大小一致，翻頁不會忽大忽小 */
+    #print-slides .slide-header {
+      margin-bottom: .7rem;
+      padding-bottom: .4rem;
+    }
+
     #print-slides .slide-title {
-      font-size: 1.4rem;
+      font-size: 1.22rem;
+      line-height: 1.25;
     }
 
     #print-slides .slide-subtitle {
-      font-size: 1.1rem;
+      font-size: .96rem;
+      line-height: 1.25;
+      margin-top: .2rem;
     }
 
-    #print-slides .slide:has(.content-image img, .content-table img.inline-image) .slide-header {
-      margin-bottom: .65rem;
-      padding-bottom: .38rem;
-    }
-
-    #print-slides .slide:has(.content-image img, .content-table img.inline-image) .slide-title {
-      font-size: 1.18rem;
-      line-height: 1.22;
-    }
-
-    #print-slides .slide:has(.content-image img, .content-table img.inline-image) .slide-subtitle {
-      font-size: .92rem;
-      line-height: 1.18;
-    }
-
-    #print-slides .slide:has(.content-image img, .content-table img.inline-image) .minor-title {
+    #print-slides .minor-title {
       margin: .25rem 0 .45rem;
       font-size: .9rem;
       line-height: 1.3;
@@ -4388,6 +4412,8 @@
 
     #print-slides .prompt-body {
       font-size: .9rem;
+      padding: .9rem 1.25rem;
+      line-height: 1.6;
       word-break: break-all;
       overflow-wrap: anywhere;
       overflow: hidden;
@@ -4609,6 +4635,39 @@
     #print-slides .group-body {
       padding: .75rem 1.25rem;
       gap: .6rem;
+    }
+
+    /* 最後一張卡片的外距會讓頁高多算一截，害內容放得下的頁被縮小 */
+    #print-slides .slide-body>:last-child,
+    #print-slides .slide-body>:last-child>.group-block {
+      margin-bottom: 0;
+    }
+
+    #print-slides .group-body>.insight,
+    #print-slides .group-body>.warning,
+    #print-slides .print-side__text>.insight,
+    #print-slides .print-side__text>.warning {
+      margin: .55rem 0 .15rem;
+    }
+
+    #print-slides .print-side__text .insight,
+    #print-slides .is-side.insight,
+    #print-slides .is-side>.insight {
+      padding-left: 1.25rem;
+    }
+
+    /* PDF 圖文並排（app.js 的 sideLayout 決定哪些頁要用） */
+    #print-slides .print-side {
+      display: grid;
+      gap: 28px;
+      align-items: start;
+    }
+
+    #print-slides .print-side__text {
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+      min-width: 0;
     }
 
     #print-slides .group-body>* {
@@ -6838,6 +6897,13 @@
 .cx-panel li a[aria-disabled] > :not(.cx-tag), .cx-pager > a[aria-disabled] .cx-ttl, .cx-pager > a[aria-disabled] small, .cx-pager > a[aria-disabled] .cx-arrow { opacity: .6; }
 .cx-pager > a[class][aria-disabled] { border-style: dashed; background: transparent; }
 .cx-pager > a[aria-disabled] .cx-num { opacity: .6; }
+/* 滑過還沒開放的章：游標旁的「設計中」提示（collection-tip.js），以及路線圖每個點的章名 */
+.cx-tip { position: fixed; z-index: 200; display: flex; align-items: center; gap: .6rem; max-width: calc(100vw - 16px); padding: .5rem .75rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-card); box-shadow: 0 10px 30px rgb(0 0 0 / .32); font-size: .82rem; line-height: 1.5; white-space: nowrap; color: var(--text); pointer-events: none; }
+.cx-tip[hidden] { display: none; }
+.cx-tip-n { font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--accent); }
+.cx-tip-t { font-family: 'Noto Serif TC', serif; font-size: .92rem; font-weight: 700; }
+.cx-tip-here { font-size: .72rem; color: var(--text-dim); }
+[data-theme="light"] .cx-tip { box-shadow: 0 10px 30px rgb(20 20 40 / .16); }
 /* 單元名稱：上面短名（襯線粗體），下面完整標題（黑體、次要色）。短名的顏色也表示能不能點：強調色＝可以點，深灰＝設計中 */
 .cx-u-t { display: grid; gap: .1rem; min-width: 0; }
 .cx-u-s { font-family: 'Noto Serif TC', serif; font-weight: 700; line-height: 1.5; color: var(--accent); }
@@ -6897,6 +6963,7 @@
 @keyframes cx-fly-in { from { opacity: 0; transform: translateX(-6px); } }
 .cx-fly-h { display: flex; align-items: baseline; gap: .6rem; margin-bottom: .35rem; padding: .55rem .75rem .65rem; border-bottom: 1px solid var(--border); font-family: 'Noto Serif TC', serif; font-size: .98rem; font-weight: 700; line-height: 1.4; color: var(--text); }
 .cx-fly-h span:first-child { font-family: 'JetBrains Mono', monospace; font-size: .72rem; font-weight: 500; color: var(--accent); }
+.cx-fly-soon { margin: 0; padding: .3rem .75rem .35rem; font-size: .8rem; line-height: 1.6; color: var(--accent); }
 .cx-fly ol { list-style: none; margin: 0; padding: 0; }
 .cx-fly li a { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: .4rem; align-items: baseline; padding: .5rem .75rem; border-radius: 8px; font-size: .92rem; line-height: 1.6; color: var(--text); text-decoration: none; transition: background .15s; }
 .cx-fly li a[aria-disabled], .cx-fly li a[aria-disabled]:hover { color: var(--text-dim); background: none; }
@@ -6925,8 +6992,9 @@ a.hero-badge:hover { border-color: var(--accent); color: var(--text); }
 
 /* 頁尾上下章：同一個章號，放大當主角 */
 .cx-pager { max-width: min(1020px, 88%); margin: 0 auto; padding: 1rem 1.5rem 4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.cx-pager > a[class] { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1.25rem; padding: 1.4rem 1.5rem; border: 1px solid var(--border); border-radius: 16px; background: var(--bg-card); text-decoration: none; color: var(--text); transition: border-color .25s, transform .25s var(--cx-ease); }
+.cx-pager > [class] { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1.25rem; padding: 1.4rem 1.5rem; border: 1px solid var(--border); border-radius: 16px; background: var(--bg-card); text-decoration: none; color: var(--text); transition: border-color .25s, transform .25s var(--cx-ease); }
 .cx-pager > a[href]:hover { border-color: rgb(var(--accent-rgb) / .6); transform: translateY(-3px); }
+.cx-pager-map:has(> a:hover) { border-color: rgb(var(--accent-rgb) / .6); }
 .cx-pager .cx-num { font-size: 3rem; color: rgb(var(--accent-rgb) / .3); transition: color .25s; }
 .cx-pager > a[href]:hover .cx-num { color: var(--accent); }
 .cx-pg-t { display: grid; gap: .2rem; min-width: 0; }
@@ -6937,28 +7005,43 @@ a.hero-badge:hover { border-color: var(--accent); color: var(--text); }
 /* 權重要高過 .cx-pager > a[class]（0,2,1），否則下一章卡沿用「章號在左」的欄寬，副標一長章號就被擠窄 */
 .cx-pager > a.cx-next[class] { grid-column: 2; grid-template-columns: minmax(0, 1fr) auto; }
 .cx-pager .cx-next .cx-num { order: 2; }
-/* 回課程地圖：跟上下章同一種卡片，右邊是章節路線圖（collection.mjs 的 routeMap） */
-.cx-pager > a.cx-pager-map[class] { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr); gap: 2rem; padding-block: 1.1rem; }
+/* 回課程地圖：跟上下章同一種卡片，右邊是章節路線圖（collection.mjs 的 routeMap）。
+   「回課程地圖」的連結用 ::after 撐滿整張卡，路線圖的點疊在上面，各自連到那一章 */
+.cx-pager > .cx-pager-map[class] { position: relative; grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr); gap: 2rem; padding-block: 1.1rem; }
+.cx-pager .cx-pager-map > a, .cx-pager .cx-pager-map > a:hover { color: var(--text); text-decoration: none; }
+.cx-pager-map > a::after { content: ''; position: absolute; inset: 0; border-radius: 16px; }
+.cx-pager .cx-pager-map > a:focus-visible { outline: none; }
+.cx-pager-map > a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
 .cx-pager-map .cx-ttl { display: inline-flex; align-items: center; gap: .6rem; white-space: nowrap; }
 .cx-pager-map .cx-arrow { color: var(--accent); }
-.cx-pager-map:hover .cx-arrow { transform: translateX(4px); }
-.cx-route { justify-self: end; width: 100%; max-width: 440px; height: auto; overflow: visible; }
+.cx-pager-map > a:hover .cx-arrow { transform: translateX(4px); }
+.cx-route { position: relative; z-index: 1; pointer-events: none; justify-self: end; width: 100%; max-width: 440px; height: auto; overflow: visible; }
 .cx-route path, .cx-route circle { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .cx-route .cx-rt-done { stroke: var(--accent); stroke-width: 2.5; }
 .cx-route .cx-rt-todo { stroke: var(--text-dim); stroke-width: 2.5; stroke-dasharray: .1 7; opacity: .55; }
 .cx-route .cx-rt-on { fill: var(--accent); }
 .cx-route .cx-rt-off { fill: var(--bg-card); stroke: var(--text-dim); stroke-width: 2; }
 .cx-route .cx-rt-flag { fill: rgb(var(--accent-rgb) / .3); stroke: var(--accent); stroke-width: 2; }
+/* 點：有滑鼠才互動；觸控時整張卡都是「回課程地圖」，避免手指誤觸旁邊的章 */
+.cx-route .cx-rt-stop, .cx-route .cx-rt-stop:hover { text-decoration: none; }
+.cx-rt-stop circle { transform-box: fill-box; transform-origin: center; transition: transform .2s var(--cx-ease); }
+@media (hover: hover) {
+  .cx-rt-stop { pointer-events: all; cursor: pointer; }
+  .cx-rt-stop[data-soon] { cursor: not-allowed; }
+  .cx-rt-stop[data-here] { cursor: default; }
+  .cx-rt-stop:hover circle:last-of-type { transform: scale(1.5); }
+  .cx-route .cx-rt-stop:hover .cx-rt-off { stroke: var(--accent); }
+}
 .cx-rt-pin { transition: transform .3s var(--cx-ease); }
 .cx-route .cx-rt-pin path { fill: var(--accent); }
 .cx-rt-pin text { fill: var(--cx-on-accent); font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: 17px; }
-.cx-pager-map:hover .cx-rt-pin { transform: translateY(-4px); }
-@media (max-width: 640px) { .cx-pager { grid-template-columns: 1fr; } .cx-pager > a.cx-next[class] { grid-column: 1; } .cx-pager .cx-num { font-size: 2.4rem; } .cx-pager > a.cx-pager-map[class] { grid-template-columns: 1fr; gap: .9rem; } }
+.cx-pager-map > a:hover + .cx-route .cx-rt-pin { transform: translateY(-4px); }
+@media (max-width: 640px) { .cx-pager { grid-template-columns: 1fr; } .cx-pager > a.cx-next[class] { grid-column: 1; } .cx-pager .cx-num { font-size: 2.4rem; } .cx-pager > .cx-pager-map[class] { grid-template-columns: 1fr; gap: .9rem; } }
 
 /* 簡報、列印、OG 縮圖模式：導覽元件一律不出現（側邊欄本身已由 theme.css 隱藏） */
-body.pres-active .cx-fab, body.pres-active .cx-fly, body.pres-active .cx-pager,
-html.og-mode .cx-fab, html.og-mode .cx-fly, html.og-mode .cx-pager { display: none !important; }
-@media print { .cx-pager, .cx-fab, .cx-fly { display: none !important; } }
+body.pres-active .cx-fab, body.pres-active .cx-fly, body.pres-active .cx-tip, body.pres-active .cx-pager,
+html.og-mode .cx-fab, html.og-mode .cx-fly, html.og-mode .cx-tip, html.og-mode .cx-pager { display: none !important; }
+@media print { .cx-pager, .cx-fab, .cx-fly, .cx-tip { display: none !important; } }
 </style>
   <style>/* 多章課程的課程地圖頁（<collection>/index.html）：放在 theme.css、collection.css 之後。
    版面：一欄到底。每章一列，左邊大章號＋章名（捲動時停住），右邊單元清單；只用細線分隔。
@@ -6993,7 +7076,7 @@ a.cx-top-title { font-family: 'Noto Serif TC', serif; font-weight: 700; color: v
 .cx-head .cx-wrap { position: relative; z-index: 1; display: grid; justify-items: start; gap: 1.5rem; padding-block: 5.5rem 4.5rem; }
 .cx-eyebrow { display: inline-flex; align-items: center; gap: .75rem; font-size: .74rem; letter-spacing: .2em; color: var(--text-dim); }
 .cx-eyebrow::before { content: ''; width: 2.5rem; height: 1px; background: var(--accent); }
-.cx-head h1 { font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: clamp(2.4rem, 6.4vw, 4.6rem); line-height: 1.2; letter-spacing: .01em; text-wrap: balance; background: linear-gradient(135deg, var(--text) 35%, var(--accent) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.cx-head h1 { font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: clamp(2.4rem, 6.4vw, 4.6rem); line-height: 1.2; letter-spacing: .01em; text-wrap: balance; background: linear-gradient(135deg, var(--text) 35%, var(--accent) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; /* 漸層只畫到行高為止，留一點空間才不會切掉 j、g、p 的尾巴 */ padding-bottom: .16em; margin-bottom: -.16em; }
 .cx-head p { text-wrap: pretty; color: var(--text-dim); font-size: 1.08rem; line-height: 1.95; }
 a.cx-start { display: inline-flex; align-items: center; gap: .7rem; margin-top: .5rem; padding: .85rem 1.5rem; border-radius: 100px; background: var(--accent); color: var(--cx-on-accent); font-weight: 700; font-size: .95rem; text-decoration: none; transition: transform .25s var(--cx-ease), box-shadow .25s; }
 .cx-start:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgb(var(--accent-rgb) / .3); }
@@ -7124,9 +7207,9 @@ a.cx-row-head:hover, a.cx-top-title:hover { color: var(--text); }
   </main>
   
   <nav class="cx-pager" aria-label="上下章">
-    <a class="cx-prev" role="link" aria-disabled="true"><span class="cx-num" aria-hidden="true">07</span><span class="cx-pg-t"><span class="cx-dir"><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>上一章<span class="cx-tag">設計中</span></span><span class="cx-ttl">排程任務 + Dispatch</span><small>挑出適合排程的事，讓每日早報與週報草稿時間到自己產出，人不在電腦前也能用手機派工。每個排程都先手動跑順、點回來源核對，AI 交出的草稿審過才交</small></span></a>
-    <a class="cx-next" role="link" aria-disabled="true"><span class="cx-num" aria-hidden="true">09</span><span class="cx-pg-t"><span class="cx-dir">下一章<svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-tag">設計中</span></span><span class="cx-ttl">Vibe Coding 入門</span><small>用白話文請 Claude 做出報價單計算機，先拿自己算的答案對過、一次只改一件事，再放上 GitHub 留下每一版的存檔點</small></span></a>
-    <a class="cx-pager-map" href="../"><span class="cx-pg-t"><span class="cx-dir">第 8 章／共 11 章</span><span class="cx-ttl">回課程地圖<svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><svg class="cx-route" viewBox="0 0 440 92" aria-hidden="true"><path class="cx-rt-todo" d="M299 56C319 56 319 78 339 78C359 78 359 56 378 56C398 56 398 78 418 78"/><path class="cx-rt-done" d="M22 78C42 78 42 56 62 56C82 56 82 78 101 78C121 78 121 56 141 56C161 56 161 78 180 78C200 78 200 56 220 56C240 56 240 78 260 78C280 78 280 56 299 56"/><circle class="cx-rt-on" cx="22" cy="78" r="5"/><circle class="cx-rt-on" cx="62" cy="56" r="5"/><circle class="cx-rt-on" cx="101" cy="78" r="5"/><circle class="cx-rt-on" cx="141" cy="56" r="5"/><circle class="cx-rt-on" cx="180" cy="78" r="5"/><circle class="cx-rt-on" cx="220" cy="56" r="5"/><circle class="cx-rt-on" cx="260" cy="78" r="5"/><circle class="cx-rt-on" cx="299" cy="56" r="5"/><circle class="cx-rt-off" cx="339" cy="78" r="5"/><circle class="cx-rt-off" cx="378" cy="56" r="5"/><circle class="cx-rt-off" cx="418" cy="78" r="5"/><path class="cx-rt-flag" d="M418 73v-27l15 6-15 7"/><g class="cx-rt-pin"><path d="M299 49c-4-8-16-13-16-25a16 16 0 0 1 32 0c0 12-12 17-16 25z"/><text x="299" y="30" text-anchor="middle">8</text></g></svg></a>
+    <a class="cx-prev" role="link" aria-disabled="true" data-soon><span class="cx-num" aria-hidden="true">07</span><span class="cx-pg-t"><span class="cx-dir"><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>上一章<span class="cx-tag">設計中</span></span><span class="cx-ttl">排程任務 + Dispatch</span><small>挑出適合排程的事，讓每日早報與週報草稿時間到自己產出，人不在電腦前也能用手機派工。每個排程都先手動跑順、點回來源核對，AI 交出的草稿審過才交</small></span></a>
+    <a class="cx-next" role="link" aria-disabled="true" data-soon><span class="cx-num" aria-hidden="true">09</span><span class="cx-pg-t"><span class="cx-dir">下一章<svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-tag">設計中</span></span><span class="cx-ttl">Vibe Coding 入門</span><small>用白話文請 Claude 做出報價單計算機，先拿自己算的答案對過、一次只改一件事，再放上 GitHub 留下每一版的存檔點</small></span></a>
+    <div class="cx-pager-map"><a class="cx-pg-t" href="../"><span class="cx-dir">第 8 章／共 11 章</span><span class="cx-ttl">回課程地圖<svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><svg class="cx-route" viewBox="0 0 440 92" aria-hidden="true"><path class="cx-rt-todo" d="M299 56C319 56 319 78 339 78C359 78 359 56 378 56C398 56 398 78 418 78"/><path class="cx-rt-done" d="M22 78C42 78 42 56 62 56C82 56 82 78 101 78C121 78 121 56 141 56C161 56 161 78 180 78C200 78 200 56 220 56C240 56 240 78 260 78C280 78 280 56 299 56"/><path class="cx-rt-flag" d="M418 73v-27l15 6-15 7"/><a class="cx-rt-stop" href="../01-claude/" tabindex="-1" data-n="01" data-tip="認識 Claude"><circle class="cx-rt-hit" cx="22" cy="78" r="17"/><circle class="cx-rt-on" cx="22" cy="78" r="5"/></a><a class="cx-rt-stop" data-soon tabindex="-1" data-n="02" data-tip="Connector"><circle class="cx-rt-hit" cx="62" cy="56" r="17"/><circle class="cx-rt-on" cx="62" cy="56" r="5"/></a><a class="cx-rt-stop" data-soon tabindex="-1" data-n="03" data-tip="Project"><circle class="cx-rt-hit" cx="101" cy="78" r="17"/><circle class="cx-rt-on" cx="101" cy="78" r="5"/></a><a class="cx-rt-stop" data-soon tabindex="-1" data-n="04" data-tip="Skill"><circle class="cx-rt-hit" cx="141" cy="56" r="17"/><circle class="cx-rt-on" cx="141" cy="56" r="5"/></a><a class="cx-rt-stop" data-soon tabindex="-1" data-n="05" data-tip="Cowork"><circle class="cx-rt-hit" cx="180" cy="78" r="17"/><circle class="cx-rt-on" cx="180" cy="78" r="5"/></a><a class="cx-rt-stop" data-soon tabindex="-1" data-n="06" data-tip="多工具串接實戰"><circle class="cx-rt-hit" cx="220" cy="56" r="17"/><circle class="cx-rt-on" cx="220" cy="56" r="5"/></a><a class="cx-rt-stop" data-soon tabindex="-1" data-n="07" data-tip="排程任務 + Dispatch"><circle class="cx-rt-hit" cx="260" cy="78" r="17"/><circle class="cx-rt-on" cx="260" cy="78" r="5"/></a><a class="cx-rt-stop" data-here tabindex="-1" data-n="08" data-tip="上半場總結"><circle class="cx-rt-hit" cx="299" cy="56" r="17"/><circle class="cx-rt-on" cx="299" cy="56" r="5"/><g class="cx-rt-pin"><path d="M299 49c-4-8-16-13-16-25a16 16 0 0 1 32 0c0 12-12 17-16 25z"/><text x="299" y="30" text-anchor="middle">8</text></g></a><a class="cx-rt-stop" data-soon tabindex="-1" data-n="09" data-tip="Vibe Coding 入門"><circle class="cx-rt-hit" cx="339" cy="78" r="17"/><circle class="cx-rt-off" cx="339" cy="78" r="5"/></a><a class="cx-rt-stop" data-soon tabindex="-1" data-n="10" data-tip="Claude Code 終端機"><circle class="cx-rt-hit" cx="378" cy="56" r="17"/><circle class="cx-rt-off" cx="378" cy="56" r="5"/></a><a class="cx-rt-stop" data-soon tabindex="-1" data-n="11" data-tip="終極實戰"><circle class="cx-rt-hit" cx="418" cy="78" r="17"/><circle class="cx-rt-off" cx="418" cy="78" r="5"/></a></svg></div>
   </nav>
 
   <footer class="footer">
@@ -7145,8 +7228,71 @@ a.cx-row-head:hover, a.cx-top-title:hover { color: var(--text); }
 // 所以點下去的當下才補上檔名。章節頁、課程地圖、「課程設計中」頁都會注入。
 if (location.protocol === 'file:') document.addEventListener('click', function (e) {
   var a = e.target.closest('a[href]');
-  if (a && a.protocol === 'file:' && /\/[^/.]*$/.test(a.pathname)) a.pathname = a.pathname.replace(/\/?$/, '/index.html');
+  if (!a) return;
+  var u = new URL(a.getAttribute('href'), location.href); // 路線圖的點是 SVG 連結，沒有 a.pathname
+  if (u.protocol !== 'file:' || !/\/[^/.]*$/.test(u.pathname)) return;
+  u.pathname = u.pathname.replace(/\/?$/, '/index.html');
+  a.setAttribute('href', u.href);
 }, true);
+// 章節提示，章節頁、課程地圖、「課程設計中」頁都會注入：
+//   data-soon  還沒開放的章（course.yaml 的 published 沒列到）：游標旁出現「設計中」。build 標在停用的連結上，講義內文的章節連結由這裡比對網址補標
+//   data-tip   頁尾路線圖的點：路線下方出現章號與章名，還沒開放的加「設計中」、目前這一章（data-here）加「目前位置」
+(function () {
+  function dir(url) { return url.pathname.replace(/\/(index\.html)?$/, ''); }
+  var soon = (window.CX_COURSE || []).filter(function (ch) { return ch.d; }).map(function (ch) { return dir(new URL(ch.p, location.href)); });
+  if (soon.length) document.querySelectorAll('.section a[href]').forEach(function (a) {
+    if (a.origin === location.origin && soon.indexOf(dir(a)) >= 0) { a.setAttribute('data-soon', ''); a.setAttribute('aria-describedby', 'cx-tip'); }
+  });
+  if (!document.querySelector('[data-soon], [data-tip]')) return;
+
+  var tip = document.createElement('div');
+  tip.className = 'cx-tip'; tip.id = 'cx-tip'; tip.setAttribute('role', 'tooltip'); tip.hidden = true;
+  document.body.appendChild(tip);
+  var flyOn = window.matchMedia('(hover: hover) and (min-width: 1100px)');
+  function target(e) {
+    var el = e.target.closest && e.target.closest('[data-soon], [data-tip]');
+    // 桌機的章清單會浮出單元預覽，「設計中」寫在預覽裡，不再疊一個提示
+    return el && el.closest('#cx-panel') && flyOn.matches && el.dataset.units !== '0' ? null : el;
+  }
+  function hide() { tip.hidden = true; }
+  function part(cls, text) { var s = document.createElement('span'); s.className = cls; s.textContent = text; tip.appendChild(s); }
+  function fill(el) {
+    var soon = el.hasAttribute('data-soon'), name = el.getAttribute('data-tip');
+    tip.textContent = '';
+    if (name) { part('cx-tip-n', el.getAttribute('data-n')); part('cx-tip-t', name); }
+    if (soon) part('cx-tag', '設計中'); else if (el.hasAttribute('data-here')) part('cx-tip-here', '目前位置');
+    if (!name) part('', '這一章完成後就會開放');
+  }
+  // 放在游標右下；碰到視窗邊緣就翻到另一側
+  function place(x, y, gap) {
+    tip.hidden = false;
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(8, Math.min(x + 14, window.innerWidth - w - 8)) + 'px';
+    tip.style.top = (y + gap + h > window.innerHeight - 8 ? y - h - 12 : y + gap) + 'px';
+  }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return;
+    var el = target(e);
+    if (!el) { hide(); return; }
+    fill(el);
+    if (!el.hasAttribute('data-tip')) { place(e.clientX, e.clientY, 22); return; }
+    // 路線圖的點：對齊那個點、放在整條路線下方，不跟著游標跑也不會蓋住旁邊的點；下方放不下才放上方
+    tip.hidden = false;
+    var r = el.querySelector('circle').getBoundingClientRect(), map = el.closest('svg').getBoundingClientRect();
+    tip.style.left = Math.max(8, Math.min(r.left + r.width / 2 - tip.offsetWidth / 2, window.innerWidth - tip.offsetWidth - 8)) + 'px';
+    tip.style.top = (map.bottom + 10 + tip.offsetHeight > window.innerHeight - 8 ? map.top - tip.offsetHeight : map.bottom + 10) + 'px';
+  });
+  document.documentElement.addEventListener('pointerleave', hide);
+  document.addEventListener('focusin', function (e) {
+    if (!target(e) || !e.target.matches(':focus-visible')) return;
+    var r = e.target.getBoundingClientRect();
+    fill(target(e));
+    place(r.left - 14, r.bottom, 8);
+  });
+  document.addEventListener('focusout', hide);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+  window.addEventListener('scroll', hide, { passive: true, capture: true });
+})();
 // 多章課程的課程地圖頁（<collection>/index.html）互動：深淺色切換（與章節頁共用 localStorage 的 theme）、
 // 頂列「跳到章節」選單（捲到哪一章，按鈕就顯示那一章的章號與章名）。初始主題在 <head> 先套，這裡只處理按鈕與切換。
 (function () {
