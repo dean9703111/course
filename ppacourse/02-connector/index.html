@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="generator" content="course-page-generator 35262f9-dirty">
+  <meta name="generator" content="course-page-generator 24a4dc88-dirty">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -6970,17 +6970,24 @@ body.cx-map-page { padding-left: 0 !important; }
 
 .cx-top { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 1.5rem; height: 56px; padding: 0 1.75rem; background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
 a.cx-top-title { font-family: 'Noto Serif TC', serif; font-weight: 700; color: var(--text); text-decoration: none; white-space: nowrap; }
-/* 章號索引：點了跳到那一章；捲到哪一章，那一格就展開顯示章名 */
-.cx-index { display: flex; align-items: center; gap: .1rem; margin: 0 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
-.cx-index::-webkit-scrollbar { display: none; }
-.cx-top .cx-index a { flex-shrink: 0; display: inline-flex; align-items: center; height: 36px; padding: 0 .6rem; border-radius: 100px; line-height: 1; color: var(--text-dim); text-decoration: none; white-space: nowrap; transition: color .2s, background .35s, padding .45s var(--cx-ease); }
-.cx-index .n { font-family: 'JetBrains Mono', monospace; font-size: .74rem; font-variant-numeric: tabular-nums; }
-.cx-index .t { display: inline-block; max-width: 0; margin-left: 0; opacity: 0; overflow: hidden; font-family: 'Noto Serif TC', serif; font-size: 1rem; font-weight: 700; line-height: 36px; color: var(--text); transition: max-width .5s var(--cx-ease), margin-left .5s var(--cx-ease), opacity .3s; }
-.cx-top .cx-index a:hover { color: var(--text); }
-.cx-top .cx-index a.on { padding: 0 1.1rem 0 .9rem; background: rgb(var(--accent-rgb) / .14); color: var(--accent); }
-.cx-index a.on .t { max-width: 14em; margin-left: .65rem; opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .cx-top .cx-index a, .cx-index .t { transition: none; } }
-.cx-index a:focus-visible, .cx-top-title:focus-visible, .cx-start:focus-visible, .cx-row-head:focus-visible, .cx-row-units a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+/* 跳到章節：按鈕平常寫「跳到章節」，捲到哪一章就換成那一章的章號與章名；點開是完整章清單 */
+.cx-jump { position: relative; margin-left: auto; min-width: 0; }
+.cx-jump summary { display: flex; align-items: center; gap: .6rem; height: 40px; padding: 0 .8rem 0 1rem; border: 1px solid var(--border); border-radius: 100px; font-size: .84rem; font-weight: 500; line-height: 1; color: var(--text); white-space: nowrap; cursor: pointer; list-style: none; transition: border-color .2s, background .2s; }
+.cx-jump summary::-webkit-details-marker { display: none; }
+.cx-jump summary:hover { border-color: rgb(var(--accent-rgb) / .5); }
+.cx-jump[open] summary { border-color: var(--accent); background: rgb(var(--accent-rgb) / .08); }
+.cx-jump[open] .cx-chev { transform: rotate(180deg); color: var(--accent); }
+.cx-jump-label { display: inline-flex; align-items: baseline; gap: .6rem; min-width: 0; line-height: 1.5; overflow: hidden; }
+.cx-jump .n { font-family: 'JetBrains Mono', monospace; font-size: .74rem; font-variant-numeric: tabular-nums; color: var(--accent); }
+.cx-jump-label .t { overflow: hidden; text-overflow: ellipsis; }
+.cx-jump nav { position: absolute; top: calc(100% + .5rem); right: 0; width: 360px; max-width: calc(100vw - 2.5rem); max-height: calc(100dvh - 72px); overflow-y: auto; padding: .5rem; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-card); box-shadow: 0 18px 50px rgb(0 0 0 / .28); }
+.cx-jump ol { list-style: none; margin: 0; padding: 0; }
+.cx-top .cx-jump a { display: flex; align-items: baseline; gap: .9rem; padding: .5rem .8rem; border-radius: 8px; font-size: .88rem; line-height: 1.5; color: var(--text); text-decoration: none; transition: color .2s, background .2s; }
+.cx-jump a .cx-tag { margin-left: auto; }
+.cx-top .cx-jump a:hover { background: rgb(var(--accent-rgb) / .07); }
+.cx-top .cx-jump a[aria-current] { font-weight: 700; color: var(--accent); background: rgb(var(--accent-rgb) / .1); }
+.cx-top > .theme-toggle:nth-child(2) { margin-left: auto; }
+.cx-jump summary:focus-visible, .cx-jump a:focus-visible, .cx-top-title:focus-visible, .cx-start:focus-visible, .cx-row-head:focus-visible, .cx-row-units a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 
 .cx-head { position: relative; overflow: clip; border-bottom: 1px solid var(--border); }
 .cx-head::before { content: ''; position: absolute; top: -260px; left: -180px; width: 640px; height: 640px; background: radial-gradient(circle, rgb(var(--accent-rgb) / .14) 0%, transparent 68%); pointer-events: none; }
@@ -6989,7 +6996,7 @@ a.cx-top-title { font-family: 'Noto Serif TC', serif; font-weight: 700; color: v
 .cx-eyebrow { display: inline-flex; align-items: center; gap: .75rem; font-size: .74rem; letter-spacing: .2em; color: var(--text-dim); }
 .cx-eyebrow::before { content: ''; width: 2.5rem; height: 1px; background: var(--accent); }
 .cx-head h1 { font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: clamp(2.4rem, 6.4vw, 4.6rem); line-height: 1.2; letter-spacing: .01em; text-wrap: balance; background: linear-gradient(135deg, var(--text) 35%, var(--accent) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.cx-head p { max-width: 30em; color: var(--text-dim); font-size: 1.08rem; line-height: 1.95; }
+.cx-head p { text-wrap: pretty; color: var(--text-dim); font-size: 1.08rem; line-height: 1.95; }
 a.cx-start { display: inline-flex; align-items: center; gap: .7rem; margin-top: .5rem; padding: .85rem 1.5rem; border-radius: 100px; background: var(--accent); color: var(--cx-on-accent); font-weight: 700; font-size: .95rem; text-decoration: none; transition: transform .25s var(--cx-ease), box-shadow .25s; }
 .cx-start:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgb(var(--accent-rgb) / .3); }
 .cx-start:hover .cx-arrow { transform: translateX(4px); }
@@ -7030,7 +7037,8 @@ a.cx-row-head:hover, a.cx-top-title:hover { color: var(--text); }
 @media (max-width: 820px) {
   .cx-wrap, .cx-top { padding-inline: 1.25rem; }
   .cx-top { gap: .75rem; }
-  .cx-index { margin: 0 auto 0 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); }
+  .cx-jump { position: static; }
+  .cx-jump nav { top: calc(100% + .25rem); right: 1.25rem; }
   .cx-head .cx-wrap { padding-block: 3.25rem 2.75rem; gap: 1.2rem; }
   .cx-row { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 2.5rem 0; }
   a.cx-row-head { position: static; column-gap: 1.1rem; }
@@ -7090,7 +7098,7 @@ a.cx-row-head:hover, a.cx-top-title:hover { color: var(--text); }
 
 <body class="cx-map-page cx-draft-page">
   <div class="cx-top">
-    <a class="cx-top-title" href="../index.html">Claude AI 實戰落地</a>
+    <a class="cx-top-title" href="../">Claude AI 實戰落地</a>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切換深淺色">🌙</button>
   </div>
   <header class="cx-head">
@@ -7100,7 +7108,7 @@ a.cx-row-head:hover, a.cx-top-title:hover { color: var(--text); }
         <h1>Connector</h1>
         <p>連上信箱、行事曆、雲端硬碟與 Notion，讓 AI 自己去讀資料。每連一個工具都先設定權限、再驗證，寄出與送出的動作留給人按</p>
         <div class="cx-draft-note"><b>課程設計中</b><span>這一章完成後，會直接開放在這個網址</span></div>
-        <a class="cx-start" href="../01-claude/index.html">先看第 1 章：認識 Claude<svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="cx-start" href="../01-claude/">先看第 1 章：認識 Claude<svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
       <svg class="cx-draft-art" viewBox="0 0 320 300" aria-hidden="true">
         <rect class="cx-da-page" x="40" y="24" width="210" height="252" rx="14"/>
@@ -7123,9 +7131,9 @@ a.cx-row-head:hover, a.cx-top-title:hover { color: var(--text); }
   </main>
   
   <nav class="cx-pager" aria-label="上下章">
-    <a class="cx-prev" href="../01-claude/index.html"><span class="cx-num" aria-hidden="true">01</span><span class="cx-pg-t"><span class="cx-dir"><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>上一章</span><span class="cx-ttl">認識 Claude</span><small>看懂三家 AI 的對應功能、找出自己卡住的時間黑洞、分清 Claude 三種型態的使用時機，學會查證答案，並在交出資料之前設好隱私防護</small></span></a>
+    <a class="cx-prev" href="../01-claude/"><span class="cx-num" aria-hidden="true">01</span><span class="cx-pg-t"><span class="cx-dir"><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>上一章</span><span class="cx-ttl">認識 Claude</span><small>看懂三家 AI 的對應功能、找出自己卡住的時間黑洞、分清 Claude 三種型態的使用時機，學會查證答案，並在交出資料之前設好隱私防護</small></span></a>
     <a class="cx-next" role="link" aria-disabled="true"><span class="cx-num" aria-hidden="true">03</span><span class="cx-pg-t"><span class="cx-dir">下一章<svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-tag">設計中</span></span><span class="cx-ttl">Project</span><small>把每次都要重講的背景存進專案的指示與文件，用四段式把指令寫穩，再用三道測試題驗收，把核對過的結果存回專案</small></span></a>
-    <a class="cx-pager-map" href="../index.html"><span class="cx-pg-t"><span class="cx-dir">第 2 章／共 11 章</span><span class="cx-ttl">回課程地圖<svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><svg class="cx-route" viewBox="0 0 440 92" aria-hidden="true"><path class="cx-rt-todo" d="M62 56C82 56 82 78 101 78C121 78 121 56 141 56C161 56 161 78 180 78C200 78 200 56 220 56C240 56 240 78 260 78C280 78 280 56 299 56C319 56 319 78 339 78C359 78 359 56 378 56C398 56 398 78 418 78"/><path class="cx-rt-done" d="M22 78C42 78 42 56 62 56"/><circle class="cx-rt-on" cx="22" cy="78" r="5"/><circle class="cx-rt-on" cx="62" cy="56" r="5"/><circle class="cx-rt-off" cx="101" cy="78" r="5"/><circle class="cx-rt-off" cx="141" cy="56" r="5"/><circle class="cx-rt-off" cx="180" cy="78" r="5"/><circle class="cx-rt-off" cx="220" cy="56" r="5"/><circle class="cx-rt-off" cx="260" cy="78" r="5"/><circle class="cx-rt-off" cx="299" cy="56" r="5"/><circle class="cx-rt-off" cx="339" cy="78" r="5"/><circle class="cx-rt-off" cx="378" cy="56" r="5"/><circle class="cx-rt-off" cx="418" cy="78" r="5"/><path class="cx-rt-flag" d="M418 73v-27l15 6-15 7"/><g class="cx-rt-pin"><path d="M62 49c-4-8-16-13-16-25a16 16 0 0 1 32 0c0 12-12 17-16 25z"/><text x="62" y="30" text-anchor="middle">2</text></g></svg></a>
+    <a class="cx-pager-map" href="../"><span class="cx-pg-t"><span class="cx-dir">第 2 章／共 11 章</span><span class="cx-ttl">回課程地圖<svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><svg class="cx-route" viewBox="0 0 440 92" aria-hidden="true"><path class="cx-rt-todo" d="M62 56C82 56 82 78 101 78C121 78 121 56 141 56C161 56 161 78 180 78C200 78 200 56 220 56C240 56 240 78 260 78C280 78 280 56 299 56C319 56 319 78 339 78C359 78 359 56 378 56C398 56 398 78 418 78"/><path class="cx-rt-done" d="M22 78C42 78 42 56 62 56"/><circle class="cx-rt-on" cx="22" cy="78" r="5"/><circle class="cx-rt-on" cx="62" cy="56" r="5"/><circle class="cx-rt-off" cx="101" cy="78" r="5"/><circle class="cx-rt-off" cx="141" cy="56" r="5"/><circle class="cx-rt-off" cx="180" cy="78" r="5"/><circle class="cx-rt-off" cx="220" cy="56" r="5"/><circle class="cx-rt-off" cx="260" cy="78" r="5"/><circle class="cx-rt-off" cx="299" cy="56" r="5"/><circle class="cx-rt-off" cx="339" cy="78" r="5"/><circle class="cx-rt-off" cx="378" cy="56" r="5"/><circle class="cx-rt-off" cx="418" cy="78" r="5"/><path class="cx-rt-flag" d="M418 73v-27l15 6-15 7"/><g class="cx-rt-pin"><path d="M62 49c-4-8-16-13-16-25a16 16 0 0 1 32 0c0 12-12 17-16 25z"/><text x="62" y="30" text-anchor="middle">2</text></g></svg></a>
   </nav>
 
   <footer class="footer">
@@ -7140,8 +7148,14 @@ a.cx-row-head:hover, a.cx-top-title:hover { color: var(--text); }
     <p>© 林鼎淵 Dean Lin</p>
   </footer>
 
-  <script>// 多章課程的課程地圖頁（<collection>/index.html）互動：深淺色切換（與章節頁共用 localStorage 的 theme）、
-// 頂列章號索引（捲到哪一章，那一格展開成「章號＋章名」膠囊）。初始主題在 <head> 先套，這裡只處理按鈕與切換。
+  <script>// 多章課程的連結寫資料夾網址（../02-xxx/），網站會自己找 index.html。直接雙擊開檔（file://）時瀏覽器只會列出資料夾內容，
+// 所以點下去的當下才補上檔名。章節頁、課程地圖、「課程設計中」頁都會注入。
+if (location.protocol === 'file:') document.addEventListener('click', function (e) {
+  var a = e.target.closest('a[href]');
+  if (a && a.protocol === 'file:' && /\/[^/.]*$/.test(a.pathname)) a.pathname = a.pathname.replace(/\/?$/, '/index.html');
+}, true);
+// 多章課程的課程地圖頁（<collection>/index.html）互動：深淺色切換（與章節頁共用 localStorage 的 theme）、
+// 頂列「跳到章節」選單（捲到哪一章，按鈕就顯示那一章的章號與章名）。初始主題在 <head> 先套，這裡只處理按鈕與切換。
 (function () {
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
@@ -7151,25 +7165,26 @@ a.cx-row-head:hover, a.cx-top-title:hover { color: var(--text); }
   apply();
   if (btn) btn.addEventListener('click', function () { t = t === 'light' ? 'dark' : 'light'; set('theme', t); apply(); });
 
-  // 章號索引：亮起畫面上的那一章，並把它捲進索引列的可見範圍（只動索引列自己，不動頁面）
-  var index = document.getElementById('cx-index'), links = {}, current = null;
-  if (!index) return;
-  index.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  // 跳到章節：選單本身是 <details>，沒有 JS 也能開；這裡補上點完、點外面、Esc 就收起
+  var jump = document.getElementById('cx-jump'); if (!jump) return;
+  var label = jump.querySelector('.cx-jump-label'), idle = label.innerHTML, current = null;
+  function link(id) { return jump.querySelector('a[href="#' + id + '"]'); }
+  document.addEventListener('click', function (e) { if (jump.open && (!jump.contains(e.target) || e.target.closest('a'))) jump.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && jump.open) { jump.open = false; jump.querySelector('summary').focus(); } });
+
+  // 按鈕文字跟著畫面上的那一章換；回到標題區、捲過最後一章就恢復「跳到章節」
   function mark(id) {
-    if (id === current) return;
-    if (current && links[current]) { links[current].classList.remove('on'); links[current].removeAttribute('aria-current'); }
+    if (current) link(current).removeAttribute('aria-current');
     current = id;
-    var a = links[id]; if (!a) return;
-    a.classList.add('on');
-    a.setAttribute('aria-current', 'true');
-    setTimeout(function () {
-      if (current !== id) return;
-      var l = a.offsetLeft - index.offsetLeft, r = l + a.offsetWidth;
-      if (l < index.scrollLeft) index.scrollTo({ left: l - 16, behavior: 'smooth' }); else if (r > index.scrollLeft + index.clientWidth) index.scrollTo({ left: r - index.clientWidth + 16, behavior: 'smooth' });
-    }, 520);
+    var a = id && link(id);
+    if (a) a.setAttribute('aria-current', 'true');
+    label.innerHTML = a ? a.querySelector('.n').outerHTML + a.querySelector('.t').outerHTML : idle;
   }
   if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); }); }, { rootMargin: '-30% 0px -65% 0px' });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (!e.isIntersecting && e.target.id === current) mark(null); });
+      es.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); });
+    }, { rootMargin: '-30% 0px -65% 0px' });
     document.querySelectorAll('.cx-row').forEach(function (r) { io.observe(r); });
   }
 })();
