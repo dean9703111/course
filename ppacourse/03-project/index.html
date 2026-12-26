@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="generator" content="course-page-generator ddcefcbe-dirty">
+  <meta name="generator" content="course-page-generator 9408f297-dirty">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>第 3 章 Project｜Claude AI 實戰落地</title>
@@ -7062,12 +7062,15 @@
 .cx-switch:focus-visible, .cx-panel a:focus-visible, .cx-pager a:focus-visible, .cx-fab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .cx-switch-n { font-family: 'JetBrains Mono', monospace; font-size: .72rem; font-variant-numeric: tabular-nums; color: var(--accent); }
 .cx-switch-chapter { flex: 1; min-width: 0; font-size: .88rem; font-weight: 500; line-height: 1.4; }
+/* 手機、平板的側邊欄只放本章目錄：切換器收掉（左下按鈕負責換章），改成一行章名說明這是哪一章的目錄 */
+.cx-here { display: none; font-size: .88rem; font-weight: 500; line-height: 1.5; color: var(--text-dim); }
+@media (max-width: 1099.98px) { .cx-switch { display: none; } .cx-here { display: block; } }
 .cx-chev { flex-shrink: 0; color: var(--text-dim); transition: transform .25s var(--cx-ease), color .2s; }
 .cx-switch[aria-expanded="true"] .cx-chev { transform: rotate(180deg); color: var(--accent); }
 
 /* 章清單：開啟時接手目錄的位置，側邊欄永遠只有一欄。寫法跟本章目錄同一套：左側色條標示目前位置 */
 .cx-panel { display: none; flex: 1; min-height: 0; flex-direction: column; }
-.sidebar.cx-open .cx-panel { display: flex; }
+.sidebar.cx-open .cx-panel, .cx-pop .cx-panel { display: flex; }
 .sidebar.cx-open .toc, .sidebar.cx-open .sidebar-progress { display: none; }
 .cx-panel-label { flex-shrink: 0; padding: 1.1rem 1.5rem .5rem; font-size: .66rem; letter-spacing: .16em; color: var(--text-dim); }
 .cx-panel ol { list-style: none; margin: 0; padding: 0 0 1rem; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
@@ -7088,7 +7091,7 @@
 .cx-panel-map .cx-arrow { color: var(--text-dim); }
 .cx-panel-map:hover .cx-arrow { color: var(--accent); transform: translateX(3px); }
 @media (prefers-reduced-motion: no-preference) {
-  .sidebar.cx-open .cx-panel li { animation: cx-rise .35s var(--cx-ease) both; animation-delay: calc(var(--i, 0) * 18ms); }
+  .cx-open .cx-panel li { animation: cx-rise .35s var(--cx-ease) both; animation-delay: calc(var(--i, 0) * 18ms); }
 }
 @keyframes cx-rise { from { opacity: 0; transform: translateY(6px); } }
 
@@ -7116,9 +7119,21 @@
 .cx-fly .cx-u { font-family: 'JetBrains Mono', monospace; font-size: .7rem; font-variant-numeric: tabular-nums; color: var(--text-dim); }
 .cx-fly li a[href]:hover .cx-u, .cx-fly li a:focus-visible .cx-u { color: var(--accent); }
 
+/* 章清單小卡（手機、平板）：從左下章節按鈕上方展開 */
+.cx-pop { display: none; position: fixed; left: 1.25rem; bottom: calc(2rem + 48px); z-index: 95; flex-direction: column; width: min(360px, calc(100vw - 2.5rem)); max-height: calc(100vh - 48px - 3.25rem); max-height: calc(100dvh - 48px - 3.25rem); overflow: hidden; border: 1px solid var(--border); border-radius: 18px; background: var(--bg-card); box-shadow: 0 18px 50px rgb(0 0 0 / .38); transform-origin: left bottom; }
+.cx-pop.cx-open { display: flex; }
+/* 間距比側邊欄緊：手機上盡量少捲就看得到全部的章 */
+.cx-pop .cx-panel-label { padding: 1rem 1.1rem .35rem; }
+.cx-pop .cx-panel ol { padding-bottom: .4rem; }
+.cx-pop .cx-panel li a { gap: .6rem; padding: .48rem 1.1rem; }
+.cx-pop .cx-panel a.cx-panel-map { padding: .75rem 1.1rem; }
+@media (prefers-reduced-motion: no-preference) { .cx-pop { animation: cx-pop-in .22s var(--cx-ease); } }
+@keyframes cx-pop-in { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+
 /* 左下章節按鈕：側邊欄不在畫面上時（手機、平板、桌機收合）才出現，點了直接開章清單 */
 .cx-fab { all: unset; box-sizing: border-box; position: fixed; left: 1.25rem; bottom: 1.25rem; z-index: 90; display: inline-flex; align-items: center; gap: .6rem; max-width: calc(100vw - 2.5rem - 48px - .75rem); height: 48px; padding: 0 .9rem 0 .4rem; border-radius: 100px; background: color-mix(in srgb, var(--bg-card) 86%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--border); box-shadow: 0 8px 28px rgb(0 0 0 / .3); color: var(--text); cursor: pointer; transition: border-color .2s, transform .25s var(--cx-ease); }
 .cx-fab:hover { border-color: var(--accent); transform: translateY(-2px); }
+.cx-fab[aria-expanded="true"] { border-color: var(--accent); }
 .cx-fab-n { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: var(--cx-on-accent); font-size: 1.05rem; flex-shrink: 0; }
 .cx-fab-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: 'Noto Serif TC', serif; font-size: .92rem; font-weight: 700; }
 .cx-fab .cx-sel { flex-shrink: 0; }
@@ -7184,9 +7199,9 @@ a.hero-badge:hover { border-color: var(--accent); color: var(--text); }
 @media (max-width: 640px) { .cx-pager { grid-template-columns: 1fr; } .cx-pager > a.cx-next[class] { grid-column: 1; } .cx-pager .cx-num { font-size: 2.4rem; } .cx-pager > .cx-pager-map[class] { grid-template-columns: 1fr; gap: .9rem; } }
 
 /* 簡報、列印、OG 縮圖模式：導覽元件一律不出現（側邊欄本身已由 theme.css 隱藏） */
-body.pres-active .cx-fab, body.pres-active .cx-fly, body.pres-active .cx-tip, body.pres-active .cx-pager,
-html.og-mode .cx-fab, html.og-mode .cx-fly, html.og-mode .cx-tip, html.og-mode .cx-pager { display: none !important; }
-@media print { .cx-pager, .cx-fab, .cx-fly, .cx-tip { display: none !important; } }
+body.pres-active .cx-fab, body.pres-active .cx-pop, body.pres-active .cx-fly, body.pres-active .cx-tip, body.pres-active .cx-pager,
+html.og-mode .cx-fab, html.og-mode .cx-pop, html.og-mode .cx-fly, html.og-mode .cx-tip, html.og-mode .cx-pager { display: none !important; }
+@media print { .cx-pager, .cx-fab, .cx-pop, .cx-fly, .cx-tip { display: none !important; } }
 </style>
 </head>
 
@@ -7203,6 +7218,7 @@ html.og-mode .cx-fab, html.og-mode .cx-fly, html.og-mode .cx-tip, html.og-mode .
       <button class="cx-switch" id="cx-switch" type="button" aria-expanded="false" aria-controls="cx-panel" aria-label="切換章節，目前在第 3 章 Project">
         <span class="cx-switch-n" aria-hidden="true">03</span><span class="cx-switch-chapter">Project</span><svg class="cx-chev" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
+      <div class="cx-here">第 3 章 Project</div>
       <div class="sidebar-brand-controls"><button class="fontsize-toggle" id="fontsize-toggle"
           aria-label="字體大小">A2</button><button class="theme-toggle" id="theme-toggle"
           aria-label="Toggle theme">🌙</button><button class="settings-toggle" id="settings-toggle"
@@ -7292,7 +7308,8 @@ html.og-mode .cx-fab, html.og-mode .cx-fly, html.og-mode .cx-tip, html.og-mode .
       </div>
     </div>
   </nav>
-  <button class="cx-fab" id="cx-fab" type="button" aria-label="切換章節，目前在第 3 章 Project"><span class="cx-fab-n cx-num" aria-hidden="true">03</span><span class="cx-fab-t">Project</span><svg class="cx-sel" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 6.2l3-3 3 3M5 9.8l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="cx-pop" id="cx-pop"></div>
+  <button class="cx-fab" id="cx-fab" type="button" aria-expanded="false" aria-controls="cx-panel" aria-label="切換章節，目前在第 3 章 Project"><span class="cx-fab-n cx-num" aria-hidden="true">03</span><span class="cx-fab-t">Project</span><svg class="cx-sel" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 6.2l3-3 3 3M5 9.8l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
     <div class="branch-line" id="branch-line">
     
@@ -13524,7 +13541,7 @@ if (location.protocol === 'file:') document.addEventListener('click', function (
 // 章節切換器（#cx-switch）／章清單（#cx-panel）／單元預覽（.cx-fly，資料來自 window.CX_COURSE）／左下章節按鈕（#cx-fab），
 // 以及簡報模式的章節編號同步。缺任何一個元素只會讓用到它的那一段失效，不影響 app.js。
 (function () {
-  var sb = document.getElementById('sidebar'), btn = document.getElementById('cx-switch'), panel = document.getElementById('cx-panel'), fab = document.getElementById('cx-fab');
+  var sb = document.getElementById('sidebar'), btn = document.getElementById('cx-switch'), panel = document.getElementById('cx-panel'), fab = document.getElementById('cx-fab'), pop = document.getElementById('cx-pop');
 
   // 簡報模式的章節標題頁：app.js 對「總結」（★）顯示流水號；多章課程裡 ★ 不算單元，改成跟網頁一樣顯示 ★。
   // 其餘（N-M、emoji）app.js 本來就直接讀 .section-label .num，這裡逐張對一次，三種模式顯示的編號一定一致
@@ -13540,12 +13557,28 @@ if (location.protocol === 'file:') document.addEventListener('click', function (
     }).observe(document.body, { childList: true });
   } catch (e) { }
 
-  if (!sb || !btn || !panel) return;
+  if (!sb || !btn || !panel || !fab || !pop) return;
+  // 章清單放哪裡：桌機在側邊欄，跟本章目錄輪流顯示；手機、平板搬到左下按鈕上方的小卡，側邊欄只留本章目錄，兩顆按鈕不重複
+  var wide = window.matchMedia('(min-width: 1100px)'), ov = document.getElementById('overlay'), toc = sb.querySelector('.toc');
+  function isOpen() { return (wide.matches ? sb : pop).classList.contains('cx-open'); }
+  function setPop(open) {
+    if (pop.classList.contains('cx-open') === open) return; // 沒有開關就不碰捲動鎖定，圖片放大與連結彈窗也在用
+    pop.classList.toggle('cx-open', open);
+    // 底下的遮罩跟側邊欄共用；側邊欄開著時由 app.js 管
+    if (!sb.classList.contains('open')) { if (ov) ov.classList.toggle('visible', open); document.body.style.overflow = open ? 'hidden' : ''; }
+  }
   function set(open) {
-    sb.classList.toggle('cx-open', open);
+    if (wide.matches) sb.classList.toggle('cx-open', open); else setPop(open);
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    fab.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open) { var c = panel.querySelector('[aria-current]'); if (c) { c.scrollIntoView({ block: 'nearest' }); c.focus({ preventScroll: true }); } }
     else hideFly();
+  }
+  function place() {
+    setPop(false);
+    sb.classList.remove('cx-open');
+    if (wide.matches) sb.insertBefore(panel, toc); else pop.appendChild(panel);
+    set(false);
   }
   // 單元預覽
   var data = window.CX_COURSE || [], fly = document.createElement('div'), showT, hideT, flyRow = null, refocus = false;
@@ -13586,20 +13619,23 @@ if (location.protocol === 'file:') document.addEventListener('click', function (
   });
   // 點的是本章的單元（href 只有 #錨點）：頁面不會換，收起章清單回到本章目錄
   fly.addEventListener('click', function (e) { var a = e.target.closest('a[href]'); if (!a) return; var same = a.pathname === location.pathname; hideFly(); if (same) set(false); });
-  btn.addEventListener('click', function () { set(!sb.classList.contains('cx-open')); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sb.classList.contains('cx-open')) { set(false); btn.focus(); } });
-  // 點目前這一章 = 回到本章目錄
+  btn.addEventListener('click', function () { set(!isOpen()); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { set(false); (wide.matches ? btn : fab).focus(); } });
+  // 點目前這一章 = 收起章清單（桌機回到本章目錄）
   var cur = panel.querySelector('[aria-current]');
   if (cur) cur.addEventListener('click', function (e) { e.preventDefault(); set(false); });
-  // 漢堡鈕永遠開「本章目錄」，左下章節按鈕永遠開「章清單」
-  var ham = document.getElementById('hamburger'), ov = document.getElementById('overlay'), col = document.getElementById('sidebar-collapse');
+  // 小卡裡點了別的章或課程地圖就收起，按上一頁回來時才不會還開著
+  pop.addEventListener('click', function (e) { if (e.target.closest('a[href]')) set(false); });
+  // 漢堡鈕永遠開「本章目錄」，左下章節按鈕永遠開「章清單」；小卡開著時按漢堡鈕，直接換成本章目錄
+  var ham = document.getElementById('hamburger'), col = document.getElementById('sidebar-collapse');
   if (ham) ham.addEventListener('click', function () { set(false); });
   if (ov) ov.addEventListener('click', function () { set(false); });
-  if (fab) fab.addEventListener('click', function () {
-    if (window.matchMedia('(min-width:1100px)').matches) { if (sb.classList.contains('collapsed') && col) col.click(); }
-    else if (!sb.classList.contains('open') && ham) ham.click();
-    set(true);
+  fab.addEventListener('click', function () {
+    if (wide.matches && sb.classList.contains('collapsed') && col) col.click();
+    set(wide.matches || !isOpen());
   });
+  wide.addEventListener('change', place);
+  place();
 })();
 </script>
 </body>
