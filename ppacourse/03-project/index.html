@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="generator" content="course-page-generator 7f2aa659-dirty">
+  <meta name="generator" content="course-page-generator 220cc0b6-dirty">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>第 3 章 Project｜Claude AI 實戰落地</title>
@@ -7160,6 +7160,12 @@
 a.hero-badge { text-decoration: none; transition: border-color .2s, color .2s; }
 a.hero-badge:hover { border-color: var(--accent); color: var(--text); }
 .hero-badge .cx-sep { opacity: .5; }
+/* 手機：課名一列、第幾章一列，不要左右各佔一半擠到折行；圓點與箭頭是同一列才需要的，收掉 */
+@media (max-width: 640px) {
+  a.hero-badge { flex-direction: column; gap: .1rem; padding: .5rem 1.5rem; border-radius: 1.2rem; line-height: 1.6; text-wrap: balance; }
+  a.hero-badge .cx-crumb { font-weight: 700; }
+  a.hero-badge .dot, a.hero-badge .cx-sep { display: none; }
+}
 
 /* 頁尾上下章：同一個章號，放大當主角 */
 .cx-pager { max-width: min(1020px, 88%); margin: 0 auto; padding: 1rem 1.5rem 4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
@@ -7339,7 +7345,7 @@ html.og-mode .cx-fab, html.og-mode .cx-pop, html.og-mode .cx-fly, html.og-mode .
   </div>
 
     <header class="hero">
-    <a class="hero-badge" href="../"><span class="dot"></span>Claude AI 實戰落地 <span class="cx-sep">›</span> 第 3 章／共 11 章</a>
+    <a class="hero-badge" href="../"><span class="dot"></span><span class="cx-crumb">Claude AI 實戰落地</span> <span class="cx-sep">›</span> <span>第 3 章／共 11 章</span></a>
     <h1>你的 AI 專屬工作背景，從此不用每次重講一遍</h1>
     <p class="hero-sub">把每次開新對話都要重貼的背景存進專案。先用四段式指令與三份文件建好品牌專案，會變動的資料改放雲端，再另開一個專案追新品上市的進度，每一步都用三題驗收</p>
     <p class="hero-author">林鼎淵 Dean Lin — 外商工程師 · 企業內訓講師 · 暢銷書作家</p>

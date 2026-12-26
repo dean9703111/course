@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="generator" content="course-page-generator 7f2aa659-dirty">
+  <meta name="generator" content="course-page-generator 220cc0b6-dirty">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Claude AI 實戰落地</title>
@@ -7125,6 +7125,12 @@
 a.hero-badge { text-decoration: none; transition: border-color .2s, color .2s; }
 a.hero-badge:hover { border-color: var(--accent); color: var(--text); }
 .hero-badge .cx-sep { opacity: .5; }
+/* 手機：課名一列、第幾章一列，不要左右各佔一半擠到折行；圓點與箭頭是同一列才需要的，收掉 */
+@media (max-width: 640px) {
+  a.hero-badge { flex-direction: column; gap: .1rem; padding: .5rem 1.5rem; border-radius: 1.2rem; line-height: 1.6; text-wrap: balance; }
+  a.hero-badge .cx-crumb { font-weight: 700; }
+  a.hero-badge .dot, a.hero-badge .cx-sep { display: none; }
+}
 
 /* 頁尾上下章：同一個章號，放大當主角 */
 .cx-pager { max-width: min(1020px, 88%); margin: 0 auto; padding: 1rem 1.5rem 4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
