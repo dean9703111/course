@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="generator" content="course-page-generator 31b1f5a0-dirty">
+  <meta name="generator" content="course-page-generator 7f2aa659-dirty">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>第 1 章 認識 Claude｜Claude AI 實戰落地</title>
@@ -7144,7 +7144,16 @@
 
 /* 單元編號改成「章-序」，兩三個字放得下（簡報的章節標題頁同一套編號，圓形改成膠囊） */
 .toc-group-title .toc-num { width: auto; min-width: 20px; padding: 0 .3rem; }
-.section-label .num { width: auto; min-width: 28px; padding: 0 .45rem; font-size: 1rem; }
+.section-label .num { flex-shrink: 0; width: auto; min-width: 28px; padding: 0 .45rem; font-size: 1rem; white-space: nowrap; }
+/* 手機：編號自己一行、短名換到下一行。尺寸全用 rem／em，字級按鈕或手機系統把字放大時，編號不會斷開、方塊跟著長大；
+   短名太長要折行時，兩行長度盡量平均，不會只剩一個字 */
+@media (max-width: 640px) {
+  .section-label { display: flex; flex-direction: column; gap: .5rem; margin-bottom: .75rem; font-size: 1.2rem; line-height: 1.4; letter-spacing: .04em; text-wrap: balance; }
+  .section-label .num { min-width: 0; height: auto; margin-top: 0; padding: .32em .6em; font-size: .9rem; letter-spacing: .02em; }
+  /* 沒有編號的章節（📌 本章回顧、★ 總結）只有一個圖示，跟文字同一行 */
+  .section-label.cx-mark { flex-direction: row; }
+  .section-label.cx-mark .num { margin-top: .1rem; padding-inline: .4em; }
+}
 .pres-slide--title .pres-section-num { width: auto; min-width: 3.2rem; padding: 0 .8rem; border-radius: 100px; }
 
 /* Hero 麵包屑 */
@@ -9740,7 +9749,7 @@ html.og-mode .cx-fab, html.og-mode .cx-pop, html.og-mode .cx-fly, html.og-mode .
 <section class="section">
   <div class="reveal">
     
-    <span class="section-label" id="ai-5" data-seg="0"><span class="num">📌</span> 本章回顧</span>
+    <span class="section-label cx-mark" id="ai-5" data-seg="0"><span class="num">📌</span> 本章回顧</span>
     <h2>選對工具、查證答案，再把資料交給 AI</h2>
     <p class="lead">這一章把開始之前的觀念與設定都準備好了，下一章開始正式動手。</p>
   </div>
