@@ -90,6 +90,7 @@
     border-radius: 8px;
     transition: background-color 0.15s, border-color 0.15s, color 0.15s;
   }
+  .sc-done { background: var(--sc-alt); border-color: transparent; } /* 已經完成的不會再延誤，不能點，也不要長得像按鈕 */
   .sc-name { display: block; font-weight: 700; }
   .sc-meta { display: flex; flex-wrap: wrap; column-gap: 0.25rem; font-size: 0.8rem; font-weight: 500; }
   .sc-st { margin-left: auto; }
@@ -103,8 +104,7 @@
   .sc .sc-l1 { background: color-mix(in srgb, var(--sc-acc) 20%, var(--sc-card)); border-color: var(--sc-acc); }
   .sc .sc-l2 { background: color-mix(in srgb, var(--sc-acc) 8%, var(--sc-card)); border-color: color-mix(in srgb, var(--sc-acc) 40%, var(--sc-card)); }
   .sc .sc-pre { border: 2px dashed var(--sc-dim); }
-  .sc .sc-nx { border-color: var(--sc-dim); }
-  .sc .sc-task:hover { border-color: var(--sc-acc); }
+  .sc button.sc-task:hover { border-color: var(--sc-acc); }
 
   /* ===== 結果：每一種狀態疊在同一格，格子的大小由最大的那個決定，切換時高度不會跳 ===== */
   .sc-panel { display: grid; padding: 0.4rem 0.45rem; background: var(--sc-alt); border-radius: 8px; }
@@ -155,20 +155,20 @@
 <div class="sc-in">
 
   <div class="sc-top">
-    <div class="sc-hint"><span class="sc-ph">點一個工作，</span><span class="sc-ph">看它延誤會影響誰</span></div>
+    <div class="sc-hint"><span class="sc-ph">點一個還沒完成的工作，</span><span class="sc-ph">看它延誤會影響誰</span></div>
     <button class="sc-week" id="sc-week" type="button" aria-pressed="false">這週該追誰</button>
   </div>
 
   <div class="sc-col sc-a">
     <div class="sc-phase">產品</div>
-    <button class="sc-task sc-off" type="button" aria-pressed="false">
+    <div class="sc-task sc-done sc-off">
       <span class="sc-name"><span class="sc-ph">配方定稿</span><span class="sc-ph sc-ver">（第 4 版）</span></span>
       <span class="sc-meta"><span class="sc-who">陳冠宏</span><span class="sc-due">7/24</span><span class="sc-st">完成</span></span>
-    </button>
-    <button class="sc-task sc-off" type="button" aria-pressed="false" data-pre="配方定稿">
+    </div>
+    <div class="sc-task sc-done sc-off" data-pre="配方定稿">
       <span class="sc-name"><span class="sc-ph">規格與</span><span class="sc-ph">售價定案</span></span>
       <span class="sc-meta"><span class="sc-who">王若晴</span><span class="sc-due">8/5</span><span class="sc-st">完成</span></span>
-    </button>
+    </div>
     <button class="sc-task sc-off" type="button" aria-pressed="false" data-pre="配方定稿">
       <span class="sc-name"><span class="sc-ph">功效與安定性</span><span class="sc-ph">測試報告</span></span>
       <span class="sc-meta"><span class="sc-who">陳冠宏</span><span class="sc-due">9/4</span><span class="sc-st">進行中</span></span>
@@ -181,14 +181,14 @@
 
   <div class="sc-col sc-b">
     <div class="sc-phase">包裝</div>
-    <button class="sc-task sc-off" type="button" aria-pressed="false" data-pre="規格與售價定案">
+    <div class="sc-task sc-done sc-off" data-pre="規格與售價定案">
       <span class="sc-name"><span class="sc-ph">包裝設計第一版</span><span class="sc-ph">（按壓瓶）</span></span>
       <span class="sc-meta"><span class="sc-who">林怡君</span><span class="sc-due">8/14</span><span class="sc-st">完成</span></span>
-    </button>
-    <button class="sc-task sc-pre" type="button" aria-pressed="false">
+    </div>
+    <div class="sc-task sc-done sc-pre">
       <span class="sc-name"><span class="sc-ph">包裝改版</span><span class="sc-ph">（旋蓋瓶）</span></span>
       <span class="sc-meta"><span class="sc-who">林怡君</span><span class="sc-due">8/28</span><span class="sc-st">完成</span></span>
-    </button>
+    </div>
     <button class="sc-task sc-sel" type="button" aria-pressed="true" data-pre="包裝改版（旋蓋瓶）">
       <span class="sc-name"><span class="sc-ph">包裝打樣</span></span>
       <span class="sc-meta"><span class="sc-who">林怡君</span><span class="sc-due">9/11</span><span class="sc-st">進行中</span></span>
@@ -302,6 +302,9 @@
     });
   });
 
+  // 已經完成的不會再延誤，只有還沒完成的可以點
+  var open = tasks.filter(function (t) { return t.status !== '完成'; });
+
   // 依前置工作一路往下找。level 記最長的那條路，照它排，每項工作都會排在自己要等的工作後面
   function chain(t) {
     var level = new Map();
@@ -340,11 +343,6 @@
     var later = all.filter(function (x) { return first.indexOf(x) < 0; });
     var name = ('「' + t.parts.join('|') + '」').split('|');
     var pre = section('pre', '它要等的前置工作', '', t.pre, status);
-    if (t.status === '完成') return {
-      pick: t,
-      marks: [['sel', [t]], ['pre', t.pre], ['nx', first]],
-      html: result(name.concat('已經完成'), pre, section('nx', '要等它的工作', '', first, who))
-    };
     return {
       pick: t,
       marks: [['sel', [t]], ['pre', t.pre], ['l1', first], ['l2', later]],
@@ -357,7 +355,6 @@
   // 第一題驗收：今天是 2026 年 9 月 9 日，一週從星期一算到星期日
   function thisWeek() {
     var today = new Date('2026/9/9'), mon = new Date('2026/9/7'), sun = new Date('2026/9/13');
-    var open = tasks.filter(function (t) { return t.status !== '完成'; });
     var late = open.filter(function (t) { return t.due < today; });
     var stuck = open.filter(function (t) { return t.pre.some(function (p) { return late.indexOf(p) >= 0; }); });
     var due = open.filter(function (t) { return t.due >= mon && t.due <= sun; });
@@ -369,7 +366,8 @@
     };
   }
 
-  var states = tasks.map(delayed).concat(thisWeek());
+  var weekly = thisWeek();
+  var states = open.map(delayed).concat(weekly);
   panel.textContent = '';
   states.forEach(function (s) {
     s.el = document.createElement('div');
@@ -385,16 +383,16 @@
     states.forEach(function (x) { x.el.classList.toggle('sc-on', x === s); });
     tasks.forEach(function (t) {
       var hit = s.marks.filter(function (m) { return m[1].indexOf(t) >= 0; })[0];
-      t.el.className = 'sc-task sc-' + (hit ? hit[0] : 'off');
-      t.el.setAttribute('aria-pressed', String(t === s.pick));
+      t.el.className = 'sc-task ' + (open.indexOf(t) < 0 ? 'sc-done ' : '') + 'sc-' + (hit ? hit[0] : 'off');
     });
+    open.forEach(function (t) { t.el.setAttribute('aria-pressed', String(t === s.pick)); });
     week.setAttribute('aria-pressed', String(!s.pick));
     panel.style.order = s.pick ? s.pick.el.style.order : -1;
   }
 
   // 一進來選「包裝打樣」，對應第二題驗收
-  var last = states[6];
-  tasks.forEach(function (t, i) {
+  var last = states.filter(function (s) { return s.pick && s.pick.name === '包裝打樣'; })[0];
+  open.forEach(function (t, i) {
     t.el.addEventListener('click', function () {
       var y = t.el.getBoundingClientRect().top;
       show(last = states[i]);
@@ -402,7 +400,7 @@
       window.parent.scrollBy({ top: t.el.getBoundingClientRect().top - y, behavior: 'instant' });
     });
   });
-  week.addEventListener('click', function () { show(week.getAttribute('aria-pressed') === 'true' ? last : states[16]); });
+  week.addEventListener('click', function () { show(week.getAttribute('aria-pressed') === 'true' ? last : weekly); });
   root.classList.add('sc-live');
   show(last);
 
