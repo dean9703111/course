@@ -4,32 +4,30 @@
       <stop offset="0" stop-color="#FF8A3D"/>
       <stop offset="1" stop-color="#F6630F"/>
     </linearGradient>
+    <g id="doc">
+      <path d="M-52 -58 a8 8 0 0 1 8 -8 H22 L52 -36 V58 a8 8 0 0 1 -8 8 H-44 a8 8 0 0 1 -8 -8 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M-30 -14 H30 M-30 10 H30 M-30 34 H8" stroke="#8A7D73" stroke-width="4" stroke-linecap="round"/>
+    </g>
   </defs>
   <rect width="1280" height="720" fill="#FFF8F3"/>
-  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">雲端資料直接讓 AI 讀</text>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">用問的就能找到答案</text>
 
-  <!-- 左半：下載再上傳（灰調） -->
+  <!-- 左半：自己在一堆文件裡翻（灰調） -->
   <rect x="72" y="180" width="500" height="470" rx="32" fill="#F1E7DE"/>
-  <!-- 雲端 -->
-  <path d="M-35 42 A26 26 0 0 1 -36 -10 A34 34 0 0 1 32 -14 A28 28 0 1 1 33 42 Z" transform="translate(190 256)" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
-  <!-- 下載 -->
-  <path d="M190 312 V352" stroke="#8A7D73" stroke-width="6" stroke-linecap="round" stroke-dasharray="12 12"/>
-  <path d="M-12 -10 L8 0 L-12 10 Z" transform="translate(190 362) rotate(90)" fill="#8A7D73"/>
-  <path d="M150 384 a8 8 0 0 1 8 -8 H206 L230 400 V472 a8 8 0 0 1 -8 8 H158 a8 8 0 0 1 -8 -8 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M170 418 H210 M170 438 H210 M170 458 H196" stroke="#8A7D73" stroke-width="4" stroke-linecap="round"/>
-  <!-- 上傳 -->
-  <path d="M246 428 H300" stroke="#8A7D73" stroke-width="6" stroke-linecap="round" stroke-dasharray="12 12"/>
-  <path d="M-12 -10 L8 0 L-12 10 Z" transform="translate(312 428) rotate(0)" fill="#8A7D73"/>
-  <!-- AI 對話裡的舊檔 -->
-  <rect x="326" y="292" width="218" height="256" rx="16" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4"/>
-  <path d="M478 312 H516 a8 8 0 0 1 8 8 V336 a8 8 0 0 1 -8 8 H496 L484 354 V344 H478 a8 8 0 0 1 -8 -8 V320 a8 8 0 0 1 8 -8 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M360 372 a8 8 0 0 1 8 -8 H416 L440 388 V460 a8 8 0 0 1 -8 8 H368 a8 8 0 0 1 -8 -8 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M380 406 H420 M380 426 H420 M380 446 H406" stroke="#8A7D73" stroke-width="4" stroke-linecap="round"/>
-  <g transform="rotate(-12 470 486)">
-    <rect x="414" y="458" width="112" height="56" rx="14" fill="#1B1613"/>
-    <text x="470" y="499" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="36" font-weight="700" fill="#FFFFFF">過期</text>
+  <use href="#doc" transform="translate(156 286) rotate(-14)"/>
+  <use href="#doc" transform="translate(300 268) rotate(7)"/>
+  <use href="#doc" transform="translate(456 290) rotate(14)"/>
+  <use href="#doc" transform="translate(172 456) rotate(9)"/>
+  <use href="#doc" transform="translate(476 462) rotate(-10)"/>
+  <use href="#doc" transform="translate(330 476) rotate(-6)"/>
+  <!-- 放大鏡裡是問號：不知道要找哪個關鍵字 -->
+  <path d="M352 418 L404 470" stroke="#1B1613" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="306" cy="372" r="64" fill="#FFFFFF" stroke="#1B1613" stroke-width="12"/>
+  <g transform="translate(306 371) scale(1.9)">
+    <path d="M-10 -8 a10 10 0 1 1 14 9 q-4 2 -4 8" fill="none" stroke="#1B1613" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="0" cy="18.5" r="3.6" fill="#1B1613"/>
   </g>
-  <text x="322" y="620" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">下載再上傳</text>
+  <text x="322" y="620" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">自己翻，像在考古</text>
 
   <!-- 中間箭頭 -->
   <ellipse cx="640" cy="476" rx="34" ry="7" fill="#1B1613" opacity="0.08"/>
@@ -38,7 +36,7 @@
   <path d="M618 415 H650" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
   <path d="M645 401 L663 415 L645 429 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
 
-  <!-- 右半：連上雲端硬碟與 Notion（橘調） -->
+  <!-- 右半：Claude 接上雲端硬碟與 Notion（橘調） -->
   <rect x="708" y="180" width="500" height="470" rx="32" fill="#FFE5D4"/>
   <!-- Claude -->
   <rect x="768" y="210" width="380" height="88" rx="24" fill="#F1E7DE"/>
@@ -49,17 +47,17 @@
   <path d="M848 300 V368 M1068 300 V368" stroke="#F6630F" stroke-width="10" stroke-linecap="round"/>
   <circle cx="848" cy="334" r="16" fill="url(#og)" stroke="#FFFFFF" stroke-width="5"/>
   <circle cx="1068" cy="334" r="16" fill="url(#og)" stroke="#FFFFFF" stroke-width="5"/>
-  <!-- 雲端硬碟 -->
+  <!-- Notion -->
   <rect x="748" y="382" width="200" height="166" rx="24" fill="#F1E7DE"/>
   <rect x="748" y="372" width="200" height="166" rx="24" fill="#FFFFFF"/>
-  <path d="M-35 42 A26 26 0 0 1 -36 -10 A34 34 0 0 1 32 -14 A28 28 0 1 1 33 42 Z" transform="translate(848 432) scale(0.75)" fill="#FFFFFF" stroke="#1B1613" stroke-width="6.7" stroke-linejoin="round"/>
-  <text x="848" y="512" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">雲端硬碟</text>
-  <!-- Notion -->
+  <rect x="816" y="398" width="64" height="70" rx="8" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M832 398 V468" stroke="#1B1613" stroke-width="5"/>
+  <path d="M844 418 H866 M844 434 H866 M844 450 H858" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
+  <text x="848" y="512" text-anchor="middle" font-family="Inter, Noto Sans TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">Notion</text>
+  <!-- 雲端硬碟 -->
   <rect x="968" y="382" width="200" height="166" rx="24" fill="#F1E7DE"/>
   <rect x="968" y="372" width="200" height="166" rx="24" fill="#FFFFFF"/>
-  <rect x="1036" y="398" width="64" height="70" rx="8" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
-  <path d="M1052 398 V468" stroke="#1B1613" stroke-width="5"/>
-  <path d="M1064 418 H1086 M1064 434 H1086 M1064 450 H1078" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
-  <text x="1068" y="512" text-anchor="middle" font-family="Inter, Noto Sans TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">Notion</text>
-  <text x="958" y="620" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">隨時讀最新版</text>
+  <path d="M-35 42 A26 26 0 0 1 -36 -10 A34 34 0 0 1 32 -14 A28 28 0 1 1 33 42 Z" transform="translate(1068 432) scale(0.75)" fill="#FFFFFF" stroke="#1B1613" stroke-width="6.7" stroke-linejoin="round"/>
+  <text x="1068" y="512" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">雲端硬碟</text>
+  <text x="958" y="620" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">找到答案，附上來源</text>
 </svg>

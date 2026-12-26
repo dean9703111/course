@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>練習信箱佈置｜Claude AI 實戰落地</title>
+<script>var p=new URLSearchParams(location.search).get('popup');if(p==='light'||p==='dark')document.documentElement.dataset.theme=p</script>
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--alt:#f0f0f3;--text:#1a1a2e;--dim:#5a5b6a;--accent:#ac5123;--border:#d4d4d8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1117;--card:#181b25;--alt:#1e2130;--text:#e4e4e7;--dim:#9a9caa;--accent:#e8845a;--border:#2a2d3a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1117;--card:#181b25;--alt:#1e2130;--text:#e4e4e7;--dim:#9a9caa;--accent:#e8845a;--border:#2a2d3a;color-scheme:dark}
+*{box-sizing:border-box}
+html{font-size:17px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.75;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:2.2rem;max-width:1160px;margin:0 auto;padding:0 1.4rem}
+main{padding:1.8rem 0 4rem}
+/* 開在彈窗裡：只有當下這個單元，標題由彈窗顯示 */
+[data-theme] .title,[data-theme] aside,[data-theme] .pick{display:none}
+[data-theme] .layout{display:block;max-width:900px}
+[data-theme] .tips{margin-top:0}
+.eyebrow{color:var(--accent);font-size:.85rem;font-weight:700;letter-spacing:.06em;margin:0 0 .3rem}
+h1{font-size:1.9rem;line-height:1.3;margin:0 0 1rem}
+h2{font-size:1.45rem;line-height:1.4;margin:0 0 .8rem}
+h3{font-size:1.15rem;margin:2.2rem 0 .6rem;padding-top:1.3rem;border-top:1px solid var(--border)}
+p{margin:.7rem 0}
+ul,ol{padding-left:1.4rem;margin:.7rem 0}
+li{margin:.3rem 0}
+a{color:var(--accent)}
+strong{font-weight:700}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--alt);
+  border:1px solid var(--border);border-radius:5px;padding:.08em .35em;word-break:break-all}
+nav{position:sticky;top:0;max-height:100vh;overflow-y:auto;padding:1.8rem 0 2rem}
+nav p{margin:1.2rem 0 .3rem;padding-left:.7rem;color:var(--dim);font-size:.82rem;font-weight:700}
+nav p:first-child{margin-top:0}
+nav a{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;padding:.42rem .7rem;border-radius:8px;
+  border-left:3px solid transparent;color:var(--text);text-decoration:none;font-size:.93rem;line-height:1.5}
+nav a:hover{background:var(--alt)}
+nav a[aria-current]{background:var(--card);border-left-color:var(--accent);color:var(--accent);font-weight:700}
+nav small{color:var(--dim);font-size:.78rem;font-weight:400;white-space:nowrap}
+.pick{display:none}
+.tips{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:.9rem 1.2rem;margin:1.2rem 0 2rem}
+.tips h2{font-size:1.02rem;margin:0}
+.tips ul{margin:.4rem 0 0;font-size:.95rem}
+.view{scroll-margin-top:1.4rem}
+.day{background:var(--card);border:2px solid var(--accent);border-radius:12px;padding:1rem 1.2rem;margin:1.4rem 0}
+.day label{font-weight:700}
+.day input{font:inherit;font-weight:400;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:.35rem .6rem;margin-left:.7rem}
+.day p{margin:.6rem 0 0;font-size:.95rem}
+.day .warn{color:var(--accent);font-weight:700}
+.day .warn:empty{display:none}
+.d{color:var(--accent);font-weight:700}
+.tbl{overflow-x:auto;margin:1rem 0;border:1px solid var(--border);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;vertical-align:top;padding:.6rem .8rem;border-bottom:1px solid var(--border)}
+th{background:var(--alt);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.mail{background:var(--card);border:1px solid var(--border);border-radius:14px;margin:1.6rem 0;overflow:hidden}
+.mail header{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;background:var(--alt);padding:.6rem 1.2rem;border-bottom:1px solid var(--border);font-size:.88rem}
+.mail .no{color:var(--dim);font-weight:700;margin-right:.3rem}
+.mail header .code{margin-left:auto}
+.code{font-size:.78rem;color:var(--dim);border:1px solid var(--border);border-radius:6px;padding:0 .45rem;background:var(--card);white-space:nowrap}
+.route{white-space:nowrap}
+.box{display:inline-block;border-radius:999px;padding:.05rem .7rem;font-weight:700;color:#fff;white-space:nowrap}
+.box.mine{background:#ac5123}.box.second{background:#2f5fb3}
+.mail .how{margin:0;padding:.7rem 1.2rem;border-bottom:1px dashed var(--border);font-size:.95rem}
+.mail .how p{margin:0}
+.mail .subject{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:1.1rem 1.2rem .3rem}
+.mail h4{margin:0;font-size:1.25rem;font-weight:600;line-height:1.5}
+.mail .auto{color:var(--dim);font-size:.85rem;padding-top:.3rem;white-space:nowrap}
+.msg{display:grid;grid-template-columns:2.5rem minmax(0,1fr);gap:0 .9rem;padding:.9rem 1.2rem 1.2rem}
+.av{display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;color:#fff;font-weight:700;font-size:1rem;flex:none}
+.who{line-height:1.4}
+.who small{display:block;color:var(--dim);font-size:.82rem}
+.msg pre{grid-column:2;margin:.9rem 0 0;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:1rem;line-height:1.8}
+.msg .file{grid-column:2;margin-top:.9rem;padding:.5rem .9rem;border:1px solid var(--border);border-radius:10px;background:var(--alt);font-size:.92rem;justify-self:start}
+.msg .act{grid-column:2;margin-top:1.1rem}
+.old{align-items:center;padding-bottom:.9rem;border-bottom:1px solid var(--border)}
+.old .who{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--dim);font-size:.92rem}
+.old .who b{color:var(--text);margin-right:.6rem}
+.mail button{font:inherit;font-size:.85rem;color:var(--text);cursor:pointer;white-space:nowrap;
+  background:transparent;border:1px solid var(--dim);border-radius:999px;padding:.3rem 1.1rem}
+.mail button:hover,.mail button.ok{border-color:var(--accent);color:var(--accent)}
+.inbox{background:var(--card);border:1px solid var(--border);border-radius:14px;margin:1.2rem 0 .6rem;overflow:hidden}
+.inbox p{margin:0;padding:.55rem 1.1rem;background:var(--alt);font-size:.9rem;font-weight:700}
+.inbox ul{list-style:none;margin:0;padding:0}
+.inbox li{display:grid;grid-template-columns:2rem 8.5rem minmax(0,1fr) auto;align-items:center;gap:.8rem;margin:0;padding:.55rem 1.1rem;border-top:1px solid var(--border);font-size:.93rem}
+.inbox .av{width:2rem;height:2rem;font-size:.85rem}
+.inbox li b,.inbox li>span:nth-child(3){overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.inbox li b small{color:var(--dim);font-weight:400;margin-left:.25rem}
+.inbox li i{font-style:normal;color:var(--dim)}
+.inbox li .d{color:inherit;font-weight:inherit}
+details{background:var(--card);border:1px solid var(--border);border-radius:12px;margin:1.2rem 0;padding:0 1.2rem}
+details[open]{padding-bottom:1rem}
+summary{cursor:pointer;font-weight:700;padding:.8rem 0}
+details h3{font-size:1.05rem;margin:1.2rem 0 .5rem;padding:0;border:0}
+.hint{color:var(--dim);font-size:.9rem}
+blockquote{margin:.8rem 0;padding:.1rem 1rem;border-left:4px solid var(--border);color:var(--dim)}
+footer{margin-top:3rem;color:var(--dim);font-size:.85rem}
+@media (max-width:800px){
+  html{font-size:16px}
+  .layout{display:block;padding:0 1.1rem}
+  aside{display:none}
+  main{padding-top:1.2rem}
+  .pick{display:block;position:sticky;top:0;z-index:1;background:var(--bg);padding:.6rem 0;margin-bottom:1rem;font-size:.85rem;font-weight:700;color:var(--dim)}
+  .pick select{display:block;width:100%;margin-top:.2rem;font:inherit;font-size:1rem;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.5rem .6rem}
+  .view{scroll-margin-top:5.6rem}
+  .mail .subject{flex-direction:column;gap:.6rem}
+  .msg pre,.msg .file,.msg .act{grid-column:1/-1}
+  .inbox li{grid-template-columns:2rem minmax(0,1fr) auto}
+  .inbox li>span:nth-child(3){grid-column:2/-1;grid-row:2}
+}
+@media print{body{background:#fff;color:#000}aside,.pick,.mail button{display:none}.layout{display:block}h3{break-after:avoid}.mail,.tbl{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside><nav aria-label="要準備的單元"><p>第二章　Connector</p><a href="#2-2">2-1、2-2 一次放好<small>10 封信</small></a><a href="#2-1">2-1 驗證最新三封信<small>3 封信</small></a><a href="#2-2-1">情境一：整理每日任務<small>3 封信</small></a><a href="#2-2-2">情境二：彙整週報<small>3 封信</small></a><a href="#2-2-3">情境三：擬回信<small>3 封信</small></a><a href="#2-2-4">情境四：會議排進行事曆<small>2 封信</small></a><p>第四章　Skill</p><a href="#4-1">做 4-1、4-2 前<small>4 封信</small></a><p>第七章　排程任務 + Dispatch</p><a href="#notion">Notion 待辦清單</a><a href="#7-2">做 7-2 早報前<small>3 封信</small></a><a href="#7-3">做 7-3 週報前<small>3 封信</small></a><a href="#7-4">做 7-4 前<small>2 封信</small></a><p>其他</p><a href="#other">用 Outlook、改寄件人名稱</a></nav></aside>
+<main>
+<div class="title"><p class="eyebrow">Claude AI 實戰落地｜練習資料</p>
+<h1>練習信箱佈置</h1><p>信箱裡沒有適合練習的工作信，就選你要做的單元，照著放一組進去。</p></div>
+<section class="tips"><h2>使用提醒</h2><ul>
+<li><strong>先準備兩個信箱，測試才方便</strong>：一個是連上 Claude 的 Gmail，下面叫「你的信箱」。另一個用來扮演客戶與同事，家人的或你自己另外申請一個都可以，下面叫「第二個信箱」</li>
+<li><strong>信只在這兩個信箱之間寄</strong>，行事曆的行程也不要邀請任何人</li>
+<li><strong>信箱裡本來就有適合的工作信</strong>，直接拿來練習就好，不用準備</li>
+</ul></section><label class="pick">要準備的單元<select><optgroup label="第二章　Connector"><option value="2-2">2-1、2-2 一次放好</option><option value="2-1">2-1 驗證最新三封信</option><option value="2-2-1">情境一：整理每日任務</option><option value="2-2-2">情境二：彙整週報</option><option value="2-2-3">情境三：擬回信</option><option value="2-2-4">情境四：會議排進行事曆</option></optgroup><optgroup label="第四章　Skill"><option value="4-1">做 4-1、4-2 前</option></optgroup><optgroup label="第七章　排程任務 + Dispatch"><option value="notion">Notion 待辦清單</option><option value="7-2">做 7-2 早報前</option><option value="7-3">做 7-3 週報前</option><option value="7-4">做 7-4 前</option></optgroup><optgroup label="其他"><option value="other">用 Outlook、改寄件人名稱</option></optgroup></select></label><section class="view" data-view="2-2"><h2>2-1、2-2 一次放好</h2><p>一共寄十封信、建四個行程，在練習的前一天做完，2-1 的驗證與 2-2 的四個情境就都能練。</p>
+<div class="day" data-ok="三四" data-why="其他天的話，週報會沒有足夠的資料，或是隔天的會議會落在週末。"><label>哪一天要練習？<input type="date"></label><p>選好之後，下面信件與行程的日期會自動換好。</p><p class="warn"></p></div>
+
+<h3>第一步：從你的信箱寄四封</h3>
+<p><span class="d" data-d="前一天">[前一天]</span>打開<strong>你的信箱</strong>，四封的收件人都填第二個信箱。</p>
+<section class="mail"><header><span class="no">第 1 封，共 4 封</span><span class="route"><span class="box mine">你的信箱</span> → <span class="box second">第二個信箱</span></span><span class="code">A1</span></header><div class="how"><p>你寫給王經理。他是客戶嵐禾食品的行銷部經理，你正在準備給他的提案簡報。</p></div><div class="subject"><h4 id="m0s">提案簡報交付時間確認</h4><button type="button" data-copy="m0s">複製主旨</button></div><div class="msg"><span class="av" style="background:#ac5123" aria-hidden="true">你</span><div class="who"><b>你</b><small>寄給 王經理</small></div><pre id="m0b">王經理您好，
+
+跟您確認提案簡報的時程：完整的簡報會在月底（<span class="d" data-d="交件日">[交件日]</span>）交付。
+簡報需要貴公司的產品資料，包含產品規格與最近一季的銷售數字，再麻煩您在 <span class="d" data-d="資料期限">[資料期限]</span>前提供。
+
+謝謝！</pre><div class="act"><button type="button" data-copy="m0b">複製內文</button></div></div></section>
+<section class="mail"><header><span class="no">第 2 封，共 4 封</span><span class="route"><span class="box mine">你的信箱</span> → <span class="box second">第二個信箱</span></span><span class="code">C1</span></header><div class="how"><p>你寫給 Joy，晴光會員 App 改版的 UI/UX 設計。</p></div><div class="subject"><h4 id="m1s">會員首頁設計稿回饋</h4><button type="button" data-copy="m1s">複製主旨</button></div><div class="msg"><span class="av" style="background:#ac5123" aria-hidden="true">你</span><div class="who"><b>你</b><small>寄給 Joy</small></div><pre id="m1b">Joy 你好，
+
+設計稿看完了，有兩點回饋：
+1. 會員等級的顏色對比再拉高一點
+2. 首頁的點數區塊往上移
+
+其他沒有問題，可以進下一版。</pre><div class="act"><button type="button" data-copy="m1b">複製內文</button></div></div></section>
+<section class="mail"><header><span class="no">第 3 封，共 4 封</span><span class="route"><span class="box mine">你的信箱</span> → <span class="box second">第二個信箱</span></span><span class="code">C2</span></header><div class="how"><p>你寫給光速數位，承接 App 開發的外包廠商。</p></div><div class="subject"><h4 id="m2s">App 開發報價討論紀錄</h4><button type="button" data-copy="m2s">複製主旨</button></div><div class="msg"><span class="av" style="background:#ac5123" aria-hidden="true">你</span><div class="who"><b>你</b><small>寄給 光速數位</small></div><pre id="m2b">光速數位 專案業務部 您好，
+
+謝謝今天的會議。
+貴公司的修訂報價是 920,000（未稅），超過我們原本的預算 850,000，需要內部核准，預計下週回覆。</pre><div class="act"><button type="button" data-copy="m2b">複製內文</button></div></div></section>
+<section class="mail"><header><span class="no">第 4 封，共 4 封</span><span class="route"><span class="box mine">你的信箱</span> → <span class="box second">第二個信箱</span></span><span class="code">C3</span></header><div class="how"><p>你寫給小敏，晴光的行銷，負責門市數位看板的比價。</p></div><div class="subject"><h4 id="m3s">門市數位看板比價進度</h4><button type="button" data-copy="m3s">複製主旨</button></div><div class="msg"><span class="av" style="background:#ac5123" aria-hidden="true">你</span><div class="who"><b>你</b><small>寄給 小敏</small></div><pre id="m3b">小敏，
+
+明亮照明的報價是 148,000（未稅），超過預算 120,000。
+再麻煩你找第二家比價，下週三前給我結果。</pre><div class="act"><button type="button" data-copy="m3b">複製內文</button></div></div></section>
+<h3>第二步：換到第二個信箱，寄六封</h3>
+<p>打開<strong>第二個信箱</strong>，收件人都填你的信箱。這六封<strong>要照順序寄</strong>，全部從同一個信箱寄出，看信末的署名就知道是誰寫的。</p>
+<section class="mail"><header><span class="no">第 1 封，共 6 封</span><span class="route"><span class="box second">第二個信箱</span> → <span class="box mine">你的信箱</span></span><span class="code">D1</span></header><div class="how"><p>雙 11 活動的成效討論，跟其他信談的案子無關。</p></div><div class="subject"><h4 id="m4s">雙 11 新品活動｜上線滿月成效初步整理</h4><button type="button" data-copy="m4s">複製主旨</button></div><div class="msg"><span class="av" style="background:#2f5fb3" aria-hidden="true">K</span><div class="who"><b>Kirby</b><small>寄給 你</small></div><pre id="m4b">檢視雙 11 活動後，發現過去多數預算放在大型 KOL，但數據顯示真正帶來轉換的是微網紅與再行銷受眾。
+可能要調整明年 Q1 的預算配置，牽涉 KOL 續約跟 KPI 設定，想請 Vivian 拍板。
+
+我會準備一頁決策摘要（現況／問題／兩個方案／各自風險），約 30 分鐘做決策即可。
+方便的時段麻煩勾一個：
+・<span class="d" data-d="下週二">[下週二]</span>10:00-10:30
+・<span class="d" data-d="下週三">[下週三]</span>15:30-16:00
+
+Kirby</pre><div class="act"><button type="button" data-copy="m4b">複製內文</button></div></div></section>
+<section class="mail"><header><span class="no">第 2 封，共 6 封</span><span class="route"><span class="box second">第二個信箱</span> → <span class="box mine">你的信箱</span></span><span class="code">D2</span></header><div class="how"><p>到「寄件備份」打開剛寄出的 D1，按「回覆」。寄出前確認收件人是你的信箱。</p></div><div class="subject"><h4 id="m5s">雙 11 新品活動｜上線滿月成效初步整理</h4><span class="auto">主旨會自動帶入</span></div><div class="msg old"><span class="av" style="background:#2f5fb3" aria-hidden="true">K</span><div class="who"><b>Kirby</b>檢視雙 11 活動後，發現過去多數預算放在大型 KOL，但數據顯示真正帶來轉換的是微網紅與再行銷受眾。 可能要調整明年 Q1 的預算配置，牽涉 KOL 續約跟 KPI 設定，想請 Vivian 拍板。 我會準備一頁決策摘要（現況／問題／兩個方案／各自風險），約 30 分鐘做決策即可。 方便的時段麻煩勾一個： ・<span class="d" data-d="下週二">[下週二]</span>10:00-10:30 ・<span class="d" data-d="下週三">[下週三]</span>15:30-16:00 Kirby</div></div><div class="msg"><span class="av" style="background:#2f7a4f" aria-hidden="true">V</span><div class="who"><b>Vivian</b><small>寄給 你</small></div><pre id="m5b">這發現很重要，謝謝你們主動挖出來。
+就約 <span class="d" data-d="下週三">[下週三]</span>15:30，會議室 B。
+
+Vivian</pre><div class="act"><button type="button" data-copy="m5b">複製內文</button></div></div></section>
+<section class="mail"><header><span class="no">第 3 封，共 6 封</span><span class="route"><span class="box second">第二個信箱</span> → <span class="box mine">你的信箱</span></span><span class="code">A2</span></header><div class="how"><p>到收件匣打開你剛才寄來的 A1〈提案簡報交付時間確認〉，按「回覆」。</p></div><div class="subject"><h4 id="m6s">提案簡報交付時間確認</h4><span class="auto">主旨會自動帶入</span></div><div class="msg old"><span class="av" style="background:#ac5123" aria-hidden="true">你</span><div class="who"><b>你</b>王經理您好， 跟您確認提案簡報的時程：完整的簡報會在月底（<span class="d" data-d="交件日">[交件日]</span>）交付。 簡報需要貴公司的產品資料，包含產品規格與最近一季的銷售數字，再麻煩您在 <span class="d" data-d="資料期限">[資料期限]</span>前提供。 謝謝！</div></div><div class="msg"><span class="av" style="background:#7a4bb0" aria-hidden="true">王</span><div class="who"><b>王經理</b><small>寄給 你</small></div><pre id="m6b">你好，
+
+時程沒有問題。產品規格今天先寄給你，銷售數字我們內部還在整理，下週再補上。
+
+王經理</pre><div class="act"><button type="button" data-copy="m6b">複製內文</button></div></div></section>
+<section class="mail"><header><span class="no">第 4 封，共 6 封</span><span class="route"><span class="box second">第二個信箱</span> → <span class="box mine">你的信箱</span></span><span class="code">B1</span></header><div class="how"><p>阿哲是晴光會員 App 改版的專案經理（PM）。</p></div><div class="subject"><h4 id="m7s">晴光會員 App 改版｜期中報告請確認</h4><button type="button" data-copy="m7s">複製主旨</button></div><div class="msg"><span class="av" style="background:#a03a5e" aria-hidden="true">阿</span><div class="who"><b>阿哲</b><small>寄給 你</small></div><pre id="m7b">附上期中報告，目前進度大約 45%。
+報告裡列了三個風險，想請你先看過，週會上一起討論。
+
+阿哲</pre><div class="file">📎 <a href="../example/晴光會員App改版/期中報告_0815.pdf">下載期中報告_0815.pdf</a>，再夾進信裡</div><div class="act"><button type="button" data-copy="m7b">複製內文</button></div></div></section>
+<section class="mail"><header><span class="no">第 5 封，共 6 封</span><span class="route"><span class="box second">第二個信箱</span> → <span class="box mine">你的信箱</span></span><span class="code">A3</span></header><div class="how"><p>開一封新信寄出。寄過 A1、A2 的話，也不要接在後面回覆。</p></div><div class="subject"><h4 id="m8s">提案簡報能否提前一週</h4><button type="button" data-copy="m8s">複製主旨</button></div><div class="msg"><span class="av" style="background:#7a4bb0" aria-hidden="true">王</span><div class="who"><b>王經理</b><small>寄給 你</small></div><pre id="m8b">你好，
+
+老闆希望在 <span class="d" data-d="主管會議日">[主管會議日]</span>的主管會議先看到提案，想請你把提案簡報提前一週交，可以嗎？
+再麻煩你回覆，謝謝。
+
+王經理</pre><div class="act"><button type="button" data-copy="m8b">複製內文</button></div></div></section>
+<section class="mail"><header><span class="no">第 6 封，共 6 封</span><span class="route"><span class="box second">第二個信箱</span> → <span class="box mine">你的信箱</span></span><span class="code">B2</span></header><div class="how"><p>Vivian 是晴光的營運協理，跟情境四的行銷總監 Vivian 是不同人。</p></div><div class="subject"><h4 id="m9s">第 17 次週會時間調整</h4><button type="button" data-copy="m9s">複製主旨</button></div><div class="msg"><span class="av" style="background:#2f7a4f" aria-hidden="true">V</span><div class="who"><b>Vivian</b><small>寄給 你</small></div><pre id="m9b">第 17 次週會改到 <span class="d" data-d="練習日隔天">[練習日隔天]</span>下午 2 點，地點是會議室 B。
+行事曆已經更新，再麻煩留意。
+
+Vivian</pre><div class="act"><button type="button" data-copy="m9b">複製內文</button></div></div></section>
+<h3>第三步：在行事曆建四個行程</h3>
+<p>打開<strong>你自己的 Google 行事曆</strong>，照表建立，不要邀請任何人。日期已經過了也可以補建。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>時間</th>
+<th>標題</th>
+<th>地點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="d" data-d="本週一">[本週一]</span></td>
+<td>10:00–11:00</td>
+<td>晴光會員 App 改版 進度同步</td>
+<td>不用填</td>
+</tr>
+<tr>
+<td><span class="d" data-d="本週二">[本週二]</span></td>
+<td>14:00–15:00</td>
+<td>光速數位 報價討論</td>
+<td>不用填</td>
+</tr>
+<tr>
+<td><span class="d" data-d="練習日">[練習日]</span></td>
+<td>15:00–16:00</td>
+<td>提案簡報 內部討論</td>
+<td>不用填</td>
+</tr>
+<tr>
+<td><span class="d" data-d="練習日隔天">[練習日隔天]</span></td>
+<td>14:00–15:00</td>
+<td>第 17 次週會</td>
+<td>會議室 B</td>
+</tr>
+</tbody>
+</table></div>
+<h3>第四步：檢查有沒有放好</h3>
+<div class="inbox"><p>你的收件匣</p><ul><li><span class="av" style="background:#2f7a4f" aria-hidden="true">V</span><b>Vivian</b><span>第 17 次週會時間調整<i> － 第 17 次週會改到 <span class="d" data-d="練習日隔天">[練習日隔天]</span>下午 2 點，地點是會議室 B。 行事曆已經更新，再麻煩留意。 Vivian</i></span><span class="code">B2</span></li><li><span class="av" style="background:#7a4bb0" aria-hidden="true">王</span><b>王經理</b><span>提案簡報能否提前一週<i> － 你好， 老闆希望在 <span class="d" data-d="主管會議日">[主管會議日]</span>的主管會議先看到提案，想請你把提案簡報提前一週交，可以嗎？ 再麻煩你回覆，謝謝。 王經理</i></span><span class="code">A3</span></li><li><span class="av" style="background:#a03a5e" aria-hidden="true">阿</span><b>阿哲</b><span>晴光會員 App 改版｜期中報告請確認<i> － 附上期中報告，目前進度大約 45%。 報告裡列了三個風險，想請你先看過，週會上一起討論。 阿哲</i></span><span class="code">B1</span></li><li><span class="av" style="background:#7a4bb0" aria-hidden="true">王</span><b>王經理</b><span>提案簡報交付時間確認<i> － 你好， 時程沒有問題。產品規格今天先寄給你，銷售數字我們內部還在整理，下週再補上。 王經理</i></span><span class="code">A2</span></li><li><span class="av" style="background:#2f7a4f" aria-hidden="true">V</span><b>Kirby、Vivian<small>2</small></b><span>雙 11 新品活動｜上線滿月成效初步整理<i> － 這發現很重要，謝謝你們主動挖出來。 就約 <span class="d" data-d="下週三">[下週三]</span>15:30，會議室 B。 Vivian</i></span><span class="code">D1、D2</span></li></ul><p>你的寄件備份</p><ul><li><span class="av" style="background:#0f7285" aria-hidden="true">小</span><b>寄給 小敏</b><span>門市數位看板比價進度<i> － 小敏， 明亮照明的報價是 148,000（未稅），超過預算 120,000。 再麻煩你找第二家比價，下週三前給我結果。</i></span><span class="code">C3</span></li><li><span class="av" style="background:#8a5a00" aria-hidden="true">光</span><b>寄給 光速數位</b><span>App 開發報價討論紀錄<i> － 光速數位 專案業務部 您好， 謝謝今天的會議。 貴公司的修訂報價是 920,000（未稅），超過我們原本的預算 850,000，需要內部核准，預計下週回覆。</i></span><span class="code">C2</span></li><li><span class="av" style="background:#55606e" aria-hidden="true">J</span><b>寄給 Joy</b><span>會員首頁設計稿回饋<i> － Joy 你好， 設計稿看完了，有兩點回饋： 1. 會員等級的顏色對比再拉高一點 2. 首頁的點數區塊往上移 其他沒有問題，可以進下一版。</i></span><span class="code">C1</span></li><li><span class="av" style="background:#7a4bb0" aria-hidden="true">王</span><b>寄給 王經理</b><span>提案簡報交付時間確認<i> － 王經理您好， 跟您確認提案簡報的時程：完整的簡報會在月底（<span class="d" data-d="交件日">[交件日]</span>）交付。 簡報需要貴公司的產品資料，包含產品規格與最近一季的銷售數字，再麻煩您在 <span class="d" data-d="資料期限">[資料期限]</span>前提供。 謝謝！</i></span><span class="code">A1</span></li></ul></div>
+<p class="hint">寄完之後，跟你的信箱對一下。寄件人那一欄，你看到的會是第二個信箱的名稱，主旨對得上就好。</p>
+
+<p>行事曆上有四個行程，都沒有邀請任何人。都對得上就準備好了。練習時先知道這幾件事：</p>
+<ul>
+<li><strong>情境一</strong>：廣告信、電子報用你信箱裡本來就有的，不用另外寄</li>
+<li><strong>情境二</strong>：週報可能會多列一項 A1〈提案簡報交付時間確認〉，因為它也是這週寄出的信，不算列錯</li>
+<li><strong>情境四</strong>：Claude 列出的時間要是 <span class="d" data-d="下週三">[下週三]</span>下午 3:30。建立之前，請它把與會者只留你自己。練習完把這個行程刪掉，之後的週報才不會多出一場會議</li>
+</ul></section><section class="view" data-view="2-1"><h2>2-1 驗證最新三封信</h2><p>寄三封信到你的信箱，再回講義請 Claude 列出最新的三封，看它答得對不對。</p>
+<div class="day" data-ok="" data-why=""><label>哪一天要練習？<input type="date"></label><p>選好之後，下面信件與行程的日期會自動換好。</p><p class="warn"></p></div>
+
+<h3>第一步：從第二個信箱寄三封</h3>
+<p><span class="d" data-d="前一天">[前一天]</span>打開<strong>第二個信箱</strong>，收件人都填你的信箱，照順序寄。</p>
+<section class="mail"><header><span class="no">第 1 封，共 3 封</span><span class="route"><span class="box second">第二個信箱</span> → <span class="box mine">你的信箱</span></span><span class="code">B1</span></header><div class="how"><p>阿哲是晴光會員 App 改版的專案經理（PM）。</p></div><div class="subject"><h4 id="m10s">晴光會員 App 改版｜期中報告請確認</h4><button type="button" data-copy="m10s">複製主旨</button></div><div class="msg"><span class="av" style="background:#a03a5e" aria-hidden="true">阿</span><div class="who"><b>阿哲</b><small>寄給 你</small></div><pre id="m10b">附上期中報告，目前進度大約 45%。
+報告裡列了三個風險，想請你先看過，週會上一起討論。
+
+阿哲</pre><div class="file">📎 <a href="../example/晴光會員App改版/期中報告_0815.pdf">下載期中報告_0815.pdf</a>，再夾進信裡</div><div class="act"><button type="button" data-copy="m10b">複製內文</button></div></div></section>
+<section class="mail"><header><span class="no">第 2 封，共 3 封</span><span class="route"><span class="box second">第二個信箱</span> → <span class="box mine">你的信箱</span></span><span class="code">A3</span></header><div class="how"><p>開一封新信寄出。寄過 A1、A2 的話，也不要接在後面回覆。</p></div><div class="subject"><h4 id="m11s">提案簡報能否提前一週</h4><button type="button" data-copy="m11s">複製主旨</button></div><div class="msg"><span class="av" style="background:#7a4bb0" aria-hidden="true">王</span><div class="who"><b>王經理</b><small>寄給 你</small></div><pre id="m11b">你好，
+
+老闆希望在 <span class="d" data-d="主管會議日">[主管會議日]</span>的主管會議先看到提案，想請你把提案簡報提前一週交，可以嗎？
+再麻煩你回覆，謝謝。
+
+王經理</pre><div class="act"><button type="button" data-copy="m11b">複製內文</button></div></div></section>
+<section class="mail"><header><span class="no">第 3 封，共 3 封</span><span class="route"><span class="box second">第二個信箱</span> → <span class="box mine">你的信箱</span></span><span class="code">B2</span></header><div class="how"><p>Vivian 是晴光的營運協理，跟情境四的行銷總監 Vivian 是不同人。</p></div><div class="subject"><h4 id="m12s">第 17 次週會時間調整</h4><button type="button" data-copy="m12s">複製主旨</button></div><div class="msg"><span class="av" style="background:#2f7a4f" aria-hidden="true">V</span><div class="who"><b>Vivian</b><small>寄給 你</small></div><pre id="m12b">第 17 次週會改到 <span class="d" data-d="練習日隔天">[練習日隔天]</span>下午 2 點，地點是會議室 B。
+行事曆已經更新，再麻煩留意。
+
+Vivian</pre><div class="act"><button type="button" data-copy="m12b">複製內文</button></div></div></section>
+<h3>第二步：檢查有沒有放好</h3>
+<div class="inbox"><p>你的收件匣</p><ul><li><span class="av" style="background:#2f7a4f" aria-hidden="true">V</span><b>Vivian</b><span>第 17 次週會時間調整<i> － 第 17 次週會改到 <span class="d" data-d="練習日隔天">[練習日隔天]</span>下午 2 點，地點是會議室 B。 行事曆已經更新，再麻煩留意。 Vivian</i></span><span class="code">B2</span></li><li><span class="av" style="background:#7a4bb0" aria-hidden="true">王</span><b>王經理</b><span>提案簡報能否提前一週<i> － 你好， 老闆希望在 <span class="d" data-d="主管會議日">[主管會議日]</span>的主管會議先看到提案，想請你把提案簡報提前一週交，可以嗎？ 再麻煩你回覆，謝謝。 王經理</i></span><span class="code">A3</span></li><li><span class="av" style="background:#a03a5e" aria-hidden="true">阿</span><b>阿哲</b><span>晴光會員 App 改版｜期中報告請確認<i> － 附上期中報告，目前進度大約 45%。 報告裡列了三個風險，想請你先看過，週會上一起討論。 阿哲</i></span><span class="code">B1</span></li></ul></div>
+<p class="hint">寄完之後，跟你的信箱對一下。寄件人那一欄，你看到的會是第二個信箱的名稱，主旨對得上就好。</p>
+
+<p>練習前又收到別的信沒有關係，Claude 列出來的跟收件匣當下最上面三封一致就對了</p></section><section class="view" data-view="2-2-1"><h2>情境一：整理每日任務</h2><p>昨天信箱裡多了三封信：阿哲請你看期中報告，王經理想提前一週拿到提案簡報，週會也改了時間。放好之後，回講義請 Claude 分類信件，再排出今天的任務清單。</p>
+<div class="day" data-ok="一二三四" data-why="其他天的話，當天或隔天的會議會落在週末。"><label>哪一天要練習？<input type="date"></label><p>選好之後，下面信件與行程的日期會自動換好。</p><p class="warn"></p></div>
+
+<h3>第一步：從第二個信箱寄三封</h3>
+<p><span class="d" data-d="前一天">[前一天]</span>打開<strong>第二個信箱</strong>，收件人都填你的信箱，照順序寄。</p>
+<section class="mail"><header><span class="no">第 1 封，共 3 封</span><span class="route"><span class="box second">第二個信箱</span> → <span class="box mine">你的信箱</span></span><span class="code">B1</span></header><div class="how"><p>阿哲是晴光會員 App 改版的專案經理（PM）。</p></div><div class="subject"><h4 id="m13s">晴光會員 App 改版｜期中報告請確認</h4><button type="button" data-copy="m13s">複製主旨</button></div><div class="msg"><span class="av" style="background:#a03a5e" aria-hidden="true">阿</span><div class="who"><b>阿哲</b><small>寄給 你</small></div><pre id="m13b">附上期中報告，目前進度大約 45%。
+報告裡列了三個風險，想請你先看過，週會上一起討論。
+
+阿哲</pre><div class="file">📎 <a href="../example/晴光會員App改版/期中報告_0815.pdf">下載期中報告_0815.pdf</a>，再夾進信裡</div><div class="act"><button type="button" data-copy="m13b">複製內文</button></div></div></section>
+<section class="mail"><header><span class="no">第 2 封，共 3 封</span><span class="route"><span class="box second">第二個信箱</span> → <span class="box mine">你的信箱</span></span><span class="code">A3</span></header><div class="how"><p>開一封新信寄出。寄過 A1、A2 的話，也不要接在後面回覆。</p></div><div class="subject"><h4 id="m14s">提案簡報能否提前一週</h4><button type="button" data-copy="m14s">複製主旨</button></div><div class="msg"><span class="av" style="background:#7a4bb0" aria-hidden="true">王</span><div class="who"><b>王經理</b><small>寄給 你</small></div><pre id="m14b">你好，
+
+老闆希望在 <span class="d" data-d="主管會議日">[主管會議日]</span>的主管會議先看到提案，想請你把提案簡報提前一週交，可以嗎？
+再麻煩你回覆，謝謝。
+
+王經理</pre><div class="act"><button type="button" data-copy="m14b">複製內文</button></div></div></section>
+<section class="mail"><header><span class="no">第 3 封，共 3 封</span><span class="route"><span class="box second">第二個信箱</span> → <span class="box mine">你的信箱</span></span><span class="code">B2</span></header><div class="how"><p>Vivian 是晴光的營運協理，跟情境四的行銷總監 Vivian 是不同人。</p></div><div class="subject"><h4 id="m15s">第 17 次週會時間調整</h4><button type="button" data-copy="m15s">複製主旨</button></div><div class="msg"><span class="av" style="background:#2f7a4f" aria-hidden="true">V</span><div class="who"><b>Vivian</b><small>寄給 你</small></div><pre id="m15b">第 17 次週會改到 <span class="d" data-d="練習日隔天">[練習日隔天]</span>下午 2 點，地點是會議室 B。
+行事曆已經更新，再麻煩留意。
+
+Vivian</pre><div class="act"><button type="button" data-copy="m15b">複製內文</button></div></div></section>
+<h3>第二步：在行事曆建兩個行程</h3>
+<p>打開<strong>你自己的 Google 行事曆</strong>，照表建立，不要邀請任何人。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>時間</th>
+<th>標題</th>
+<th>地點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="d" data-d="練習日">[練習日]</span></td>
+<td>15:00–16:00</td>
+<td>提案簡報 內部討論</td>
+<td>不用填</td>
+</tr>
+<tr>
+<td><span class="d" data-d="練習日隔天">[練習日隔天]</span></td>
+<td>14:00–15:00</td>
+<td>第 17 次週會</td>
+<td>會議室 B</td>
+</tr>
+</tbody>
+</table></div>
+<h3>第三步：檢查有沒有放好</h3>
+<div class="inbox"><p>你的收件匣</p><ul><li><span class="av" style="background:#2f7a4f" aria-hidden="true">V</span><b>Vivian</b><span>第 17 次週會時間調整<i> － 第 17 次週會改到 <span class="d" data-d="練習日隔天">[練習日隔天]</span>下午 2 點，地點是會議室 B。 行事曆已經更新，再麻煩留意。 Vivian</i></span><span class="code">B2</span></li><li><span class="av" style="background:#7a4bb0" aria-hidden="true">王</span><b>王經理</b><span>提案簡報能否提前一週<i> － 你好， 老闆希望在 <span class="d" data-d="主管會議日">[主管會議日]</span>的主管會議先看到提案，想請你把提案簡報提前一週交，可以嗎？ 再麻煩你回覆，謝謝。 王經理</i></span><span class="code">A3</span></li><li><span class="av" style="background:#a03a5e" aria-hidden="true">阿</span><b>阿哲</b><span>晴光會員 App 改版｜期中報告請確認<i> － 附上期中報告，目前進度大約 45%。 報告裡列了三個風險，想請你先看過，週會上一起討論。 阿哲</i></span><span class="code">B1</span></li></ul></div>
+<p class="hint">寄完之後，跟你的信箱對一下。寄件人那一欄，你看到的會是第二個信箱的名稱，主旨對得上就好。</p>
+
+<ul>
+<li>行事曆上有兩個行程，都沒有邀請任何人</li>
+<li>廣告信、電子報用你信箱裡本來就有的，不用另外寄</li>
+</ul></section><section class="view" data-view="2-2-2"><h2>情境二：彙整週報</h2><p>這週你回了設計稿，跟外包廠商談了報價，請小敏再找一家比價，還開了兩場會。放好之後，回講義請 Claude 從信件與行程整理出週報。</p>
+<div class="day" data-ok="三四五" data-why="其他天的話，週報會沒有足夠的資料。"><label>哪一天要練習？<input type="date"></label><p>選好之後，下面信件與行程的日期會自動換好。</p><p class="warn"></p></div>
+
+<h3>第一步：從你的信箱寄三封</h3>
+<p><span class="d" data-d="前一天">[前一天]</span>打開<strong>你的信箱</strong>，三封的收件人都填第二個信箱。</p>
+<section class="mail"><header><span class="no">第 1 封，共 3 封</span><span class="route"><span class="box mine">你的信箱</span> → <span class="box second">第二個信箱</span></span><span class="code">C1</span></header><div class="how"><p>你寫給 Joy，晴光會員 App 改版的 UI/UX 設計。</p></div><div class="subject"><h4 id="m16s">會員首頁設計稿回饋</h4><button type="button" data-copy="m16s">複製主旨</button></div><div class="msg"><span class="av" style="background:#ac5123" aria-hidden="true">你</span><div class="who"><b>你</b><small>寄給 Joy</small></div><pre id="m16b">Joy 你好，
+
+設計稿看完了，有兩點回饋：
+1. 會員等級的顏色對比再拉高一點
+2. 首頁的點數區塊往上移
+
+其他沒有問題，可以進下一版。</pre><div class="act"><button type="button" data-copy="m16b">複製內文</button></div></div></section>
+<section class="mail"><header><span class="no">第 2 封，共 3 封</span><span class="route"><span class="box mine">你的信箱</span> → <span class="box second">第二個信箱</span></span><span class="code">C2</span></header><div class="how"><p>你寫給光速數位，承接 App 開發的外包廠商。</p></div><div class="subject"><h4 id="m17s">App 開發報價討論紀錄</h4><button type="button" data-copy="m17s">複製主旨</button></div><div class="msg"><span class="av" style="background:#ac5123" aria-hidden="true">你</span><div class="who"><b>你</b><small>寄給 光速數位</small></div><pre id="m17b">光速數位 專案業務部 您好，
+
+謝謝今天的會議。
+貴公司的修訂報價是 920,000（未稅），超過我們原本的預算 850,000，需要內部核准，預計下週回覆。</pre><div class="act"><button type="button" data-copy="m17b">複製內文</button></div></div></section>
+<section class="mail"><header><span class="no">第 3 封，共 3 封</span><span class="route"><span class="box mine">你的信箱</span> → <span class="box second">第二個信箱</span></span><span class="code">C3</span></header><div class="how"><p>你寫給小敏，晴光的行銷，負責門市數位看板的比價。</p></div><div class="subject"><h4 id="m18s">門市數位看板比價進度</h4><button type="button" data-copy="m18s">複製主旨</button></div><div class="msg"><span class="av" style="background:#ac5123" aria-hidden="true">你</span><div class="who"><b>你</b><small>寄給 小敏</small></div><pre id="m18b">小敏，
+
+明亮照明的報價是 148,000（未稅），超過預算 120,000。
+再麻煩你找第二家比價，下週三前給我結果。</pre><div class="act"><button type="button" data-copy="m18b">複製內文</button></div></div></section>
+<h3>第二步：在行事曆建兩個行程</h3>
+<p>打開<strong>你自己的 Google 行事曆</strong>，照表建立，不要邀請任何人。日期已經過了也可以補建。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>時間</th>
+<th>標題</th>
+<th>地點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="d" data-d="本週一">[本週一]</span></td>
+<td>10:00–11:00</td>
+<td>晴光會員 App 改版 進度同步</td>
+<td>不用填</td>
+</tr>
+<tr>
+<td><span class="d" data-d="本週二">[本週二]</span></td>
+<td>14:00–15:00</td>
+<td>光速數位 報價討論</td>
+<td>不用填</td>
+</tr>
+</tbody>
+</table></div>
+<h3>第三步：檢查有沒有放好</h3>
+<div class="inbox"><p>你的寄件備份</p><ul><li><span class="av" style="background:#0f7285" aria-hidden="true">小</span><b>寄給 小敏</b><span>門市數位看板比價進度<i> － 小敏， 明亮照明的報價是 148,000（未稅），超過預算 120,000。 再麻煩你找第二家比價，下週三前給我結果。</i></span><span class="code">C3</span></li><li><span class="av" style="background:#8a5a00" aria-hidden="true">光</span><b>寄給 光速數位</b><span>App 開發報價討論紀錄<i> － 光速數位 專案業務部 您好， 謝謝今天的會議。 貴公司的修訂報價是 920,000（未稅），超過我們原本的預算 850,000，需要內部核准，預計下週回覆。</i></span><span class="code">C2</span></li><li><span class="av" style="background:#55606e" aria-hidden="true">J</span><b>寄給 Joy</b><span>會員首頁設計稿回饋<i> － Joy 你好， 設計稿看完了，有兩點回饋： 1. 會員等級的顏色對比再拉高一點 2. 首頁的點數區塊往上移 其他沒有問題，可以進下一版。</i></span><span class="code">C1</span></li></ul></div>
+<p class="hint">寄完之後，跟你的信箱對一下。寄件人那一欄，你看到的會是第二個信箱的名稱，主旨對得上就好。</p>
+
+<p>行事曆上有兩個行程，都沒有邀請任何人。</p></section><section class="view" data-view="2-2-3"><h2>情境三：擬回信</h2><p>你跟王經理說好月底交提案簡報，他也答應了，結果又來信問能不能提前一週。放好之後，回講義請 Claude 彙整往來的過程，再擬一封回信。</p>
+<div class="day" data-ok="" data-why=""><label>哪一天要練習？<input type="date"></label><p>選好之後，下面信件與行程的日期會自動換好。</p><p class="warn"></p></div>
+
+<h3>第一步：從你的信箱寄一封</h3>
+<p><span class="d" data-d="前一天">[前一天]</span>打開<strong>你的信箱</strong>，收件人填第二個信箱。</p>
+<section class="mail"><header><span class="route"><span class="box mine">你的信箱</span> → <span class="box second">第二個信箱</span></span><span class="code">A1</span></header><div class="how"><p>你寫給王經理。他是客戶嵐禾食品的行銷部經理，你正在準備給他的提案簡報。</p></div><div class="subject"><h4 id="m19s">提案簡報交付時間確認</h4><button type="button" data-copy="m19s">複製主旨</button></div><div class="msg"><span class="av" style="background:#ac5123" aria-hidden="true">你</span><div class="who"><b>你</b><small>寄給 王經理</small></div><pre id="m19b">王經理您好，
+
+跟您確認提案簡報的時程：完整的簡報會在月底（<span class="d" data-d="交件日">[交件日]</span>）交付。
+簡報需要貴公司的產品資料，包含產品規格與最近一季的銷售數字，再麻煩您在 <span class="d" data-d="資料期限">[資料期限]</span>前提供。
+
+謝謝！</pre><div class="act"><button type="button" data-copy="m19b">複製內文</button></div></div></section>
+<h3>第二步：換到第二個信箱，寄兩封</h3>
+<p>打開<strong>第二個信箱</strong>，收件人都填你的信箱，照順序寄。</p>
+<section class="mail"><header><span class="no">第 1 封，共 2 封</span><span class="route"><span class="box second">第二個信箱</span> → <span class="box mine">你的信箱</span></span><span class="code">A2</span></header><div class="how"><p>到收件匣打開你剛才寄來的 A1〈提案簡報交付時間確認〉，按「回覆」。</p></div><div class="subject"><h4 id="m20s">提案簡報交付時間確認</h4><span class="auto">主旨會自動帶入</span></div><div class="msg old"><span class="av" style="background:#ac5123" aria-hidden="true">你</span><div class="who"><b>你</b>王經理您好， 跟您確認提案簡報的時程：完整的簡報會在月底（<span class="d" data-d="交件日">[交件日]</span>）交付。 簡報需要貴公司的產品資料，包含產品規格與最近一季的銷售數字，再麻煩您在 <span class="d" data-d="資料期限">[資料期限]</span>前提供。 謝謝！</div></div><div class="msg"><span class="av" style="background:#7a4bb0" aria-hidden="true">王</span><div class="who"><b>王經理</b><small>寄給 你</small></div><pre id="m20b">你好，
+
+時程沒有問題。產品規格今天先寄給你，銷售數字我們內部還在整理，下週再補上。
+
+王經理</pre><div class="act"><button type="button" data-copy="m20b">複製內文</button></div></div></section>
+<section class="mail"><header><span class="no">第 2 封，共 2 封</span><span class="route"><span class="box second">第二個信箱</span> → <span class="box mine">你的信箱</span></span><span class="code">A3</span></header><div class="how"><p>開一封新信寄出。寄過 A1、A2 的話，也不要接在後面回覆。</p></div><div class="subject"><h4 id="m21s">提案簡報能否提前一週</h4><button type="button" data-copy="m21s">複製主旨</button></div><div class="msg"><span class="av" style="background:#7a4bb0" aria-hidden="true">王</span><div class="who"><b>王經理</b><small>寄給 你</small></div><pre id="m21b">你好，
+
+老闆希望在 <span class="d" data-d="主管會議日">[主管會議日]</span>的主管會議先看到提案，想請你把提案簡報提前一週交，可以嗎？
+再麻煩你回覆，謝謝。
+
+王經理</pre><div class="act"><button type="button" data-copy="m21b">複製內文</button></div></div></section>
+<h3>第三步：檢查有沒有放好</h3>
+<div class="inbox"><p>你的收件匣</p><ul><li><span class="av" style="background:#7a4bb0" aria-hidden="true">王</span><b>王經理</b><span>提案簡報能否提前一週<i> － 你好， 老闆希望在 <span class="d" data-d="主管會議日">[主管會議日]</span>的主管會議先看到提案，想請你把提案簡報提前一週交，可以嗎？ 再麻煩你回覆，謝謝。 王經理</i></span><span class="code">A3</span></li><li><span class="av" style="background:#7a4bb0" aria-hidden="true">王</span><b>王經理</b><span>提案簡報交付時間確認<i> － 你好， 時程沒有問題。產品規格今天先寄給你，銷售數字我們內部還在整理，下週再補上。 王經理</i></span><span class="code">A2</span></li></ul><p>你的寄件備份</p><ul><li><span class="av" style="background:#7a4bb0" aria-hidden="true">王</span><b>寄給 王經理</b><span>提案簡報交付時間確認<i> － 王經理您好， 跟您確認提案簡報的時程：完整的簡報會在月底（<span class="d" data-d="交件日">[交件日]</span>）交付。 簡報需要貴公司的產品資料，包含產品規格與最近一季的銷售數字，再麻煩您在 <span class="d" data-d="資料期限">[資料期限]</span>前提供。 謝謝！</i></span><span class="code">A1</span></li></ul></div>
+<p class="hint">寄完之後，跟你的信箱對一下。寄件人那一欄，你看到的會是第二個信箱的名稱，主旨對得上就好。</p>
+
+<p>練習時，講義提示詞的中括號換成「提案簡報」。</p></section><section class="view" data-view="2-2-4"><h2>情境四：會議排進行事曆</h2><p>Kirby 想約時間討論雙 11 的活動預算，Vivian 選好了時段。放好之後，回講義請 Claude 找出定案的時間，排進行事曆。</p>
+<div class="day" data-ok="" data-why=""><label>哪一天要練習？<input type="date"></label><p>選好之後，下面信件與行程的日期會自動換好。</p><p class="warn"></p></div>
+
+<h3>第一步：從第二個信箱寄兩封</h3>
+<p><span class="d" data-d="前一天">[前一天]</span>打開<strong>第二個信箱</strong>，收件人都填你的信箱，照順序寄。</p>
+<section class="mail"><header><span class="no">第 1 封，共 2 封</span><span class="route"><span class="box second">第二個信箱</span> → <span class="box mine">你的信箱</span></span><span class="code">D1</span></header><div class="how"><p>雙 11 活動的成效討論，跟其他信談的案子無關。</p></div><div class="subject"><h4 id="m22s">雙 11 新品活動｜上線滿月成效初步整理</h4><button type="button" data-copy="m22s">複製主旨</button></div><div class="msg"><span class="av" style="background:#2f5fb3" aria-hidden="true">K</span><div class="who"><b>Kirby</b><small>寄給 你</small></div><pre id="m22b">檢視雙 11 活動後，發現過去多數預算放在大型 KOL，但數據顯示真正帶來轉換的是微網紅與再行銷受眾。
+可能要調整明年 Q1 的預算配置，牽涉 KOL 續約跟 KPI 設定，想請 Vivian 拍板。
+
+我會準備一頁決策摘要（現況／問題／兩個方案／各自風險），約 30 分鐘做決策即可。
+方便的時段麻煩勾一個：
+・<span class="d" data-d="下週二">[下週二]</span>10:00-10:30
+・<span class="d" data-d="下週三">[下週三]</span>15:30-16:00
+
+Kirby</pre><div class="act"><button type="button" data-copy="m22b">複製內文</button></div></div></section>
+<section class="mail"><header><span class="no">第 2 封，共 2 封</span><span class="route"><span class="box second">第二個信箱</span> → <span class="box mine">你的信箱</span></span><span class="code">D2</span></header><div class="how"><p>到「寄件備份」打開剛寄出的 D1，按「回覆」。寄出前確認收件人是你的信箱。</p></div><div class="subject"><h4 id="m23s">雙 11 新品活動｜上線滿月成效初步整理</h4><span class="auto">主旨會自動帶入</span></div><div class="msg old"><span class="av" style="background:#2f5fb3" aria-hidden="true">K</span><div class="who"><b>Kirby</b>檢視雙 11 活動後，發現過去多數預算放在大型 KOL，但數據顯示真正帶來轉換的是微網紅與再行銷受眾。 可能要調整明年 Q1 的預算配置，牽涉 KOL 續約跟 KPI 設定，想請 Vivian 拍板。 我會準備一頁決策摘要（現況／問題／兩個方案／各自風險），約 30 分鐘做決策即可。 方便的時段麻煩勾一個： ・<span class="d" data-d="下週二">[下週二]</span>10:00-10:30 ・<span class="d" data-d="下週三">[下週三]</span>15:30-16:00 Kirby</div></div><div class="msg"><span class="av" style="background:#2f7a4f" aria-hidden="true">V</span><div class="who"><b>Vivian</b><small>寄給 你</small></div><pre id="m23b">這發現很重要，謝謝你們主動挖出來。
+就約 <span class="d" data-d="下週三">[下週三]</span>15:30，會議室 B。
+
+Vivian</pre><div class="act"><button type="button" data-copy="m23b">複製內文</button></div></div></section>
+<h3>第二步：檢查有沒有放好</h3>
+<div class="inbox"><p>你的收件匣</p><ul><li><span class="av" style="background:#2f7a4f" aria-hidden="true">V</span><b>Kirby、Vivian<small>2</small></b><span>雙 11 新品活動｜上線滿月成效初步整理<i> － 這發現很重要，謝謝你們主動挖出來。 就約 <span class="d" data-d="下週三">[下週三]</span>15:30，會議室 B。 Vivian</i></span><span class="code">D1、D2</span></li></ul></div>
+<p class="hint">寄完之後，跟你的信箱對一下。寄件人那一欄，你看到的會是第二個信箱的名稱，主旨對得上就好。</p>
+
+<ul>
+<li>練習時，Claude 列出的時間要是 <span class="d" data-d="下週三">[下週三]</span>下午 3:30。建立之前，請它把與會者只留你自己</li>
+<li>練習完把這個行程刪掉，之後的週報才不會多出一場會議</li>
+</ul></section><section class="view" data-view="4-1"><h2>做 4-1、4-2 前</h2><p>4-1、4-2 的週報讀的是「這一週」寄出的信與會議。跟 2-2 在同一週做的話，只要寄第一步的 F1。隔週才做的話，兩步都要做。</p>
+<div class="day" data-ok="三四五" data-why="其他天的話，週報會沒有足夠的資料。"><label>哪一天要練習？<input type="date"></label><p>選好之後，下面信件與行程的日期會自動換好。</p><p class="warn"></p></div>
+
+<h3>第一步：從你的信箱寄初晞的信</h3>
+<p>做 4-1 那一週，練習之前寄。</p>
+<section class="mail"><header><span class="route"><span class="box mine">你的信箱</span> → <span class="box second">第二個信箱</span></span><span class="code">F1</span></header><div class="how"><p>4-1 會在 3-2 建好的「初晞｜保養｜品牌經營」專案裡寫一次週報，其他信談的都是晴光的案子，所以另外寄一封初晞的信。</p></div><div class="subject"><h4 id="m24s">初晞 保濕露貼文定稿</h4><button type="button" data-copy="m24s">複製主旨</button></div><div class="msg"><span class="av" style="background:#ac5123" aria-hidden="true">你</span><div class="who"><b>你</b><small>寄給 雅婷</small></div><pre id="m24b">雅婷，
+
+保濕露的粉專貼文已經定稿，可以排進發文時程。
+週年慶的折扣還在等主管核准，核准之前，貼文先不要寫折數。</pre><div class="act"><button type="button" data-copy="m24b">複製內文</button></div></div></section>
+<h3>第二步：隔週才做的話，再寄三封、建兩個行程</h3>
+<p>三封都從<strong>你的信箱</strong>寄出，收件人填第二個信箱。</p>
+<section class="mail"><header><span class="no">第 1 封，共 3 封</span><span class="route"><span class="box mine">你的信箱</span> → <span class="box second">第二個信箱</span></span><span class="code">C1</span></header><div class="how"><p>你寫給 Joy，晴光會員 App 改版的 UI/UX 設計。</p></div><div class="subject"><h4 id="m25s">會員首頁設計稿回饋</h4><button type="button" data-copy="m25s">複製主旨</button></div><div class="msg"><span class="av" style="background:#ac5123" aria-hidden="true">你</span><div class="who"><b>你</b><small>寄給 Joy</small></div><pre id="m25b">Joy 你好，
+
+設計稿看完了，有兩點回饋：
+1. 會員等級的顏色對比再拉高一點
+2. 首頁的點數區塊往上移
+
+其他沒有問題，可以進下一版。</pre><div class="act"><button type="button" data-copy="m25b">複製內文</button></div></div></section>
+<section class="mail"><header><span class="no">第 2 封，共 3 封</span><span class="route"><span class="box mine">你的信箱</span> → <span class="box second">第二個信箱</span></span><span class="code">C2</span></header><div class="how"><p>你寫給光速數位，承接 App 開發的外包廠商。</p></div><div class="subject"><h4 id="m26s">App 開發報價討論紀錄</h4><button type="button" data-copy="m26s">複製主旨</button></div><div class="msg"><span class="av" style="background:#ac5123" aria-hidden="true">你</span><div class="who"><b>你</b><small>寄給 光速數位</small></div><pre id="m26b">光速數位 專案業務部 您好，
+
+謝謝今天的會議。
+貴公司的修訂報價是 920,000（未稅），超過我們原本的預算 850,000，需要內部核准，預計下週回覆。</pre><div class="act"><button type="button" data-copy="m26b">複製內文</button></div></div></section>
+<section class="mail"><header><span class="no">第 3 封，共 3 封</span><span class="route"><span class="box mine">你的信箱</span> → <span class="box second">第二個信箱</span></span><span class="code">C3</span></header><div class="how"><p>你寫給小敏，晴光的行銷，負責門市數位看板的比價。</p></div><div class="subject"><h4 id="m27s">門市數位看板比價進度</h4><button type="button" data-copy="m27s">複製主旨</button></div><div class="msg"><span class="av" style="background:#ac5123" aria-hidden="true">你</span><div class="who"><b>你</b><small>寄給 小敏</small></div><pre id="m27b">小敏，
+
+明亮照明的報價是 148,000（未稅），超過預算 120,000。
+再麻煩你找第二家比價，下週三前給我結果。</pre><div class="act"><button type="button" data-copy="m27b">複製內文</button></div></div></section>
+<p>打開<strong>你自己的 Google 行事曆</strong>，照表建立，不要邀請任何人。日期已經過了也可以補建。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>時間</th>
+<th>標題</th>
+<th>地點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="d" data-d="本週一">[本週一]</span></td>
+<td>10:00–11:00</td>
+<td>晴光會員 App 改版 進度同步</td>
+<td>不用填</td>
+</tr>
+<tr>
+<td><span class="d" data-d="本週二">[本週二]</span></td>
+<td>14:00–15:00</td>
+<td>光速數位 報價討論</td>
+<td>不用填</td>
+</tr>
+</tbody>
+</table></div></section><section class="view" data-view="notion"><h2>Notion 待辦清單</h2><p>7-2 的早報與 7-3 的週報會讀 Notion 裡一個叫「待辦清單」的資料庫。先下載<a href="待辦清單_Notion匯入.csv" download>待辦清單_Notion匯入.csv</a>，裡面有 8 筆待辦，匯入 Notion 就是這個資料庫。</p>
+<h3>匯入步驟</h3>
+<blockquote>
+<p>⚠ 步驟依目前的 Notion 介面撰寫。介面改版時按鈕名稱可能不同，找意思相同的選項。</p>
+</blockquote>
+<ol>
+<li>打開 2-3 連上 Claude 的那個 Notion 工作空間</li>
+<li>新增一個頁面，在頁面選「匯入」→「CSV」，選擇 <code>待辦清單_Notion匯入.csv</code></li>
+<li>匯入後的頁面名稱預設是檔名，改成「待辦清單」。7-2、7-3 的指令找的是這個名字</li>
+<li>檢查欄位類型：點欄位名稱 →「編輯屬性」→「類型」，把「到期日」「完成日」改成「日期」，「狀態」改成「選取」</li>
+<li>照下一段的表改日期</li>
+</ol>
+<h3>匯入後改日期</h3>
+<p>CSV 裡是 2026 年 8 月的日期，匯入後要改成相對你執行早報或週報那一天的日期，下面的「今天」就是那一天。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>任務</th>
+<th>狀態</th>
+<th>到期日改成</th>
+<th>完成日改成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>追 Joy 降級文案最終版，請 Vivian 選定</td>
+<td>進行中</td>
+<td>昨天</td>
+<td>空白</td>
+</tr>
+<tr>
+<td>光速數位修訂報價超出預算 7 萬，送審核單請 Vivian 核准</td>
+<td>未開始</td>
+<td>今天</td>
+<td>空白</td>
+</tr>
+<tr>
+<td>追小敏的 8 月本月精選清單，交給 Leo</td>
+<td>未開始</td>
+<td>今天</td>
+<td>空白</td>
+</tr>
+<tr>
+<td>明亮照明燈箱超出預算，請小敏再找一家比價</td>
+<td>進行中</td>
+<td>下週三</td>
+<td>空白</td>
+</tr>
+<tr>
+<td>追王經理補最近一季的銷售數字</td>
+<td>未開始</td>
+<td>下週一</td>
+<td>空白</td>
+</tr>
+<tr>
+<td>PRD 更新到 v2</td>
+<td>已完成</td>
+<td>本週一</td>
+<td>本週一</td>
+</tr>
+<tr>
+<td>光速數位報價討論紀錄寄給對方</td>
+<td>已完成</td>
+<td>本週二</td>
+<td>本週二</td>
+</tr>
+<tr>
+<td>通知光速數位第 17 次週會改期</td>
+<td>已完成</td>
+<td>昨天</td>
+<td>昨天</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>今天是週一的話，三筆「已完成」的到期日與完成日都改成今天</li>
+<li>改完之後，早報抓得到 3 筆還沒完成的：今天到期 2 筆、已經過期 1 筆。週報抓得到本週完成 3 筆、進行中 2 筆</li>
+<li>7-2 和 7-3 不在同一天做的話，做之前再照這張表改一次</li>
+</ul></section><section class="view" data-view="7-2"><h2>做 7-2 早報前</h2><p>早報只讀三樣東西：過去 24 小時收到的信、今天的行程、Notion「待辦清單」裡還沒完成、今天到期和已經過期的項目。第二章寄的信早就超過 24 小時，所以手動執行早報之前要重新準備。</p>
+<div class="day" data-ok="" data-why=""><label>哪一天要練習？<input type="date"></label><p>選好之後，下面信件與行程的日期會自動換好。</p><p class="warn"></p></div>
+
+<h3>第一步：從第二個信箱寄兩封</h3>
+<p>執行早報前 24 小時內，寄下面兩封信到你的信箱。王經理那封需要你回覆，會出現在「待回信件」。小敏那封沒有說一定要回，AI 多半會放到「待確認」。</p>
+<section class="mail"><header><span class="no">第 1 封，共 2 封</span><span class="route"><span class="box second">第二個信箱</span> → <span class="box mine">你的信箱</span></span><span class="code">E1</span></header><div class="subject"><h4 id="m28s">提案大綱想先約時間討論</h4><button type="button" data-copy="m28s">複製主旨</button></div><div class="msg"><span class="av" style="background:#7a4bb0" aria-hidden="true">王</span><div class="who"><b>王經理</b><small>寄給 你</small></div><pre id="m28b">你好，
+
+最近一季的銷售數字這兩天會補給你。
+另外想先約 30 分鐘，跟你討論提案大綱的方向，你最近哪一天下午方便？
+再麻煩回覆，謝謝。
+
+王經理</pre><div class="act"><button type="button" data-copy="m28b">複製內文</button></div></div></section>
+<section class="mail"><header><span class="no">第 2 封，共 2 封</span><span class="route"><span class="box second">第二個信箱</span> → <span class="box mine">你的信箱</span></span></header><div class="how"><p>有第三個信箱的話，這封改從那裡寄。沒有的話，用第二個信箱也可以。</p></div><div class="subject"><h4 id="m29s">下週門市素材拍攝的腳本</h4><button type="button" data-copy="m29s">複製主旨</button></div><div class="msg"><span class="av" style="background:#0f7285" aria-hidden="true">小</span><div class="who"><b>小敏</b><small>寄給 你</small></div><pre id="m29b">下週的門市素材拍攝我先排在週二，拍攝腳本放在共用資料夾了。
+你有空的話看一下，沒有特別的想法就照這版拍。
+
+小敏</pre><div class="act"><button type="button" data-copy="m29b">複製內文</button></div></div></section>
+<h3>第二步：在行事曆建一個行程</h3>
+<p>打開<strong>你自己的 Google 行事曆</strong>，照表建立，不要邀請任何人。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>時間</th>
+<th>標題</th>
+<th>地點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="d" data-d="練習日">[練習日]</span></td>
+<td>當天任何一個時段</td>
+<td>晴光會員 App 改版 進度同步</td>
+<td>會議室 B</td>
+</tr>
+</tbody>
+</table></div>
+<h3>第三步：改 Notion 待辦清單的日期</h3>
+<p>照下面「匯入後改日期」的表，以執行早報的那一天當「今天」改日期。還沒匯入的話，先照匯入步驟做。</p>
+<details><summary>Notion 待辦清單</summary><p>7-2 的早報與 7-3 的週報會讀 Notion 裡一個叫「待辦清單」的資料庫。先下載<a href="待辦清單_Notion匯入.csv" download>待辦清單_Notion匯入.csv</a>，裡面有 8 筆待辦，匯入 Notion 就是這個資料庫。</p>
+<h3>匯入步驟</h3>
+<blockquote>
+<p>⚠ 步驟依目前的 Notion 介面撰寫。介面改版時按鈕名稱可能不同，找意思相同的選項。</p>
+</blockquote>
+<ol>
+<li>打開 2-3 連上 Claude 的那個 Notion 工作空間</li>
+<li>新增一個頁面，在頁面選「匯入」→「CSV」，選擇 <code>待辦清單_Notion匯入.csv</code></li>
+<li>匯入後的頁面名稱預設是檔名，改成「待辦清單」。7-2、7-3 的指令找的是這個名字</li>
+<li>檢查欄位類型：點欄位名稱 →「編輯屬性」→「類型」，把「到期日」「完成日」改成「日期」，「狀態」改成「選取」</li>
+<li>照下一段的表改日期</li>
+</ol>
+<h3>匯入後改日期</h3>
+<p>CSV 裡是 2026 年 8 月的日期，匯入後要改成相對你執行早報或週報那一天的日期，下面的「今天」就是那一天。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>任務</th>
+<th>狀態</th>
+<th>到期日改成</th>
+<th>完成日改成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>追 Joy 降級文案最終版，請 Vivian 選定</td>
+<td>進行中</td>
+<td>昨天</td>
+<td>空白</td>
+</tr>
+<tr>
+<td>光速數位修訂報價超出預算 7 萬，送審核單請 Vivian 核准</td>
+<td>未開始</td>
+<td>今天</td>
+<td>空白</td>
+</tr>
+<tr>
+<td>追小敏的 8 月本月精選清單，交給 Leo</td>
+<td>未開始</td>
+<td>今天</td>
+<td>空白</td>
+</tr>
+<tr>
+<td>明亮照明燈箱超出預算，請小敏再找一家比價</td>
+<td>進行中</td>
+<td>下週三</td>
+<td>空白</td>
+</tr>
+<tr>
+<td>追王經理補最近一季的銷售數字</td>
+<td>未開始</td>
+<td>下週一</td>
+<td>空白</td>
+</tr>
+<tr>
+<td>PRD 更新到 v2</td>
+<td>已完成</td>
+<td>本週一</td>
+<td>本週一</td>
+</tr>
+<tr>
+<td>光速數位報價討論紀錄寄給對方</td>
+<td>已完成</td>
+<td>本週二</td>
+<td>本週二</td>
+</tr>
+<tr>
+<td>通知光速數位第 17 次週會改期</td>
+<td>已完成</td>
+<td>昨天</td>
+<td>昨天</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>今天是週一的話，三筆「已完成」的到期日與完成日都改成今天</li>
+<li>改完之後，早報抓得到 3 筆還沒完成的：今天到期 2 筆、已經過期 1 筆。週報抓得到本週完成 3 筆、進行中 2 筆</li>
+<li>7-2 和 7-3 不在同一天做的話，做之前再照這張表改一次</li>
+</ul></details>
+<h3>執行早報時會看到</h3>
+<ul>
+<li>兩封信從同一個信箱寄的話，早報最後可能會多一句提醒，說不同的人用了同一個寄件地址。這是正常的，因為練習的信都從你自己的第二個信箱寄</li>
+<li>信箱裡本來就有的電子報、系統通知不用刪，剛好看看 AI 會不會把它們過濾掉</li>
+</ul>
+<h3>隔天驗收自動執行</h3>
+<p>7-2 要在隔天看排程自己跑出來的那一筆。排程執行時一樣只讀過去 24 小時的信和當天的行程，所以前一天晚上要照同樣的條件再準備一次：</p>
+<ol>
+<li>排程時間前 24 小時內，寄下面這封信到你的信箱。這封信也需要你回覆</li>
+<li>在排程執行的那一天建一筆行程：標題「提案簡報 內部討論」，時間挑當天任何一個時段，不要邀請任何人</li>
+<li>Notion 改一筆：把「追小敏的 8 月本月精選清單，交給 Leo」的到期日改成排程執行的那一天，隔天的早報才有「今天到期」的項目。前一天到期的另一筆不用改，會變成已經過期，一樣會出現在早報</li>
+</ol>
+<section class="mail"><header><span class="route"><span class="box second">第二個信箱</span> → <span class="box mine">你的信箱</span></span><span class="code">E3</span></header><div class="subject"><h4 id="m30s">期中報告的三個風險，週會前想先聽你的意見</h4><button type="button" data-copy="m30s">複製主旨</button></div><div class="msg"><span class="av" style="background:#a03a5e" aria-hidden="true">阿</span><div class="who"><b>阿哲</b><small>寄給 你</small></div><pre id="m30b">期中報告裡列的三個風險，週會前想先聽聽你的看法。
+明天中午前回我就好，我再整理進週會的議程。
+
+阿哲</pre><div class="act"><button type="button" data-copy="m30b">複製內文</button></div></div></section></section><section class="view" data-view="7-3"><h2>做 7-3 週報前</h2><p>週報讀三個來源：本週你寄出的信、本週已經結束的會議、Notion「待辦清單」本週完成與進行中的項目。三樣都要落在做週報的同一週。</p>
+<div class="day" data-ok="三四五" data-why="其他天的話，週報會沒有足夠的資料。"><label>哪一天要練習？<input type="date"></label><p>選好之後，下面信件與行程的日期會自動換好。</p><p class="warn"></p></div>
+
+<h3>第一步：從你的信箱寄三封</h3>
+<p>三封的收件人都填第二個信箱。要在做週報的那一週寄，週一到做週報之前都可以。第二章那一週寄的信不會算進來。</p>
+<section class="mail"><header><span class="no">第 1 封，共 3 封</span><span class="route"><span class="box mine">你的信箱</span> → <span class="box second">第二個信箱</span></span><span class="code">C1</span></header><div class="how"><p>你寫給 Joy，晴光會員 App 改版的 UI/UX 設計。</p></div><div class="subject"><h4 id="m31s">會員首頁設計稿回饋</h4><button type="button" data-copy="m31s">複製主旨</button></div><div class="msg"><span class="av" style="background:#ac5123" aria-hidden="true">你</span><div class="who"><b>你</b><small>寄給 Joy</small></div><pre id="m31b">Joy 你好，
+
+設計稿看完了，有兩點回饋：
+1. 會員等級的顏色對比再拉高一點
+2. 首頁的點數區塊往上移
+
+其他沒有問題，可以進下一版。</pre><div class="act"><button type="button" data-copy="m31b">複製內文</button></div></div></section>
+<section class="mail"><header><span class="no">第 2 封，共 3 封</span><span class="route"><span class="box mine">你的信箱</span> → <span class="box second">第二個信箱</span></span><span class="code">C2</span></header><div class="how"><p>你寫給光速數位，承接 App 開發的外包廠商。</p></div><div class="subject"><h4 id="m32s">App 開發報價討論紀錄</h4><button type="button" data-copy="m32s">複製主旨</button></div><div class="msg"><span class="av" style="background:#ac5123" aria-hidden="true">你</span><div class="who"><b>你</b><small>寄給 光速數位</small></div><pre id="m32b">光速數位 專案業務部 您好，
+
+謝謝今天的會議。
+貴公司的修訂報價是 920,000（未稅），超過我們原本的預算 850,000，需要內部核准，預計下週回覆。</pre><div class="act"><button type="button" data-copy="m32b">複製內文</button></div></div></section>
+<section class="mail"><header><span class="no">第 3 封，共 3 封</span><span class="route"><span class="box mine">你的信箱</span> → <span class="box second">第二個信箱</span></span><span class="code">C3</span></header><div class="how"><p>你寫給小敏，晴光的行銷，負責門市數位看板的比價。</p></div><div class="subject"><h4 id="m33s">門市數位看板比價進度</h4><button type="button" data-copy="m33s">複製主旨</button></div><div class="msg"><span class="av" style="background:#ac5123" aria-hidden="true">你</span><div class="who"><b>你</b><small>寄給 小敏</small></div><pre id="m33b">小敏，
+
+明亮照明的報價是 148,000（未稅），超過預算 120,000。
+再麻煩你找第二家比價，下週三前給我結果。</pre><div class="act"><button type="button" data-copy="m33b">複製內文</button></div></div></section>
+<h3>第二步：在行事曆建兩個行程</h3>
+<p>打開<strong>你自己的 Google 行事曆</strong>，照表建立，不要邀請任何人。兩場都要在做週報之前已經結束。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>時間</th>
+<th>標題</th>
+<th>地點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="d" data-d="本週一">[本週一]</span></td>
+<td>10:00–11:00</td>
+<td>晴光會員 App 改版 進度同步</td>
+<td>不用填</td>
+</tr>
+<tr>
+<td><span class="d" data-d="本週二">[本週二]</span></td>
+<td>14:00–15:00</td>
+<td>光速數位 報價討論</td>
+<td>不用填</td>
+</tr>
+</tbody>
+</table></div>
+<h3>第三步：改 Notion 待辦清單的日期</h3>
+<p>照下面「匯入後改日期」的表，以做週報的那一天當「今天」改日期，三筆「已完成」的完成日要落在本週。還沒匯入的話，先照匯入步驟做。</p>
+<details><summary>Notion 待辦清單</summary><p>7-2 的早報與 7-3 的週報會讀 Notion 裡一個叫「待辦清單」的資料庫。先下載<a href="待辦清單_Notion匯入.csv" download>待辦清單_Notion匯入.csv</a>，裡面有 8 筆待辦，匯入 Notion 就是這個資料庫。</p>
+<h3>匯入步驟</h3>
+<blockquote>
+<p>⚠ 步驟依目前的 Notion 介面撰寫。介面改版時按鈕名稱可能不同，找意思相同的選項。</p>
+</blockquote>
+<ol>
+<li>打開 2-3 連上 Claude 的那個 Notion 工作空間</li>
+<li>新增一個頁面，在頁面選「匯入」→「CSV」，選擇 <code>待辦清單_Notion匯入.csv</code></li>
+<li>匯入後的頁面名稱預設是檔名，改成「待辦清單」。7-2、7-3 的指令找的是這個名字</li>
+<li>檢查欄位類型：點欄位名稱 →「編輯屬性」→「類型」，把「到期日」「完成日」改成「日期」，「狀態」改成「選取」</li>
+<li>照下一段的表改日期</li>
+</ol>
+<h3>匯入後改日期</h3>
+<p>CSV 裡是 2026 年 8 月的日期，匯入後要改成相對你執行早報或週報那一天的日期，下面的「今天」就是那一天。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>任務</th>
+<th>狀態</th>
+<th>到期日改成</th>
+<th>完成日改成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>追 Joy 降級文案最終版，請 Vivian 選定</td>
+<td>進行中</td>
+<td>昨天</td>
+<td>空白</td>
+</tr>
+<tr>
+<td>光速數位修訂報價超出預算 7 萬，送審核單請 Vivian 核准</td>
+<td>未開始</td>
+<td>今天</td>
+<td>空白</td>
+</tr>
+<tr>
+<td>追小敏的 8 月本月精選清單，交給 Leo</td>
+<td>未開始</td>
+<td>今天</td>
+<td>空白</td>
+</tr>
+<tr>
+<td>明亮照明燈箱超出預算，請小敏再找一家比價</td>
+<td>進行中</td>
+<td>下週三</td>
+<td>空白</td>
+</tr>
+<tr>
+<td>追王經理補最近一季的銷售數字</td>
+<td>未開始</td>
+<td>下週一</td>
+<td>空白</td>
+</tr>
+<tr>
+<td>PRD 更新到 v2</td>
+<td>已完成</td>
+<td>本週一</td>
+<td>本週一</td>
+</tr>
+<tr>
+<td>光速數位報價討論紀錄寄給對方</td>
+<td>已完成</td>
+<td>本週二</td>
+<td>本週二</td>
+</tr>
+<tr>
+<td>通知光速數位第 17 次週會改期</td>
+<td>已完成</td>
+<td>昨天</td>
+<td>昨天</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>今天是週一的話，三筆「已完成」的到期日與完成日都改成今天</li>
+<li>改完之後，早報抓得到 3 筆還沒完成的：今天到期 2 筆、已經過期 1 筆。週報抓得到本週完成 3 筆、進行中 2 筆</li>
+<li>7-2 和 7-3 不在同一天做的話，做之前再照這張表改一次</li>
+</ul></details></section><section class="view" data-view="7-4"><h2>做 7-4 前</h2><p>7-4 會請 Claude Duet 每週五找出你在信裡答應過、還沒做的事。用練習信箱做的話，同一週要有兩封你答應過事情的信。</p>
+<h3>第一步：確認 C2 在同一週寄過</h3>
+<p>同一週做過 7-3 的話已經寄了，不用重寄。</p>
+<section class="mail"><header><span class="route"><span class="box mine">你的信箱</span> → <span class="box second">第二個信箱</span></span><span class="code">C2</span></header><div class="how"><p>你寫給光速數位，承接 App 開發的外包廠商。</p></div><div class="subject"><h4 id="m34s">App 開發報價討論紀錄</h4><button type="button" data-copy="m34s">複製主旨</button></div><div class="msg"><span class="av" style="background:#ac5123" aria-hidden="true">你</span><div class="who"><b>你</b><small>寄給 光速數位</small></div><pre id="m34b">光速數位 專案業務部 您好，
+
+謝謝今天的會議。
+貴公司的修訂報價是 920,000（未稅），超過我們原本的預算 850,000，需要內部核准，預計下週回覆。</pre><div class="act"><button type="button" data-copy="m34b">複製內文</button></div></div></section>
+<h3>第二步：早報執行完之後，寄 E2</h3>
+<p>7-2 的早報執行完之後再寄。太早寄的話，早報的「待回信件」會少一封。</p>
+<section class="mail"><header><span class="route"><span class="box mine">你的信箱</span> → <span class="box second">第二個信箱</span></span><span class="code">E2</span></header><div class="how"><p>在你的信箱打開做 7-2 時寄的 E1〈提案大綱想先約時間討論〉，按「回覆」。</p></div><div class="subject"><h4 id="m35s">提案大綱想先約時間討論</h4><span class="auto">主旨會自動帶入</span></div><div class="msg old"><span class="av" style="background:#7a4bb0" aria-hidden="true">王</span><div class="who"><b>王經理</b>你好， 最近一季的銷售數字這兩天會補給你。 另外想先約 30 分鐘，跟你討論提案大綱的方向，你最近哪一天下午方便？ 再麻煩回覆，謝謝。 王經理</div></div><div class="msg"><span class="av" style="background:#ac5123" aria-hidden="true">你</span><div class="who"><b>你</b><small>寄給 王經理</small></div><pre id="m35b">王經理您好，明天下午兩點我可以。
+討論完之後，提案大綱我下週一前寄給您，謝謝！</pre><div class="act"><button type="button" data-copy="m35b">複製內文</button></div></div></section>
+<h3>清單上會看到</h3>
+<ul>
+<li>應該出現兩件：回覆光速數位報價核准的結果、寄提案大綱給王經理。它如果另外列了「週五下午兩點的討論看不出談完了沒有」，不算列錯</li>
+<li>用自己平常的信箱做就不用準備，信箱裡本來就有你答應過別人的事</li>
+</ul></section><section class="view" data-view="other"><h2>用 Outlook、改寄件人名稱</h2><ul>
+<li><strong>用公司 Outlook</strong>：把指令裡的 Gmail、Google 行事曆換成你連上的信箱與行事曆</li>
+<li><strong>想讓收件匣分別顯示每個人的名字</strong>：寄信前到第二個信箱的「設定」→「查看所有設定」→「帳戶和匯入」，在寄件地址那一列按「編輯資訊」，把名稱改成那封信的寄件人。不改也可以，不影響練習</li>
+</ul></section>
+<footer>信件裡的公司、人物與數字全部是虛構的，可以放心交給 AI 讀。</footer>
+</main>
+</div>
+<script>
+// 複製主旨或內文
+document.querySelectorAll('.mail button').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var el=document.getElementById(btn.dataset.copy),text=el.innerText.trim(),label=btn.textContent;
+    var done=function(){btn.textContent='已複製';btn.classList.add('ok');
+      setTimeout(function(){btn.textContent=btn.dataset.label;btn.classList.remove('ok')},1600)};
+    btn.dataset.label=btn.dataset.label||label;
+    // 直接開檔案或瀏覽器擋住剪貼簿時的備援
+    var fallback=function(){var t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0';
+      document.body.appendChild(t);t.select();if(document.execCommand('copy'))done();t.remove()};
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,fallback)}else{fallback()}
+  });
+});
+
+// 日期：選好練習日，整頁的中括號一起換。每個單元有自己的選擇器，日期共用
+(function(){
+  var boxes=[].slice.call(document.querySelectorAll('.day')),KEY='ppa-practice-day';
+  var add=function(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)};
+  var iso=function(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)};
+  var md=function(d){return (d.getMonth()+1)+' 月 '+d.getDate()+' 日'};
+  var full=function(d){return md(d)+'（週'+'日一二三四五六'[d.getDay()]+'）'};
+  var skipWeekend=function(d){return add(d,{6:2,0:1}[d.getDay()]||0)};
+  function fill(value){
+    if(!value)return;
+    var p=value.split('-'),day=new Date(+p[0],p[1]-1,+p[2]),w='日一二三四五六'[day.getDay()];
+    var mon=add(day,-((day.getDay()+6)%7)),send=add(day,-1);
+    var due=new Date(day.getFullYear(),day.getMonth()+(day.getDate()>15?2:1),0);
+    var map={'練習日':full(day),'前一天':full(send),'練習日隔天':full(add(day,1)),
+      '本週一':full(mon),'本週二':full(add(mon,1)),'下週二':full(add(mon,8)),'下週三':full(add(mon,9)),
+      '交件日':md(due),'主管會議日':md(skipWeekend(add(due,-5))),'資料期限':md(skipWeekend(add(send,3)))};
+    document.querySelectorAll('.d').forEach(function(el){el.textContent=map[el.dataset.d]});
+    boxes.forEach(function(box){
+      var ok=box.dataset.ok;
+      box.querySelector('input').value=value;
+      box.querySelector('.warn').textContent=!ok||ok.indexOf(w)>=0?'':'建議改選週'+ok.split('').join('、週')+'。'+box.dataset.why;
+    });
+    try{localStorage.setItem(KEY,value)}catch(e){}
+  }
+  // 預設：上次選的日期（還沒過），不然就是明天以後最近的週三或週四
+  var today=new Date(),d=add(today,1),saved=null;
+  while(d.getDay()!==3&&d.getDay()!==4)d=add(d,1);
+  try{saved=localStorage.getItem(KEY)}catch(e){}
+  boxes.forEach(function(box){box.querySelector('input').addEventListener('change',function(e){fill(e.target.value)})});
+  fill(saved&&saved>=iso(today)?saved:iso(d));
+})();
+
+// 一次只顯示一個單元，網址的錨點就是單元代號
+(function(){
+  var views=[].slice.call(document.querySelectorAll('.view')),select=document.querySelector('.pick select');
+  function show(scroll){
+    var id=decodeURIComponent(location.hash.slice(1));
+    var now=views.filter(function(v){return v.dataset.view===id})[0]||views[0];
+    views.forEach(function(v){v.hidden=v!==now});
+    document.querySelectorAll('nav a').forEach(function(a){
+      if(a.hash==='#'+now.dataset.view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    select.value=now.dataset.view;
+    if(scroll)now.scrollIntoView();
+  }
+  // 用 replace 換錨點：在彈窗裡切換單元，不會讓講義的「上一頁」多按好幾次
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]');
+    if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
+    e.preventDefault();
+    if(a.hash===location.hash)show(true);else location.replace(a.hash);
+  });
+  select.addEventListener('change',function(){location.replace('#'+select.value)});
+  addEventListener('hashchange',function(){show(true)});
+  show(false);
+})();
+
+// 開在講義的彈窗裡時，按 Esc 請外面關掉
+if(window.parent!==window)addEventListener('keydown',function(e){if(e.key==='Escape')window.parent.postMessage('popup-close','*')});
+</script>
+</body>
+</html>

@@ -54,20 +54,24 @@
   <path d="M760 326 H816 V402 H760 a20 20 0 0 1 -20 -20 V346 a20 20 0 0 1 20 -20 Z" fill="url(#og)"/>
   <path d="M793 364 A15 15 0 1 1 778 349" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
   <path d="M775 341 L786 349 L775 357 Z" fill="#FFFFFF"/>
-  <text x="840" y="378" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">每次重貼背景</text>
+  <text x="840" y="378" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">自己複製貼上</text>
   <!-- 黑洞二 -->
   <rect x="740" y="428" width="436" height="76" rx="20" fill="#F1E7DE"/>
   <rect x="740" y="422" width="436" height="76" rx="20" fill="#FFFFFF"/>
   <path d="M760 422 H816 V498 H760 a20 20 0 0 1 -20 -20 V442 a20 20 0 0 1 20 -20 Z" fill="url(#og)"/>
-  <rect x="760" y="440" width="16" height="40" rx="3" fill="none" stroke="#FFFFFF" stroke-width="4"/>
-  <rect x="782" y="456" width="16" height="24" rx="3" fill="none" stroke="#FFFFFF" stroke-width="4"/>
-  <text x="840" y="474" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">格式飄來飄去</text>
+  <g transform="translate(0 -96)">
+    <rect x="758" y="534" width="16" height="16" rx="3" fill="#FFFFFF" transform="rotate(-12 766 542)"/>
+    <rect x="784" y="540" width="16" height="16" rx="3" fill="#FFFFFF" transform="rotate(10 792 548)"/>
+    <rect x="768" y="562" width="16" height="16" rx="3" fill="#FFFFFF" transform="rotate(-6 776 570)"/>
+  </g>
+  <text x="840" y="474" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">資料散落各地</text>
   <!-- 黑洞三 -->
   <rect x="740" y="524" width="436" height="76" rx="20" fill="#F1E7DE"/>
   <rect x="740" y="518" width="436" height="76" rx="20" fill="#FFFFFF"/>
   <path d="M760 518 H816 V594 H760 a20 20 0 0 1 -20 -20 V538 a20 20 0 0 1 20 -20 Z" fill="url(#og)"/>
-  <rect x="758" y="534" width="16" height="16" rx="3" fill="#FFFFFF" transform="rotate(-12 766 542)"/>
-  <rect x="784" y="540" width="16" height="16" rx="3" fill="#FFFFFF" transform="rotate(10 792 548)"/>
-  <rect x="768" y="562" width="16" height="16" rx="3" fill="#FFFFFF" transform="rotate(-6 776 570)"/>
-  <text x="840" y="570" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">資料散落各處</text>
+  <g transform="translate(0 96)">
+    <rect x="760" y="440" width="16" height="40" rx="3" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+    <rect x="782" y="456" width="16" height="24" rx="3" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+  </g>
+  <text x="840" y="570" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">做事沒有 SOP</text>
 </svg>

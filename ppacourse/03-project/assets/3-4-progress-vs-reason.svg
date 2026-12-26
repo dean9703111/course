@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">進度查時程表，原因查紀錄</text>
+
+  <!-- 上排：現在的進度 → 上市時程表 -->
+  <path d="M108 218 H484 a36 36 0 0 1 36 36 V314 a36 36 0 0 1 -36 36 H190 L146 386 V350 H108 a36 36 0 0 1 -36 -36 V254 a36 36 0 0 1 36 -36 Z" fill="#B3470B"/>
+  <path d="M108 206 H484 a36 36 0 0 1 36 36 V302 a36 36 0 0 1 -36 36 H190 L146 374 V338 H108 a36 36 0 0 1 -36 -36 V242 a36 36 0 0 1 36 -36 Z" fill="url(#og)"/>
+  <rect x="112" y="214" width="368" height="5" rx="2.5" fill="#FFFFFF" opacity="0.4"/>
+  <text x="296" y="291" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="52" font-weight="700" fill="#FFFFFF">現在的進度</text>
+  <path d="M552 272 H630" stroke="#F6630F" stroke-width="10" stroke-linecap="round"/>
+  <path d="M628 252 L660 272 L628 292 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="948" cy="392" rx="240" ry="8" fill="#1B1613" opacity="0.08"/>
+  <rect x="688" y="184" width="520" height="200" rx="28" fill="#F1E7DE"/>
+  <rect x="688" y="172" width="520" height="200" rx="28" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="722" y="202" width="192" height="140" rx="12" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M722 238 V214 a12 12 0 0 1 12 -12 H902 a12 12 0 0 1 12 12 V238 Z" fill="#FFE5D4" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="853" y="275" width="58" height="30" fill="#F6630F"/>
+  <path d="M722 273 H914 M722 307 H914 M790 238 V342 M851 238 V342" stroke="#1B1613" stroke-width="4"/>
+  <text x="942" y="290" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="48" font-weight="700" fill="#1B1613">上市時程表</text>
+
+  <!-- 下排：為什麼變成這樣 → 會議紀錄 -->
+  <g transform="translate(0 16)">
+    <path d="M108 458 H484 a36 36 0 0 1 36 36 V554 a36 36 0 0 1 -36 36 H190 L146 626 V590 H108 a36 36 0 0 1 -36 -36 V494 a36 36 0 0 1 36 -36 Z" fill="#B3470B"/>
+    <path d="M108 446 H484 a36 36 0 0 1 36 36 V542 a36 36 0 0 1 -36 36 H190 L146 614 V578 H108 a36 36 0 0 1 -36 -36 V482 a36 36 0 0 1 36 -36 Z" fill="url(#og)"/>
+    <rect x="112" y="454" width="368" height="5" rx="2.5" fill="#FFFFFF" opacity="0.4"/>
+    <text x="296" y="531" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="52" font-weight="700" fill="#FFFFFF">為什麼變成這樣</text>
+    <path d="M552 512 H630" stroke="#F6630F" stroke-width="10" stroke-linecap="round"/>
+    <path d="M628 492 L660 512 L628 532 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="948" cy="632" rx="240" ry="8" fill="#1B1613" opacity="0.08"/>
+    <rect x="688" y="424" width="520" height="200" rx="28" fill="#F1E7DE"/>
+    <rect x="688" y="412" width="520" height="200" rx="28" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+    <path d="M770 438 H842 L876 472 V574 a12 12 0 0 1 -12 12 H770 a12 12 0 0 1 -12 -12 V450 a12 12 0 0 1 12 -12 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M842 438 V472 H876" fill="#F1E7DE" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="778" y="466" width="46" height="12" rx="6" fill="#8A7D73" opacity="0.4"/>
+    <rect x="778" y="494" width="78" height="12" rx="6" fill="#8A7D73" opacity="0.4"/>
+    <rect x="774" y="519" width="86" height="22" rx="8" fill="#F6630F"/>
+    <rect x="778" y="554" width="60" height="12" rx="6" fill="#8A7D73" opacity="0.4"/>
+    <text x="942" y="530" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="48" font-weight="700" fill="#1B1613">會議紀錄</text>
+  </g>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="u33cloud" x1="0" y1="312" x2="0" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">定版的用上傳，會改的放雲端</text>
+
+  <!-- 左：內容已經固定的文件，直接上傳到專案 -->
+  <ellipse cx="322" cy="634" rx="230" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="72" y="208" width="500" height="412" rx="28" fill="#F1E7DE"/>
+  <rect x="72" y="196" width="500" height="412" rx="28" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <text x="322" y="264" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">內容已經固定</text>
+  <rect x="124" y="340" width="88" height="114" rx="10" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" transform="rotate(-6 168 397)"/>
+  <rect x="206" y="340" width="88" height="114" rx="10" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" transform="rotate(6 250 397)"/>
+  <path d="M226 368 H274 M226 388 H274 M226 408 H260" stroke="#1B1613" stroke-width="4" stroke-linecap="round" transform="rotate(6 250 397)"/>
+  <path d="M326 411 H368" stroke="#8A7D73" stroke-width="8" stroke-linecap="round"/>
+  <path d="M366 399 L382 411 L366 423 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M408 388 a10 10 0 0 1 10 -10 H446 l10 12 H508 a10 10 0 0 1 10 10 V450 a10 10 0 0 1 -10 10 H418 a10 10 0 0 1 -10 -10 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <text x="463" y="506" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="36" font-weight="700" fill="#1B1613">專案</text>
+  <text x="322" y="576" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">品牌語氣指南、文案範例</text>
+
+  <!-- 右：之後還會更新的文件，放雲端用連結加進專案 -->
+  <ellipse cx="910" cy="654" rx="270" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="612" y="192" width="596" height="440" rx="28" fill="#FFE5D4"/>
+  <rect x="612" y="180" width="596" height="440" rx="28" fill="#FFFFFF" stroke="#F6630F" stroke-width="8"/>
+  <text x="910" y="250" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">之後還會更新</text>
+  <!-- 雲 -->
+  <circle cx="752" cy="422" r="50" fill="#B3470B"/>
+  <circle cx="814" cy="390" r="66" fill="#B3470B"/>
+  <circle cx="876" cy="426" r="46" fill="#B3470B"/>
+  <rect x="752" y="422" width="124" height="50" fill="#B3470B"/>
+  <circle cx="752" cy="410" r="50" fill="url(#u33cloud)"/>
+  <circle cx="814" cy="378" r="66" fill="url(#u33cloud)"/>
+  <circle cx="876" cy="414" r="46" fill="url(#u33cloud)"/>
+  <rect x="752" y="410" width="124" height="50" fill="url(#u33cloud)"/>
+  <path d="M770 336 A66 66 0 0 1 830 314" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.4"/>
+  <rect x="784" y="362" width="64" height="82" rx="8" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M798 384 H834 M798 402 H834 M798 420 H822" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
+  <!-- 連結 -->
+  <rect x="938" y="398" width="48" height="26" rx="13" fill="none" stroke="#1B1613" stroke-width="6" transform="rotate(-30 962 411)"/>
+  <rect x="970" y="398" width="48" height="26" rx="13" fill="none" stroke="#1B1613" stroke-width="6" transform="rotate(-30 994 411)"/>
+  <!-- 專案 -->
+  <path d="M1040 388 a10 10 0 0 1 10 -10 H1078 l10 12 H1140 a10 10 0 0 1 10 10 V450 a10 10 0 0 1 -10 10 H1050 a10 10 0 0 1 -10 -10 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <text x="1095" y="506" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="36" font-weight="700" fill="#1B1613">專案</text>
+  <text x="910" y="576" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">檔期一覽、產品規格表</text>
+</svg>

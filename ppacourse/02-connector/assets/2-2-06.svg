@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">信件討論變成行程</text>
+
+  <!-- 討論串：來回的信 -->
+  <ellipse cx="246" cy="566" rx="160" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="88" y="232" width="168" height="112" rx="12" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M91 240 L172 292 L253 240" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="162" y="318" width="168" height="112" rx="12" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M165 326 L246 378 L327 326" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="236" y="404" width="168" height="112" rx="12" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M239 412 L320 464 L401 412" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <text x="246" y="628" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">信箱討論串</text>
+
+  <!-- 箭頭 -->
+  <path d="M446 400 H552" stroke="#F6630F" stroke-width="10" stroke-linecap="round"/>
+  <path d="M548 382 L572 400 L548 418 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 行事曆上的行程 -->
+  <ellipse cx="908" cy="672" rx="270" ry="14" fill="#1B1613" opacity="0.08"/>
+  <rect x="608" y="184" width="600" height="472" rx="28" fill="#B3470B"/>
+  <rect x="608" y="172" width="600" height="472" rx="28" fill="url(#og)"/>
+  <rect x="640" y="182" width="536" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <rect x="724" y="148" width="20" height="56" rx="10" fill="#1B1613"/>
+  <rect x="1072" y="148" width="20" height="56" rx="10" fill="#1B1613"/>
+  <rect x="640" y="232" width="536" height="380" rx="20" fill="#FFFFFF"/>
+
+  <!-- 時間 -->
+  <circle cx="704" cy="294" r="26" fill="none" stroke="#1B1613" stroke-width="5"/>
+  <path d="M704 278 V294 L716 302" fill="none" stroke="#1B1613" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="756" y="309" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">定案的時間與地點</text>
+  <!-- 議程 -->
+  <rect x="682" y="352" width="44" height="56" rx="8" fill="none" stroke="#1B1613" stroke-width="5"/>
+  <path d="M694 372 H714 M694 388 H708" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+  <text x="756" y="395" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">議程重點</text>
+  <!-- 與會者 -->
+  <circle cx="704" cy="452" r="14" fill="none" stroke="#1B1613" stroke-width="5"/>
+  <path d="M678 494 a26 22 0 0 1 52 0 Z" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <text x="756" y="483" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">與會者</text>
+
+  <!-- 過目才建立 -->
+  <rect x="728" y="522" width="360" height="72" rx="36" fill="#FFE5D4"/>
+  <text x="908" y="572" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#B3470B">過目後才建立</text>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">行程跟重要信件一起看</text>
+
+  <g transform="translate(-128 0)">
+  <!-- 分類信架 -->
+  <ellipse cx="578" cy="622" rx="378" ry="16" fill="#1B1613" opacity="0.08"/>
+  <rect x="200" y="214" width="756" height="390" rx="28" fill="#B3470B"/>
+  <rect x="200" y="200" width="756" height="390" rx="28" fill="url(#og)"/>
+  <rect x="236" y="210" width="684" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+
+  <!-- 格子 -->
+  <rect x="230" y="236" width="216" height="230" rx="18" fill="#B3470B"/>
+  <rect x="470" y="236" width="216" height="230" rx="18" fill="#B3470B"/>
+  <rect x="710" y="236" width="216" height="230" rx="18" fill="#B3470B"/>
+  <rect x="230" y="236" width="216" height="22" rx="11" fill="#1B1613" opacity="0.18"/>
+  <rect x="470" y="236" width="216" height="22" rx="11" fill="#1B1613" opacity="0.18"/>
+  <rect x="710" y="236" width="216" height="22" rx="11" fill="#1B1613" opacity="0.18"/>
+
+  <!-- 重要：信封＋回覆箭頭 -->
+  <rect x="262" y="326" width="140" height="92" rx="10" fill="#FFE5D4" transform="rotate(-10 332 372)"/>
+  <rect x="266" y="352" width="148" height="98" rx="10" fill="#FFFFFF"/>
+  <path d="M268 358 L340 406 L412 358" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="404" cy="346" r="27" fill="#1B1613" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M415 358 V352 a10 10 0 0 0 -10 -10 H393" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <path d="M400 335 L393 342 L400 349" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 封存：信放進收納盒 -->
+  <rect x="520" y="300" width="116" height="84" rx="8" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M523 306 L578 344 L633 306" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M498 362 H552 L562 382 H594 L604 362 H658 V438 a12 12 0 0 1 -12 12 H510 a12 12 0 0 1 -12 -12 Z" fill="#FFE5D4" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- 刪除候選：垃圾桶＋廣告信 -->
+  <rect x="772" y="292" width="96" height="70" rx="8" fill="#F1E7DE" stroke="#8A7D73" stroke-width="5" transform="rotate(-9 820 327)"/>
+  <rect x="756" y="352" width="124" height="18" rx="9" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M768 372 H868 L860 440 a12 12 0 0 1 -12 10 H788 a12 12 0 0 1 -12 -10 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M798 388 L801 434 M818 388 V434 M838 388 L835 434" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- 標籤牌 -->
+  <rect x="230" y="490" width="216" height="72" rx="16" fill="#FFFFFF"/>
+  <rect x="470" y="490" width="216" height="72" rx="16" fill="#FFFFFF"/>
+  <rect x="710" y="490" width="216" height="72" rx="16" fill="#FFFFFF"/>
+  <text x="338" y="540" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">重要</text>
+  <text x="578" y="540" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">封存</text>
+  <text x="818" y="540" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">刪除候選</text>
+  </g>
+
+  <!-- 行事曆：行程照時間排，跟信架分開 -->
+  <ellipse cx="1040" cy="622" rx="176" ry="14" fill="#1B1613" opacity="0.08"/>
+  <rect x="872" y="208" width="336" height="396" rx="24" fill="#F1E7DE"/>
+  <rect x="872" y="200" width="336" height="392" rx="24" fill="#FFFFFF"/>
+  <path d="M872 280 V224 a24 24 0 0 1 24 -24 H1184 a24 24 0 0 1 24 24 V280 Z" fill="#1B1613"/>
+  <rect x="936" y="180" width="14" height="40" rx="7" fill="#8A7D73"/>
+  <rect x="1130" y="180" width="14" height="40" rx="7" fill="#8A7D73"/>
+  <text x="1040" y="256" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">任務清單</text>
+  <rect x="908" y="316" width="12" height="44" rx="6" fill="#F6630F"/>
+  <text x="936" y="351" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="36" font-weight="700" fill="#1B1613">今天的會議</text>
+  <rect x="936" y="376" width="72" height="48" rx="6" fill="#FFE5D4" stroke="#1B1613" stroke-width="4"/>
+  <path d="M938 380 L972 404 L1006 380" fill="none" stroke="#1B1613" stroke-width="4" stroke-linejoin="round"/>
+  <text x="1022" y="413" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="36" font-weight="700" fill="#B3470B">重要信件</text>
+  <rect x="908" y="460" width="12" height="44" rx="6" fill="#F6630F"/>
+  <text x="936" y="495" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="36" font-weight="700" fill="#1B1613">明天的會議</text>
+  <rect x="936" y="528" width="200" height="14" rx="7" fill="#F1E7DE"/>
+</svg>

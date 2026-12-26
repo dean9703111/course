@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工具權限：Claude 會不會先問你</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* 字級全部用 rem：嵌進講義時，腳本會把這裡的根字級對齊講義頁（A1～A5 的設定），
+     所以 1rem = 講義頁的 1rem；單獨開檔時用下面的 22px（講義預設的 A3）。 */
+  html { font-size: 22px; }
+  html, body { margin: 0; padding: 0; }
+
+  /* 變數掛在 .pm 而不是 :root：講義列印模式會把這份 HTML 攤平進頁面，:root 與 body 的規則到時對不到。
+     var() 接的是講義頁自己的配色變數，只有攤平時才讀得到，深淺色就會跟著講義；
+     平常在 iframe 裡讀不到，用逗號後面的淺色值，深色由 .pm-dark 覆蓋。 */
+  .pm {
+    --pm-bg: var(--bg-card, #ffffff);
+    --pm-alt: var(--bg-card-alt, #f0f0f3);
+    --pm-text: var(--text, #1a1a2e);
+    --pm-dim: var(--text-dim, #5a5b6a);
+    --pm-accent: var(--accent, #ac5123);
+    --pm-border: var(--border, #d4d4d8);
+    --pm-line: #bfc0ca;
+    --pm-green: var(--branch-main, #1a7f37);
+    --pm-yellow: var(--accent2, #846022);
+    --pm-red: #c41e14;
+  }
+  .pm.pm-dark {
+    --pm-bg: #181b25;
+    --pm-alt: #1e2130;
+    --pm-text: #e4e4e7;
+    --pm-dim: #8b8d9a;
+    --pm-accent: #e8845a;
+    --pm-border: #2a2d3a;
+    --pm-line: #43475a;
+    --pm-green: #3fb950;
+    --pm-yellow: #e8b878;
+    --pm-red: #ff7b72;
+  }
+
+  .pm, .pm * { box-sizing: border-box; }
+
+  .pm {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    text-spacing-trim: trim-start;
+    color: var(--pm-text);
+    background: var(--pm-bg);
+    border: 1px solid var(--pm-border);
+    border-radius: 12px;
+    padding: 0.8rem;
+  }
+  /* 一個詞組一個 inline-block：換行只發生在詞組之間，不會剩一個字掉到下一行 */
+  .pm-ph { display: inline-block; }
+
+  /* 四種結果的顏色 */
+  .pm-ask   { --c: var(--pm-green); }
+  .pm-maybe { --c: var(--pm-yellow); }
+  .pm-do    { --c: var(--pm-text); }
+  .pm-off   { --c: var(--pm-dim); }
+
+  .pm button {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    text-align: inherit;
+    background: none;
+    border: 0;
+  }
+
+  /* ===== 靜態版：列印與匯出 PDF 時腳本不會跑，直接攤開完整對照與建議設定 ===== */
+  .pm-hint, .pm-acts, .pm-say, .pm-tip { display: none; }
+  .pm-tables { display: grid; grid-template-columns: 1fr 1.12fr; gap: 1rem; font-size: 0.85rem; }
+  .pm table { width: 100%; border-collapse: separate; border-spacing: 0.2rem; }
+  .pm caption { padding: 0 0.2rem 0.2rem; font-size: 1rem; font-weight: 700; text-align: left; }
+  .pm th, .pm td { padding: 0; font-weight: 500; text-align: center; }
+  .pm th { padding: 0 0.3rem; }
+  .pm-corner { font-size: 0.8rem; line-height: 1.3; color: var(--pm-dim); }
+  .pm-corner span { display: block; text-align: left; }
+  .pm-corner span:first-child { text-align: right; }
+  .pm .pm-cell { padding: 0.25rem; border-radius: 8px; background: color-mix(in srgb, var(--c) 8%, var(--pm-bg)); color: var(--c); font-weight: 700; white-space: nowrap; }
+  .pm .pm-rec th, .pm .pm-rec td { padding: 0.25rem 0.35rem; text-align: left; }
+  .pm .pm-rec th, .pm-rec .pm-ph { white-space: nowrap; }
+  .pm .pm-rec tbody th, .pm .pm-rec tbody td { border-radius: 8px; background: var(--pm-alt); }
+  .pm .pm-rec thead th { font-size: 0.8rem; color: var(--pm-dim); }
+  .pm .pm-rec td:last-child { font-weight: 700; }
+  .pm-note { padding: 0.2rem 0.2rem 0; font-size: 0.8rem; color: var(--pm-dim); }
+
+  /* ===== 互動版：腳本有跑、在螢幕上才套用 ===== */
+  @media screen {
+    .pm-live {
+      display: grid;
+      gap: 0.7rem;
+      grid-template-columns: minmax(12.6rem, 0.85fr) minmax(0, 1fr);
+      grid-template-areas: "hint hint" "acts acts" "grid say" "tip tip";
+    }
+    .pm-live .pm-hint { grid-area: hint; display: block; font-size: 1rem; font-weight: 700; }
+    .pm-live .pm-acts { grid-area: acts; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+    .pm-live .pm-tables { grid-area: grid; grid-template-columns: minmax(0, 1fr); font-size: inherit; }
+    .pm-live .pm-say { grid-area: say; display: block; }
+    .pm-live .pm-tip { grid-area: tip; display: flex; gap: 0.7rem; }
+    .pm-live .pm-rec, .pm-live .pm-note, .pm-live .pm-more, .pm-live caption { display: none; }
+
+    /* 沒先問就動手，後果看動作：唯讀只看不會改、寫入會改動信箱、寄出不可逆 */
+    .pm-live[data-act="read"] .pm-maybe { --c: var(--pm-text); }
+    .pm-live[data-act="write"] .pm-do { --c: var(--pm-yellow); }
+    .pm-live[data-act="send"] .pm-maybe { --c: var(--pm-red); }
+    .pm-live[data-act="send"] .pm-do { --c: var(--pm-red); }
+
+    .pm-live button { cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s; }
+    .pm-live button:focus-visible { outline: 3px solid var(--pm-accent); outline-offset: 2px; }
+
+    /* 三種選項：動作、設定、模式 */
+    .pm-live .pm-opt { min-height: 2.1rem; border: 1.5px solid var(--pm-line); border-radius: 9px; }
+    .pm-live .pm-opt:hover { border-color: var(--pm-accent); }
+    .pm-live .pm-opt[aria-pressed="true"] { border-color: var(--pm-accent); background: color-mix(in srgb, var(--pm-accent) 9%, var(--pm-bg)); color: var(--pm-accent); font-weight: 700; }
+    .pm-live .pm-act { padding: 0.45rem 0.75rem 0.55rem; }
+    .pm-live .pm-act span { display: block; white-space: nowrap; }
+    .pm-kind { font-size: 0.8rem; font-weight: 500; color: var(--pm-dim); }
+    .pm-live .pm-act[aria-pressed="true"] .pm-kind { color: inherit; }
+    .pm-ex { font-weight: 700; }
+
+    /* 對照表：欄是模式、列是設定，格子也可以直接點。改用 grid 排，列高才會跟右邊的結果一起長 */
+    .pm-live .pm-grid { display: grid; height: 100%; grid-template-columns: 4.6rem 1fr 1fr; grid-auto-rows: 1fr; gap: 0.25rem; }
+    .pm-live .pm-grid thead, .pm-live .pm-grid tbody, .pm-live .pm-grid tr { display: contents; }
+    .pm-live .pm-grid th, .pm-live .pm-grid td { display: grid; padding: 0; }
+    .pm-live .pm-grid .pm-corner { align-content: center; padding: 0 0.35rem; }
+    .pm-live .pm-cell { min-height: 2.1rem; padding: 0; border: 1.5px solid transparent; border-radius: 9px; font-weight: 500; white-space: normal; }
+    .pm-live .pm-cell.pm-off { background: none; border: 1.5px dashed var(--pm-line); }
+    .pm-live .pm-cell:hover { border-color: var(--c); }
+    .pm-live .pm-cell[aria-pressed="true"] { background: var(--c); border: 1.5px solid var(--c); color: var(--pm-bg); font-weight: 700; }
+
+    /* 所有狀態疊在同一格，只顯示一個，切換時高度不會跳 */
+    .pm-stack { display: grid; }
+    .pm-stack > * { grid-area: 1 / 1; visibility: hidden; }
+    .pm-stack > .pm-on { visibility: visible; }
+
+    /* 結果 */
+    .pm-live .pm-say { padding: 0.7rem 0.8rem; border-left: 5px solid var(--c); border-radius: 9px; background: color-mix(in srgb, var(--c) 8%, var(--pm-bg)); }
+    .pm-when { font-size: 0.85rem; }
+    .pm-verdict { display: flex; gap: 0.4rem; margin: 0.15rem 0 0.4rem; font-size: 1.3rem; font-weight: 700; line-height: 1.35; color: var(--c); }
+    .pm-verdict svg { flex: none; width: 1.45rem; height: 1.45rem; margin-top: 0.15rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .pm-key { display: block; font-weight: 700; }
+
+    /* 建議設定：選到有風險的組合變紅，選對變綠 */
+    .pm-live .pm-tip { padding: 0.5rem 0.8rem; border-radius: 9px; background: var(--pm-alt); }
+    .pm-tag { flex: none; font-weight: 700; color: var(--pm-accent); }
+    .pm-live.pm-fit .pm-tip { background: color-mix(in srgb, var(--pm-green) 8%, var(--pm-bg)); }
+    .pm-live.pm-fit .pm-tag { color: var(--pm-green); }
+    .pm-live.pm-risky .pm-tip { background: var(--pm-red); color: var(--pm-bg); }
+    .pm-live.pm-risky .pm-tag { color: inherit; }
+  }
+
+  /* 簡報模式的寬度：動作、對照表、結果排成三欄，省高度 */
+  @media screen and (min-width: 960px) {
+    .pm-live { grid-template-columns: 14.6rem 13.6rem minmax(0, 1fr); grid-template-areas: "hint hint hint" "acts grid say" "tip tip tip"; }
+    .pm-live .pm-acts { grid-template-columns: minmax(0, 1fr); }
+    .pm-live .pm-act .pm-ph { display: inline-block; }
+  }
+  @media (max-width: 619px) {
+    .pm-tables { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media screen and (max-width: 619px) {
+    .pm-live { padding: 0.5rem; grid-template-columns: minmax(0, 1fr); grid-template-areas: "hint" "acts" "grid" "say" "tip"; }
+    .pm-live .pm-hint { font-size: 0.95rem; }
+    .pm-live .pm-acts { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+    .pm-live .pm-act { padding: 0.35rem 0.6rem 0.45rem; }
+    .pm-live .pm-act span { white-space: normal; }
+    .pm-live .pm-act .pm-ph { display: inline-block; }
+    .pm-live .pm-grid { grid-template-columns: repeat(3, 1fr); font-size: 0.8rem; }
+    .pm-live .pm-say { padding: 0.5rem 0.6rem; }
+    .pm-verdict { font-size: 1.2rem; }
+    .pm-verdict svg { display: none; }
+    .pm-live .pm-tip { display: block; padding: 0.4rem 0.5rem; }
+  }
+</style>
+</head>
+<body>
+<div class="pm" id="pm">
+
+  <div class="pm-hint"><span class="pm-ph">點選動作、設定和模式，</span><span class="pm-ph">看 Claude 會不會先問你</span></div>
+
+  <div class="pm-acts" role="group" aria-label="動作">
+    <button class="pm-opt pm-act" type="button" data-act="read"><span class="pm-kind">唯讀</span><span class="pm-ex"><span class="pm-ph">搜尋信件、</span><span class="pm-ph">讀取討論串</span></span></button>
+    <button class="pm-opt pm-act" type="button" data-act="write"><span class="pm-kind">寫入</span><span class="pm-ex"><span class="pm-ph">建立草稿、</span><span class="pm-ph">建立標籤</span></span></button>
+    <button class="pm-opt pm-act" type="button" data-act="send"><span class="pm-kind">寄出與刪除</span><span class="pm-ex"><span class="pm-ph">寄信、回覆、轉寄、</span><span class="pm-ph">移到垃圾桶</span></span></button>
+  </div>
+
+  <div class="pm-tables">
+    <div>
+      <table class="pm-grid" aria-label="設定與模式">
+        <caption>Claude 會不會先問你</caption>
+        <thead>
+          <tr>
+            <td class="pm-corner"><span>模式 →</span><span>設定 ↓</span></td>
+            <th scope="col"><button class="pm-opt" type="button" data-mode="manual">手動模式</button></th>
+            <th scope="col"><button class="pm-opt" type="button" data-mode="auto">自動模式</button></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><button class="pm-opt" type="button" data-set="allow">一律允許</button></th>
+            <td><button class="pm-cell pm-do" type="button" data-set="allow" data-mode="manual">直接做<span class="pm-more">，不會問</span></button></td>
+            <td><button class="pm-cell pm-do" type="button" data-set="allow" data-mode="auto">直接做<span class="pm-more">，不會問</span></button></td>
+          </tr>
+          <tr>
+            <th scope="row"><button class="pm-opt" type="button" data-set="approve">需要核准</button></th>
+            <td><button class="pm-cell pm-ask" type="button" data-set="approve" data-mode="manual">先問你</button></td>
+            <td><button class="pm-cell pm-maybe" type="button" data-set="approve" data-mode="auto">可能不問<span class="pm-more">就直接做</span></button></td>
+          </tr>
+          <tr>
+            <th scope="row"><button class="pm-opt" type="button" data-set="ask">一律詢問</button></th>
+            <td><button class="pm-cell pm-ask" type="button" data-set="ask" data-mode="manual">先問你</button></td>
+            <td><button class="pm-cell pm-ask" type="button" data-set="ask" data-mode="auto">先問你</button></td>
+          </tr>
+          <tr>
+            <th scope="row"><button class="pm-opt" type="button" data-set="block">已封鎖</button></th>
+            <td><button class="pm-cell pm-off" type="button" data-set="block" data-mode="manual">不能用<span class="pm-more">這個工具</span></button></td>
+            <td><button class="pm-cell pm-off" type="button" data-set="block" data-mode="auto">不能用<span class="pm-more">這個工具</span></button></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="pm-note"><span class="pm-ph">自動模式下，自動化檢查</span><span class="pm-ph">只會擋下它標記為有風險的動作。</span></div>
+    </div>
+    <div class="pm-rec">
+      <table>
+        <caption>工具權限的建議設定</caption>
+        <thead>
+          <tr><th scope="col">工具類型</th><th scope="col">以 Gmail 為例</th><th scope="col">建議設定</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">唯讀</th><td><span class="pm-ph">搜尋信件、讀取討論串</span></td><td>一律允許</td></tr>
+          <tr><th scope="row">寫入</th><td><span class="pm-ph">建立草稿、建立標籤</span></td><td>需要核准</td></tr>
+          <tr><th scope="row">寄出與刪除</th><td><span class="pm-ph">寄信、回覆、轉寄、</span><span class="pm-ph">移到垃圾桶</span></td><td><span class="pm-ph">一律詢問，</span><span class="pm-ph">用不到就封鎖</span></td></tr>
+        </tbody>
+      </table>
+      <div class="pm-note">寄信、回覆、轉寄不可逆，所以調成「一律詢問」。</div>
+    </div>
+  </div>
+
+  <div class="pm-say" aria-live="polite">
+    <div class="pm-when pm-stack">
+      <div data-for="read">要搜尋、讀取信件時</div>
+      <div data-for="write">要建立草稿、標籤時</div>
+      <div data-for="send">要寄出或刪除信件時</div>
+    </div>
+    <div class="pm-stack">
+      <div data-for="allow-manual allow-auto">
+        <div class="pm-verdict"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="m12 16 4-4-4-4"/></svg><span><span class="pm-ph">Claude 直接做，</span><span class="pm-ph">不會問你</span></span></div>
+        <div><span class="pm-ph">設成「一律允許」，</span><span class="pm-ph"><span class="pm-ph">兩種模式</span><span class="pm-ph">都不會停下來。</span></span></div>
+      </div>
+      <div data-for="approve-manual">
+        <div class="pm-verdict"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>Claude 會先問你</span></div>
+        <div><span class="pm-ph">手動模式下，</span><span class="pm-ph">每次使用前</span><span class="pm-ph">都會停下來等你確認。</span><span class="pm-key"><span class="pm-ph">切到「自動模式」</span><span class="pm-ph">再看一次。</span></span></div>
+      </div>
+      <div data-for="approve-auto">
+        <div class="pm-verdict"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span><span class="pm-ph">Claude 可能不問</span><span class="pm-ph">就直接做</span></span></div>
+        <div><span class="pm-ph">自動模式讓 Claude</span> <span class="pm-ph">自己判斷，</span><span class="pm-ph">自動化檢查只會擋下</span><span class="pm-ph">標記為有風險的動作。</span><span class="pm-key"><span class="pm-ph">「權限」分頁提醒的</span><span class="pm-ph">就是這件事。</span></span></div>
+      </div>
+      <div data-for="ask-manual ask-auto">
+        <div class="pm-verdict"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>Claude 會先問你</span></div>
+        <div><span class="pm-ph">就算開了自動模式，</span><span class="pm-ph"><span class="pm-ph">每次使用前</span><span class="pm-ph">還是會先問你。</span></span></div>
+      </div>
+      <div data-for="block-manual block-auto">
+        <div class="pm-verdict"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg><span><span class="pm-ph">Claude 不能用</span><span class="pm-ph">這個工具</span></span></div>
+        <div><span class="pm-ph">設成「已封鎖」，</span><span class="pm-ph">兩種模式都不能用。</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pm-tip" aria-live="polite">
+    <div class="pm-tag">建議設定</div>
+    <div class="pm-stack">
+      <div data-for="read"><span class="pm-ph">唯讀工具只看不會改，</span><span class="pm-ph">維持「一律允許」</span></div>
+      <div data-for="write"><span class="pm-ph">寫入工具會改動信箱，</span><span class="pm-ph">維持「需要核准」</span></div>
+      <div data-for="send"><span class="pm-ph">寄信、回覆、轉寄</span><span class="pm-ph">不可逆，</span><span class="pm-ph">調成「一律詢問」，</span><span class="pm-ph">用不到就封鎖</span></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('pm');
+  var say = root.querySelector('.pm-say');
+  var tag = root.querySelector('.pm-tag');
+  var buttons = Array.prototype.slice.call(root.querySelectorAll('button'));
+  var notes = Array.prototype.slice.call(root.querySelectorAll('[data-for]'));
+  var KEYS = ['act', 'set', 'mode'];
+  var ADVICE = { read: ['allow'], write: ['approve'], send: ['ask', 'block'] };
+  var state = { act: 'send', set: 'approve', mode: 'manual' };
+
+  function render() {
+    var result; // 選中那一格的第二個 class：pm-ask、pm-maybe、pm-do、pm-off
+    buttons.forEach(function (b) {
+      var on = KEYS.every(function (k) { return !b.dataset[k] || b.dataset[k] === state[k]; });
+      b.setAttribute('aria-pressed', String(on));
+      if (on && b.classList.contains('pm-cell')) result = b.classList[1];
+    });
+    notes.forEach(function (n) {
+      var cases = n.dataset.for.split(' ');
+      n.classList.toggle('pm-on', cases.indexOf(state.act) >= 0 || cases.indexOf(state.set + '-' + state.mode) >= 0);
+    });
+    var fit = ADVICE[state.act].indexOf(state.set) >= 0;
+    root.setAttribute('data-act', state.act);
+    root.classList.toggle('pm-fit', fit);
+    root.classList.toggle('pm-risky', state.act === 'send' && (result === 'pm-maybe' || result === 'pm-do'));
+    say.className = 'pm-say ' + result;
+    tag.textContent = fit ? '符合建議' : '建議設定';
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      KEYS.forEach(function (k) { if (b.dataset[k]) state[k] = b.dataset[k]; });
+      render();
+    });
+  });
+  root.classList.add('pm-live');
+  render();
+
+  // ===== 跟講義頁同步：深淺色（data-theme 是 light 用淺色，其餘深色）與字級（A1～A5）。單獨開檔用淺色 =====
+  function syncWithPage() {
+    var dark = false;
+    try {
+      if (window.parent !== window) {
+        var page = window.parent.document.documentElement;
+        dark = page.getAttribute('data-theme') !== 'light';
+        document.documentElement.style.fontSize = window.parent.getComputedStyle(page).fontSize;
+      }
+    } catch (e) { /* 讀不到父頁：維持淺色與預設字級 */ }
+    root.classList.toggle('pm-dark', dark);
+  }
+  syncWithPage();
+  try {
+    new MutationObserver(syncWithPage).observe(
+      window.parent.document.documentElement,
+      { attributes: true, attributeFilter: ['data-theme', 'style'] }
+    );
+  } catch (e) { /* 單獨開檔不用同步 */ }
+})();
+</script>
+<script>
+// 簡報模式：點過互動頁之後，鍵盤焦點會留在這一格裡，講義頁收不到方向鍵，所以把翻頁鍵交還給講義頁
+document.addEventListener('keydown', function (e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End', 'Escape'].indexOf(e.key) < 0) return;
+  try {
+    var page = window.parent;
+    if (page === window || !page.document.body.classList.contains('pres-active')) return;
+    e.preventDefault();
+    page.document.dispatchEvent(new page.KeyboardEvent('keydown', { key: e.key, bubbles: true, cancelable: true }));
+  } catch (err) { /* 單獨開檔，或讀不到講義頁 */ }
+});
+</script>
+</body>
+</html>

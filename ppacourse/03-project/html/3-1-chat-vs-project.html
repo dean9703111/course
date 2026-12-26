@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>同一篇貼文做兩次：一般對話與專案</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  /* 字級全部用 rem：嵌進講義時，腳本會把這裡的根字級對齊講義頁（A1～A5 的設定），
+     所以 1rem = 講義頁的 1rem；單獨開檔時用下面的 22px（講義預設的 A3）。 */
+  html { font-size: 22px; }
+  html, body { margin: 0; padding: 0; }
+
+  /* 變數掛在 .cp 而不是 :root：講義列印時會把這份 HTML 攤平進頁面、不執行腳本，:root 與 body 的規則到時對不到。
+     攤平後 --bg-card 這些變數由講義頁提供，顏色跟著講義走。在 iframe 裡讀不到，用後面的淺色值，深色由 .cp-dark 換掉。 */
+  .cp {
+    --cp-card: var(--bg-card, #ffffff);
+    --cp-alt: var(--bg-card-alt, #f0f0f3);
+    --cp-text: var(--text, #1a1a2e);
+    --cp-dim: var(--text-dim, #5a5b6a);
+    --cp-line: var(--border, #d4d4d8);
+    --cp-paste: var(--accent, #ac5123);
+  }
+  .cp.cp-dark {
+    --cp-card: #181b25;
+    --cp-alt: #1e2130;
+    --cp-text: #e4e4e7;
+    --cp-dim: #8b8d9a;
+    --cp-line: #2a2d3a;
+    --cp-paste: #e8845a;
+  }
+
+  .cp, .cp * { box-sizing: border-box; }
+
+  .cp {
+    /* 只有兩個帶意思的顏色：橘＝要重貼，綠＝已經存好 */
+    --cp-kept: color-mix(in srgb, #35a56d 62%, var(--cp-text));
+    --cp-paste-bg: color-mix(in srgb, var(--cp-paste) 9%, var(--cp-card));
+    --cp-kept-bg: color-mix(in srgb, var(--cp-kept) 9%, var(--cp-card));
+
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    text-align: left;
+    color: var(--cp-text);
+    background: var(--cp-card);
+    border: 1px solid var(--cp-line);
+    border-radius: 12px;
+    padding: 0.6rem 0.75rem 0.65rem;
+    margin-bottom: 1px; /* 講義把 iframe 高度取整數，簡報縮放時會少不到 1px，沒留這 1px 會切到底框線 */
+  }
+
+  /* 一個詞組一個 inline-block：換行只發生在詞組之間，不會剩一個字掉到下一行 */
+  .cp-ph { display: inline-block; }
+
+  /* 會跟著狀態換的內容疊在同一格，格子大小由最大的那個決定，切換時高度不會跳 */
+  .cp-stack { display: grid; }
+  .cp-stack > * { grid-area: 1 / 1; min-width: 0; }
+
+  /* 基底樣式＝「專案、保濕露」的狀態，也就是列印的樣子，其他狀態都寫在下面的 media screen 裡。
+     不另外寫 media print：講義是在螢幕上量好高度才排列印頁，只有列印才變的高度會排不準。 */
+  .cp-chat, .cp-next, .cp-screen, .cp-dot { display: none; }
+
+  /* ===== 兩種做法：切換，順便比較這次要貼多少 ===== */
+  .cp-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1rem; }
+  .cp-hint { color: var(--cp-dim); font-weight: 500; }
+  .cp-modes { flex: 1 1 27rem; display: flex; gap: 0.5rem; }
+
+  .cp-mode, .cp-go { font: inherit; color: inherit; text-align: left; cursor: pointer; }
+  .cp-mode:focus-visible, .cp-go:focus-visible { outline: 3px solid var(--cp-text); outline-offset: 2px; }
+
+  .cp-mode {
+    flex: 1 1 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+    gap: 0 0.7rem;
+    min-height: 2.15rem;
+    padding: 0.25rem 0.7rem;
+    border: 2px solid;
+    border-radius: 10px;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .cp-mode-chat { --cp-me: var(--cp-paste); border-color: var(--cp-paste); background: var(--cp-paste-bg); }
+  .cp-mode-project { --cp-me: var(--cp-kept); border-color: var(--cp-kept); background: var(--cp-kept-bg); }
+  .cp-mode-name { flex: none; font-size: 1rem; font-weight: 700; }
+  .cp-num { color: var(--cp-me); font-size: 1rem; font-weight: 700; }
+
+  /* ===== 舞台：內容的位置不動，換的是外框 ===== */
+  .cp-stage { margin-top: 1.05rem; counter-reset: cp-n; }
+  .cp-box {
+    position: relative;
+    border: 2px solid var(--cp-dim);
+    border-radius: 12px;
+    padding: 0.9rem 0.7rem 0.5rem;
+    transition: background-color 0.2s, border-color 0.2s, border-radius 0.2s, padding 0.2s, margin 0.2s;
+  }
+  .cp-keep { border-color: var(--cp-kept); background: var(--cp-kept-bg); }
+  .cp-task { margin-top: 1rem; counter-reset: cp-n; }
+
+  /* 框的名字掛在左上，這一塊要不要貼掛在右上 */
+  .cp-where, .cp-tag {
+    position: absolute;
+    top: -1px;
+    transform: translateY(-50%);
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .cp-where { left: 0.6rem; justify-items: start; }
+  .cp-tag { right: 0.6rem; justify-items: end; }
+  .cp-where > *, .cp-tag > * { padding: 0.05rem 0.55rem; border: 2px solid var(--cp-me); border-radius: 100px; white-space: nowrap; }
+  .cp-where > * { --cp-me: var(--cp-dim); background: var(--cp-card); }
+  .cp-tag > * { --cp-me: var(--cp-text); background: var(--cp-me); color: var(--cp-card); }
+  .cp-keep .cp-tag > .cp-chat { --cp-me: var(--cp-paste); }
+  .cp-keep .cp-tag > .cp-project { --cp-me: var(--cp-kept); }
+  .cp-keep .cp-where > .cp-project { --cp-me: var(--cp-kept); color: var(--cp-kept); }
+
+  .cp-row { display: grid; grid-template-columns: 3.65rem minmax(0, 1fr); gap: 0.3rem; align-items: start; }
+  .cp-row + .cp-row { margin-top: 0.35rem; }
+  .cp-label { color: var(--cp-dim); font-size: 0.85rem; font-weight: 700; }
+  .cp-label-docs { padding-top: 0.2rem; }
+  .cp-keep .cp-label > .cp-project { color: var(--cp-kept); }
+
+  .cp-docs { display: flex; flex-wrap: wrap; gap: 0.35rem 0.4rem; }
+  .cp-doc {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.12rem 0.55rem 0.12rem 0.4rem;
+    border: 1.5px solid var(--cp-line);
+    border-radius: 8px;
+    background: var(--cp-card);
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .cp-ico { flex: none; width: 1rem; height: 1rem; color: var(--cp-dim); }
+
+  /* 提示詞一行一個號碼（折行不算新的一行），數得出要貼幾行 */
+  .cp-line { display: grid; grid-template-columns: 1rem minmax(0, 1fr); font-size: 0.85rem; text-wrap: pretty; }
+  .cp-line::before { counter-increment: cp-n; content: counter(cp-n); color: var(--cp-dim); font-weight: 500; }
+  .cp-task .cp-line { font-weight: 700; }
+
+  /* 還沒貼上的空位 */
+  .cp-slot {
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed var(--cp-dim);
+    border-radius: 8px;
+    font-weight: 700;
+  }
+  .cp-keep .cp-slot { border-color: var(--cp-paste); color: var(--cp-paste); }
+
+  /* ===== 這個狀態要看懂的一句話。列印時兩句並排 ===== */
+  .cp-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; margin-top: 0.55rem; line-height: 1.42; }
+  .cp-say { flex: 1 1 12rem; display: flex; gap: 1.5rem; }
+  .cp-say > .cp-project { display: block; flex: 1 1 0; }
+  .cp-say-main, .cp-say-more { display: block; }
+  .cp-say-main { font-size: 1rem; font-weight: 700; }
+  .cp-say-more { font-size: 0.85rem; }
+
+  /* ===== 螢幕上的互動。沒有腳本（講義列印的攤平版）時整段不生效 ===== */
+  @media screen {
+    .cp-js .cp-chat, .cp-js .cp-next, .cp-js .cp-screen { display: block; }
+    .cp-js .cp-slot { display: flex; }
+    .cp-js .cp-paper { display: none; }
+
+    .cp-js[data-mode="project"] .cp-chat { visibility: hidden; }
+    .cp-js[data-mode="chat"] .cp-project { visibility: hidden; }
+    .cp-js[data-day="next"] .cp-today { visibility: hidden; }
+    .cp-js[data-day="today"] .cp-next { visibility: hidden; }
+
+    /* 沒選的做法 */
+    .cp-js .cp-mode[aria-pressed="false"] { border-color: var(--cp-line); background: var(--cp-alt); }
+    .cp-js .cp-mode[aria-pressed="false"]:hover { border-color: var(--cp-dim); }
+    .cp-js .cp-dot {
+      display: block;
+      flex: none;
+      width: 0.9rem;
+      height: 0.9rem;
+      margin-right: -0.35rem;
+      border: 2px solid var(--cp-dim);
+      border-radius: 50%;
+      background: var(--cp-card);
+    }
+    .cp-js .cp-mode[aria-pressed="true"] .cp-dot { border: 0.27rem solid var(--cp-me); }
+
+    /* 一般對話：兩塊接成同一個輸入框，上面那塊每次都要重貼。
+       兩塊之間的留白加起來跟專案一樣是 2.4rem，框線粗細也不變，所以轉場時文字和整體高度都不會動 */
+    .cp-js[data-mode="chat"] .cp-keep {
+      padding-bottom: 1.15rem;
+      border-color: var(--cp-dim) var(--cp-dim) transparent;
+      border-radius: 12px 12px 0 0;
+      background: var(--cp-paste-bg);
+    }
+    .cp-js[data-mode="chat"] .cp-task {
+      margin-top: 0;
+      padding-top: 1.25rem;
+      border-top-color: transparent;
+      border-radius: 0 0 12px 12px;
+      counter-reset: none;
+    }
+    /* 接縫：左右兩條框線接起來，中間畫虛線 */
+    .cp-js[data-mode="chat"] .cp-task::before {
+      content: '';
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      top: -4px;
+      height: 4px;
+      border: solid var(--cp-dim);
+      border-width: 0 2px;
+      background: repeating-linear-gradient(90deg, var(--cp-dim) 0 6px, transparent 6px 11px) center / 100% 2px no-repeat;
+    }
+
+    /* 開新對話：一般對話的輸入框是空的，文件跟前四行都要再貼一次 */
+    .cp-js[data-mode="chat"][data-day="next"] .cp-keep .cp-lines { visibility: hidden; }
+    .cp-js[data-mode="chat"][data-day="next"] .cp-doc { border-style: dashed; border-color: var(--cp-paste); background: transparent; color: var(--cp-paste); }
+    .cp-js[data-mode="chat"][data-day="next"] .cp-ico { color: inherit; }
+
+    .cp-js .cp-say { display: grid; }
+    .cp-js .cp-go {
+      display: grid;
+      flex: none;
+      align-items: center;
+      min-height: 2.2rem;
+      padding: 0.35rem 0.75rem;
+      background: var(--cp-alt);
+      border: 2px solid var(--cp-dim);
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: border-color 0.2s;
+    }
+    .cp-js .cp-go:hover { border-color: var(--cp-text); }
+    .cp-js .cp-go .cp-ph { display: block; }
+  }
+
+  /* 寬版（簡報模式）：按鈕排成一列，高度才壓得下來 */
+  @media (min-width: 900px) {
+    .cp-js .cp-go .cp-ph { display: inline-block; }
+  }
+
+  /* iframe 窄於 660px（平板、收窄的視窗）：提示詞改成自然換行，照詞組斷反而更多列 */
+  @media (max-width: 660px) {
+    .cp-line .cp-ph { display: inline; }
+  }
+
+  /* 手機 */
+  @media (max-width: 480px) {
+    .cp { padding: 0.55rem 0.45rem 0.6rem; }
+    .cp-modes { flex-direction: column; gap: 0.4rem; }
+    .cp-mode { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .cp-mode-name, .cp-num { font-size: 0.9rem; }
+    .cp-wide { display: none; }
+    .cp-box { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .cp-row { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+    .cp-task .cp-label { display: none; }
+    .cp-where, .cp-tag { font-size: 0.8rem; }
+    .cp-where { left: 0.35rem; }
+    .cp-tag { right: 0.35rem; }
+    .cp-where > *, .cp-tag > * { padding-left: 0.35rem; padding-right: 0.35rem; }
+    .cp-js .cp-go { flex: 1 1 auto; padding-left: 0.5rem; padding-right: 0.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cp, .cp * { transition: none; }
+  }
+</style>
+</head>
+<body>
+<!-- 靜態標記就是「專案、保濕露」的狀態：講義列印時不執行腳本，印出來的就是這個樣子。螢幕上由腳本切到「一般對話」開始。 -->
+<div class="cp" id="cp" data-mode="project" data-day="today">
+
+  <div class="cp-top">
+    <div class="cp-hint">
+      <span class="cp-screen"><span class="cp-ph">點一種做法，</span><span class="cp-ph">看這次要貼多少東西</span></span>
+      <span class="cp-paper">同一篇貼文，這次要貼多少</span>
+    </div>
+    <div class="cp-modes" role="group" aria-label="兩種做法">
+      <button class="cp-mode cp-mode-chat" type="button" data-to="chat" aria-pressed="false">
+        <span class="cp-dot"></span>
+        <span class="cp-mode-name">一般對話</span>
+        <span class="cp-count cp-stack">
+          <span class="cp-num cp-today"><span class="cp-ph">3 份文件</span><span class="cp-ph">＋6 行</span></span>
+          <span class="cp-num cp-next"><span class="cp-ph">3 份文件</span><span class="cp-ph">＋4 行</span><span class="cp-ph">＋新任務</span></span>
+        </span>
+      </button>
+      <button class="cp-mode cp-mode-project" type="button" data-to="project" aria-pressed="true">
+        <span class="cp-dot"></span>
+        <span class="cp-mode-name">專案</span>
+        <span class="cp-count cp-stack">
+          <span class="cp-today">只要 <span class="cp-num">2 行</span></span>
+          <span class="cp-next">只要<span class="cp-num cp-ph">新任務</span></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div class="cp-stage">
+    <!-- 三份文件＋前四行 -->
+    <div class="cp-box cp-keep">
+      <div class="cp-where cp-stack">
+        <span class="cp-chat cp-today">輸入框</span>
+        <span class="cp-chat cp-next"><span class="cp-wide">輸入框（</span>新對話<span class="cp-wide">）</span></span>
+        <span class="cp-project">專案</span>
+      </div>
+      <div class="cp-tag cp-stack">
+        <span class="cp-chat cp-today">每次都要重貼</span>
+        <span class="cp-chat cp-next">又要再貼一次</span>
+        <span class="cp-project cp-today">已經存好</span>
+        <span class="cp-project cp-next">還在，不用重貼</span>
+      </div>
+      <div class="cp-row">
+        <div class="cp-label cp-label-docs cp-stack">
+          <span class="cp-chat">附件</span>
+          <span class="cp-project">背景資訊</span>
+        </div>
+        <div class="cp-docs">
+          <span class="cp-doc"><svg class="cp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>品牌語氣指南</span>
+          <span class="cp-doc"><svg class="cp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>產品規格表</span>
+          <span class="cp-doc"><svg class="cp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>文案範例</span>
+        </div>
+      </div>
+      <div class="cp-row">
+        <div class="cp-label cp-stack">
+          <span class="cp-chat">提示詞</span>
+          <span class="cp-project">指示</span>
+        </div>
+        <div class="cp-stack">
+          <div class="cp-lines">
+            <div class="cp-line"><span>扮演保養品牌「初晞」的社群文案小編。</span></div>
+            <div class="cp-line"><span><span class="cp-ph">語氣與禁用字以我上傳的「品牌語氣指南」為準，</span><span class="cp-ph">成分與功效</span><span class="cp-ph">只能引用「產品規格表」，</span><span class="cp-ph">貼文結構參考「文案範例」。</span></span></div>
+            <div class="cp-line"><span><span class="cp-ph">規格表沒寫的不要自己補，</span><span class="cp-ph">折扣與贈品我沒提供就先問我。</span></span></div>
+            <div class="cp-line"><span><span class="cp-ph">200 字以內，</span><span class="cp-ph">短句、一行一個重點，</span><span class="cp-ph">最後列出這篇引用了規格表的哪些資訊。</span></span></div>
+          </div>
+          <div class="cp-slot cp-chat cp-next">前四行</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 真正的任務 -->
+    <div class="cp-box cp-task">
+      <div class="cp-where cp-stack">
+        <span class="cp-project cp-today">輸入框</span>
+        <span class="cp-project cp-next"><span class="cp-wide">輸入框（</span>新對話<span class="cp-wide">）</span></span>
+      </div>
+      <div class="cp-tag cp-stack"><span>這次的任務</span></div>
+      <div class="cp-row">
+        <div class="cp-label"><span class="cp-project">提示詞</span></div>
+        <div class="cp-stack">
+          <div class="cp-lines cp-today">
+            <div class="cp-line"><span><span class="cp-ph">幫「保濕露」寫一篇粉專貼文，</span><span class="cp-ph">主打夏天用也清爽不黏。</span></span></div>
+            <div class="cp-line"><span><span class="cp-ph">檔期：買 2 入送保濕面膜 2 片；</span><span class="cp-ph">留言關鍵字【水嫩夏天】。</span></span></div>
+          </div>
+          <div class="cp-slot cp-next">防曬乳貼文的任務</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cp-foot">
+    <div class="cp-say cp-stack" aria-live="polite">
+      <div class="cp-chat cp-today">
+        <span class="cp-say-main"><span class="cp-ph">真正的任務，</span><span class="cp-ph">其實只有最後兩行</span></span>
+        <span class="cp-say-more"><span class="cp-ph">前四行是在告訴 AI 它是誰、</span><span class="cp-ph">每份文件怎麼用、</span><span class="cp-ph">哪些事情不能做</span></span>
+      </div>
+      <div class="cp-project cp-today">
+        <span class="cp-say-main"><span class="cp-ph">規則放在指示，</span><span class="cp-ph">資訊放在背景</span></span>
+        <span class="cp-say-more"><span class="cp-ph">三份文件跟說明</span><span class="cp-ph">都已經存好，</span><span class="cp-ph">這次貼上要執行的任務就好</span></span>
+      </div>
+      <div class="cp-chat cp-next">
+        <span class="cp-say-main"><span class="cp-ph">一般對話</span><span class="cp-ph">每次都要重貼背景</span></span>
+        <span class="cp-say-more"><span class="cp-ph">開新對話後，</span><span class="cp-ph">參考文件跟前面那些指令</span><span class="cp-ph">又要再貼一次</span></span>
+      </div>
+      <div class="cp-project cp-next">
+        <span class="cp-say-main"><span class="cp-ph">專案只要說</span><span class="cp-ph">這次要做什麼</span></span>
+        <span class="cp-say-more"><span class="cp-ph">在專案中的所有對話，</span><span class="cp-ph">AI 都會用同一份背景來回答</span></span>
+      </div>
+    </div>
+    <button class="cp-go cp-stack cp-screen" type="button" id="cp-go">
+      <span class="cp-today"><span class="cp-ph">明天要寫防曬乳的貼文，</span><span class="cp-ph">開新對話</span></span>
+      <span class="cp-next">回到保濕露的貼文</span>
+    </button>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('cp');
+  var modes = Array.prototype.slice.call(root.querySelectorAll('.cp-mode'));
+
+  // mode：chat 一般對話／project 專案。day：today 保濕露／next 明天的防曬乳
+  function show(mode, day) {
+    root.dataset.mode = mode;
+    root.dataset.day = day;
+    modes.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.to === mode));
+    });
+  }
+
+  modes.forEach(function (b) {
+    b.addEventListener('click', function () { show(b.dataset.to, root.dataset.day); });
+  });
+  document.getElementById('cp-go').addEventListener('click', function () {
+    show(root.dataset.mode, root.dataset.day === 'today' ? 'next' : 'today');
+  });
+
+  root.classList.add('cp-js');
+  show('chat', 'today');
+
+  // ===== 跟講義頁同步：深淺色（data-theme 是 light 用淺色，其餘深色）與字級（A1～A5）；單獨開檔用淺色 =====
+  if (window.parent === window) return;
+  try {
+    var page = window.parent.document.documentElement;
+    var syncWithPage = function () {
+      root.classList.toggle('cp-dark', page.getAttribute('data-theme') !== 'light');
+      document.documentElement.style.fontSize = window.parent.getComputedStyle(page).fontSize;
+    };
+    syncWithPage();
+    new MutationObserver(syncWithPage).observe(page, { attributes: true, attributeFilter: ['data-theme', 'style'] });
+  } catch (e) { /* 讀不到父頁：維持淺色與 22px */ }
+})();
+</script>
+<script>
+// 簡報模式：點過互動頁之後，鍵盤焦點會留在這一格裡，講義頁收不到方向鍵，所以把翻頁鍵交還給講義頁
+document.addEventListener('keydown', function (e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End', 'Escape'].indexOf(e.key) < 0) return;
+  try {
+    var page = window.parent;
+    if (page === window || !page.document.body.classList.contains('pres-active')) return;
+    e.preventDefault();
+    page.document.dispatchEvent(new page.KeyboardEvent('keydown', { key: e.key, bubbles: true, cancelable: true }));
+  } catch (err) { /* 單獨開檔，或讀不到講義頁 */ }
+});
+</script>
+</body>
+</html>

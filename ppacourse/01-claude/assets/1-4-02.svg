@@ -8,21 +8,27 @@
   <rect width="1280" height="720" fill="#FFF8F3"/>
   <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">先看來源，再相信</text>
 
-  <!-- 左：兩個錯誤來源 -->
-  <rect x="72" y="204" width="500" height="130" rx="26" fill="#F1E7DE"/>
-  <rect x="72" y="192" width="500" height="130" rx="26" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
-  <circle cx="132" cy="257" r="30" fill="#1B1613"/>
-  <path d="M120 245 L144 269 M144 245 L120 269" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
-  <text x="184" y="271" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">免費、付費有落差</text>
+  <!-- 左：三個錯誤來源 -->
+  <rect x="72" y="179" width="500" height="110" rx="26" fill="#F1E7DE"/>
+  <rect x="72" y="167" width="500" height="110" rx="26" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <circle cx="132" cy="222" r="28" fill="#1B1613"/>
+  <path d="M120 210 L144 234 M144 210 L120 234" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+  <text x="184" y="236" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">模型有落差</text>
 
-  <rect x="72" y="394" width="500" height="130" rx="26" fill="#F1E7DE"/>
-  <rect x="72" y="382" width="500" height="130" rx="26" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
-  <circle cx="132" cy="447" r="30" fill="#1B1613"/>
-  <path d="M120 435 L144 459 M144 435 L120 459" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
-  <text x="184" y="461" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">網路資料可能過時</text>
+  <rect x="72" y="309" width="500" height="110" rx="26" fill="#F1E7DE"/>
+  <rect x="72" y="297" width="500" height="110" rx="26" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <circle cx="132" cy="352" r="28" fill="#1B1613"/>
+  <path d="M120 340 L144 364 M144 340 L120 364" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+  <text x="184" y="366" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">訓練資料過時</text>
+
+  <rect x="72" y="439" width="500" height="110" rx="26" fill="#F1E7DE"/>
+  <rect x="72" y="427" width="500" height="110" rx="26" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <circle cx="132" cy="482" r="28" fill="#1B1613"/>
+  <path d="M120 470 L144 494 M144 470 L120 494" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+  <text x="184" y="496" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">網路有假資料</text>
 
   <!-- 箭頭 -->
-  <path d="M580 257 H630 L690 352 M580 447 H630 L690 352 M690 352 H752" fill="none" stroke="#1B1613" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M580 222 H630 L690 352 M580 352 H690 M580 482 H630 L690 352 M690 352 H752" fill="none" stroke="#1B1613" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M748 324 L796 352 L748 380 Z" fill="#1B1613" stroke="#1B1613" stroke-width="4" stroke-linejoin="round"/>
 
   <!-- 右：放大鏡＋打勾 -->

@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="generator" content="course-page-generator f261c132">
+  <meta name="generator" content="course-page-generator ddcefcbe-dirty">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -5879,6 +5879,116 @@
       line-height: 1.75
     }
 
+    /* ===== POPUP LINK（[文字](網址){popup}：在本頁開視窗） ===== */
+    a.popup-link {
+      display: inline-block;
+      margin: .2em .4em;
+      padding: .1em .75em;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      background: rgb(var(--accent-rgb) / .1);
+      font-weight: 600;
+      line-height: 1.5;
+      text-decoration: none;
+      transition: background .2s;
+    }
+
+    a.popup-link::after {
+      content: '⧉';
+      margin-left: .35em;
+      font-size: .85em;
+    }
+
+    a.popup-link:hover {
+      background: rgb(var(--accent-rgb) / .22)
+    }
+
+    /* flow 的底色比較深，按鈕改用卡片底色，字才夠清楚 */
+    .flow-step a.popup-link {
+      background: var(--bg-card)
+    }
+
+    .popup-dialog {
+      width: min(980px, 94vw);
+      height: 90vh;
+      height: 90dvh;
+      max-width: none;
+      max-height: none;
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    .popup-dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .popup-dialog::backdrop {
+      background: rgba(0, 0, 0, .65)
+    }
+
+    .popup-bar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: .5rem .6rem .5rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: .9rem;
+    }
+
+    .popup-bar strong {
+      flex: 1
+    }
+
+    .popup-bar a {
+      font-size: .85em;
+      white-space: nowrap;
+    }
+
+    .popup-bar button {
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: inherit;
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+
+    .popup-bar button:hover {
+      background: rgb(var(--accent-rgb) / .15);
+      color: var(--accent)
+    }
+
+    .popup-dialog iframe {
+      flex: 1;
+      width: 100%;
+      border: 0;
+    }
+
+    @media(max-width:640px) {
+      .popup-dialog {
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        border: 0;
+        border-radius: 0;
+      }
+
+      .popup-bar {
+        gap: .5rem;
+        padding-left: 1rem;
+        font-size: .75rem;
+      }
+    }
+
     /* ===== FEEDBACK DASHBOARD（[feedback] 回饋儀表板：按鈕＋加寬 modal） ===== */
     .feedback-wrap {
       margin: 1.5rem 0
@@ -7185,7 +7295,7 @@ a.cx-row-head:hover, a.cx-top-title:hover { color: var(--text); }
         <h1>終極實戰</h1>
         <p>把需求寫成規格、用 Git 留下存檔點，請 Claude Code 做出網頁，再用 GitHub Pages 公開成手機也打得開的網址。每一步都自己確認過才放行</p>
         <div class="cx-draft-note"><b>課程設計中</b><span>這一章完成後，會直接開放在這個網址</span></div>
-        <a class="cx-start" href="../01-claude/">先看第 1 章：認識 Claude<svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="cx-start" href="../03-project/">先看第 3 章：Project<svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
       <svg class="cx-draft-art" viewBox="0 0 320 300" aria-hidden="true">
         <rect class="cx-da-page" x="40" y="24" width="210" height="252" rx="14"/>
@@ -7210,7 +7320,7 @@ a.cx-row-head:hover, a.cx-top-title:hover { color: var(--text); }
   
   <nav class="cx-pager" aria-label="上下章">
     <a class="cx-prev" role="link" aria-disabled="true" data-soon><span class="cx-num" aria-hidden="true">10</span><span class="cx-pg-t"><span class="cx-dir"><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>上一章<span class="cx-tag">設計中</span></span><span class="cx-ttl">Claude Code 終端機</span><small>裝好 Claude Code，動手前先設好三道安全防線，用 Rule、Skill、Command 讓它照你的方式工作，再把同一份 Skill 帶到其他 AI 工具</small></span></a>
-    <div class="cx-pager-map"><a class="cx-pg-t" href="../"><span class="cx-dir">第 11 章／共 11 章</span><span class="cx-ttl">回課程地圖<svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><svg class="cx-route" viewBox="0 0 440 92" aria-hidden="true"><path class="cx-rt-done" d="M22 78C42 78 42 56 62 56C82 56 82 78 101 78C121 78 121 56 141 56C161 56 161 78 180 78C200 78 200 56 220 56C240 56 240 78 260 78C280 78 280 56 299 56C319 56 319 78 339 78C359 78 359 56 378 56C398 56 398 78 418 78"/><a class="cx-rt-stop" href="../01-claude/" tabindex="-1" data-n="01" data-tip="認識 Claude"><circle class="cx-rt-hit" cx="22" cy="78" r="17"/><circle class="cx-rt-on" cx="22" cy="78" r="5"/></a><a class="cx-rt-stop" data-soon tabindex="-1" data-n="02" data-tip="Connector"><circle class="cx-rt-hit" cx="62" cy="56" r="17"/><circle class="cx-rt-on" cx="62" cy="56" r="5"/></a><a class="cx-rt-stop" data-soon tabindex="-1" data-n="03" data-tip="Project"><circle class="cx-rt-hit" cx="101" cy="78" r="17"/><circle class="cx-rt-on" cx="101" cy="78" r="5"/></a><a class="cx-rt-stop" data-soon tabindex="-1" data-n="04" data-tip="Skill"><circle class="cx-rt-hit" cx="141" cy="56" r="17"/><circle class="cx-rt-on" cx="141" cy="56" r="5"/></a><a class="cx-rt-stop" data-soon tabindex="-1" data-n="05" data-tip="Cowork"><circle class="cx-rt-hit" cx="180" cy="78" r="17"/><circle class="cx-rt-on" cx="180" cy="78" r="5"/></a><a class="cx-rt-stop" data-soon tabindex="-1" data-n="06" data-tip="多工具串接實戰"><circle class="cx-rt-hit" cx="220" cy="56" r="17"/><circle class="cx-rt-on" cx="220" cy="56" r="5"/></a><a class="cx-rt-stop" data-soon tabindex="-1" data-n="07" data-tip="排程任務 + Dispatch"><circle class="cx-rt-hit" cx="260" cy="78" r="17"/><circle class="cx-rt-on" cx="260" cy="78" r="5"/></a><a class="cx-rt-stop" data-soon tabindex="-1" data-n="08" data-tip="上半場總結"><circle class="cx-rt-hit" cx="299" cy="56" r="17"/><circle class="cx-rt-on" cx="299" cy="56" r="5"/></a><a class="cx-rt-stop" data-soon tabindex="-1" data-n="09" data-tip="Vibe Coding 入門"><circle class="cx-rt-hit" cx="339" cy="78" r="17"/><circle class="cx-rt-on" cx="339" cy="78" r="5"/></a><a class="cx-rt-stop" data-soon tabindex="-1" data-n="10" data-tip="Claude Code 終端機"><circle class="cx-rt-hit" cx="378" cy="56" r="17"/><circle class="cx-rt-on" cx="378" cy="56" r="5"/></a><a class="cx-rt-stop" data-here tabindex="-1" data-n="11" data-tip="終極實戰"><circle class="cx-rt-hit" cx="418" cy="78" r="17"/><circle class="cx-rt-on" cx="418" cy="78" r="5"/><g class="cx-rt-pin"><path d="M418 71c-4-8-16-13-16-25a16 16 0 0 1 32 0c0 12-12 17-16 25z"/><text x="418" y="52" text-anchor="middle">11</text></g></a></svg></div>
+    <div class="cx-pager-map"><a class="cx-pg-t" href="../"><span class="cx-dir">第 11 章／共 11 章</span><span class="cx-ttl">回課程地圖<svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><svg class="cx-route" viewBox="0 0 440 92" aria-hidden="true"><path class="cx-rt-done" d="M22 78C42 78 42 56 62 56C82 56 82 78 101 78C121 78 121 56 141 56C161 56 161 78 180 78C200 78 200 56 220 56C240 56 240 78 260 78C280 78 280 56 299 56C319 56 319 78 339 78C359 78 359 56 378 56C398 56 398 78 418 78"/><a class="cx-rt-stop" href="../01-claude/" tabindex="-1" data-n="01" data-tip="認識 Claude"><circle class="cx-rt-hit" cx="22" cy="78" r="17"/><circle class="cx-rt-on" cx="22" cy="78" r="5"/></a><a class="cx-rt-stop" href="../02-connector/" tabindex="-1" data-n="02" data-tip="Connector"><circle class="cx-rt-hit" cx="62" cy="56" r="17"/><circle class="cx-rt-on" cx="62" cy="56" r="5"/></a><a class="cx-rt-stop" href="../03-project/" tabindex="-1" data-n="03" data-tip="Project"><circle class="cx-rt-hit" cx="101" cy="78" r="17"/><circle class="cx-rt-on" cx="101" cy="78" r="5"/></a><a class="cx-rt-stop" data-soon tabindex="-1" data-n="04" data-tip="Skill"><circle class="cx-rt-hit" cx="141" cy="56" r="17"/><circle class="cx-rt-on" cx="141" cy="56" r="5"/></a><a class="cx-rt-stop" data-soon tabindex="-1" data-n="05" data-tip="Cowork"><circle class="cx-rt-hit" cx="180" cy="78" r="17"/><circle class="cx-rt-on" cx="180" cy="78" r="5"/></a><a class="cx-rt-stop" data-soon tabindex="-1" data-n="06" data-tip="多工具串接實戰"><circle class="cx-rt-hit" cx="220" cy="56" r="17"/><circle class="cx-rt-on" cx="220" cy="56" r="5"/></a><a class="cx-rt-stop" data-soon tabindex="-1" data-n="07" data-tip="排程任務 + Dispatch"><circle class="cx-rt-hit" cx="260" cy="78" r="17"/><circle class="cx-rt-on" cx="260" cy="78" r="5"/></a><a class="cx-rt-stop" data-soon tabindex="-1" data-n="08" data-tip="上半場總結"><circle class="cx-rt-hit" cx="299" cy="56" r="17"/><circle class="cx-rt-on" cx="299" cy="56" r="5"/></a><a class="cx-rt-stop" data-soon tabindex="-1" data-n="09" data-tip="Vibe Coding 入門"><circle class="cx-rt-hit" cx="339" cy="78" r="17"/><circle class="cx-rt-on" cx="339" cy="78" r="5"/></a><a class="cx-rt-stop" data-soon tabindex="-1" data-n="10" data-tip="Claude Code 終端機"><circle class="cx-rt-hit" cx="378" cy="56" r="17"/><circle class="cx-rt-on" cx="378" cy="56" r="5"/></a><a class="cx-rt-stop" data-here tabindex="-1" data-n="11" data-tip="終極實戰"><circle class="cx-rt-hit" cx="418" cy="78" r="17"/><circle class="cx-rt-on" cx="418" cy="78" r="5"/><g class="cx-rt-pin"><path d="M418 71c-4-8-16-13-16-25a16 16 0 0 1 32 0c0 12-12 17-16 25z"/><text x="418" y="52" text-anchor="middle">11</text></g></a></svg></div>
   </nav>
 
   <footer class="footer">

@@ -6,7 +6,7 @@
     </linearGradient>
   </defs>
   <rect width="1280" height="720" fill="#FFF8F3"/>
-  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">建專案、貼指示、放文件</text>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">建專案、貼指令、傳文件</text>
 
   <!-- 步驟一：新增專案 -->
   <ellipse cx="220" cy="606" rx="140" ry="12" fill="#1B1613" opacity="0.08"/>
@@ -25,7 +25,7 @@
   <path d="M384 400 H414" stroke="#8A7D73" stroke-width="8" stroke-linecap="round"/>
   <path d="M412 388 L428 400 L412 412 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
 
-  <!-- 步驟二：貼上指示 -->
+  <!-- 步驟二：貼上指令 -->
   <ellipse cx="588" cy="606" rx="140" ry="12" fill="#1B1613" opacity="0.08"/>
   <rect x="440" y="230" width="296" height="360" rx="24" fill="#F1E7DE"/>
   <rect x="440" y="220" width="296" height="360" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
@@ -38,13 +38,13 @@
   <rect x="534" y="372" width="72" height="8" rx="4" fill="#F1E7DE"/>
   <rect x="534" y="396" width="48" height="10" rx="5" fill="#1B1613"/>
   <rect x="534" y="416" width="96" height="8" rx="4" fill="#F1E7DE"/>
-  <text x="588" y="544" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">貼上指示</text>
+  <text x="588" y="544" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">貼上指令</text>
 
   <!-- 箭頭 -->
   <path d="M752 400 H782" stroke="#F6630F" stroke-width="8" stroke-linecap="round"/>
   <path d="M780 388 L796 400 L780 412 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
 
-  <!-- 步驟三：上傳參考文件 -->
+  <!-- 步驟三：上傳三份文件 -->
   <ellipse cx="1008" cy="630" rx="190" ry="14" fill="#1B1613" opacity="0.08"/>
   <rect x="808" y="208" width="400" height="400" rx="28" fill="#B3470B"/>
   <rect x="808" y="196" width="400" height="400" rx="28" fill="url(#og)"/>
@@ -58,5 +58,5 @@
   <rect x="896" y="414" width="224" height="70" rx="18" fill="#B3470B"/>
   <rect x="896" y="404" width="224" height="70" rx="18" fill="#FFFFFF"/>
   <rect x="920" y="432" width="176" height="14" rx="7" fill="#FFE5D4"/>
-  <text x="1008" y="544" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">上傳參考文件</text>
+  <text x="1008" y="544" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">上傳三份文件</text>
 </svg>

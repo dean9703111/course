@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>上市時程表：一項工作延誤，會影響誰</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  /* 字級全部用 rem：嵌進講義時，腳本會把這裡的根字級對齊講義頁（A1～A5 的設定），
+     所以 1rem = 講義頁的 1rem；單獨開檔時用下面的 22px（講義預設的 A3）。 */
+  html { font-size: 22px; }
+  html, body { margin: 0; padding: 0; }
+
+  /* 變數掛在 .sc 而不是 :root：講義列印模式會把這份 HTML 攤平進頁面、不執行腳本，:root 與 body 的規則到時對不到。
+     攤平後 --bg-card 這些變數由講義頁提供，列印的深淺色就跟著講義走；在 iframe 裡讀不到，用後面的淺色值，深色由 .sc-dark 換掉。 */
+  .sc {
+    --sc-card: var(--bg-card, #ffffff);
+    --sc-alt: var(--bg-card-alt, #f0f0f3);
+    --sc-text: var(--text, #1a1a2e);
+    --sc-dim: var(--text-dim, #5a5b6a);
+    --sc-acc: var(--accent, #ac5123);
+    --sc-line: var(--border, #d4d4d8);
+  }
+  .sc.sc-dark {
+    --sc-card: #181b25;
+    --sc-alt: #1e2130;
+    --sc-text: #e4e4e7;
+    --sc-dim: #8b8d9a;
+    --sc-acc: #e8845a;
+    --sc-line: #2a2d3a;
+  }
+
+  .sc, .sc * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .sc {
+    container-type: inline-size;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.25;
+    text-align: left;
+    text-spacing-trim: trim-start;
+    color: var(--sc-text);
+    background: var(--sc-card);
+    border: 1px solid var(--sc-line);
+    border-radius: 12px;
+    padding: 0.55rem;
+  }
+
+  /* 一個詞組一個 inline-block：換行只發生在詞組之間，不會剩一個字掉到下一行 */
+  .sc-ph { display: inline-block; }
+
+  /* ===== 版面：t 操作提示｜a 產品｜b 包裝、生產｜c 行銷｜d 通路、上市｜p 結果｜n 資料來源 =====
+     窄螢幕是一直欄，結果接在點的那一項下面（順序由腳本給）；其他寬度的排法寫在最後面 */
+  .sc-in { display: flex; flex-direction: column; gap: 0.3rem; }
+  .sc-col { display: contents; }
+  .sc-top { grid-area: t; order: -1; }
+  .sc-a { grid-area: a; }
+  .sc-b { grid-area: b; }
+  .sc-c { grid-area: c; }
+  .sc-d { grid-area: d; }
+  .sc-panel { grid-area: p; }
+  .sc-note { grid-area: n; order: 99; }
+
+  .sc-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.3rem 0.8rem; }
+  .sc-hint { font-size: 1rem; font-weight: 700; }
+
+  .sc button { font: inherit; color: inherit; text-align: left; cursor: pointer; }
+  .sc button:focus-visible { outline: 3px solid var(--sc-acc); outline-offset: 2px; }
+
+  .sc-week {
+    min-height: 2rem;
+    padding: 0.2rem 0.8rem;
+    background: var(--sc-card);
+    border: 2px solid var(--sc-dim);
+    border-radius: 100px;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .sc .sc-week { font-weight: 700; }
+  .sc .sc-week:hover { border-color: var(--sc-acc); }
+  .sc .sc-week[aria-pressed="true"] { background: var(--sc-acc); border-color: var(--sc-acc); color: var(--sc-card); }
+
+  /* ===== 工作 ===== */
+  .sc-phase { margin-top: 0.2rem; font-size: 0.8rem; font-weight: 700; color: var(--sc-dim); }
+  .sc-task {
+    display: block;
+    width: 100%;
+    padding: 0.22rem 0.3rem;
+    background: var(--sc-card);
+    border: 2px solid var(--sc-line);
+    border-radius: 8px;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .sc-name { display: block; font-weight: 700; }
+  .sc-meta { display: flex; flex-wrap: wrap; column-gap: 0.25rem; font-size: 0.8rem; font-weight: 500; }
+  .sc-st { margin-left: auto; }
+  .sc-tbd { text-decoration: underline dotted; text-underline-offset: 0.2em; }
+
+  /* ===== 標示：選到的、最先受影響、再往後受影響、前置工作，其餘變淡 ===== */
+  .sc .sc-off { color: var(--sc-dim); }
+  .sc-off .sc-name { font-weight: 500; }
+  .sc-ver { min-width: 4.15rem; } /* 數字粗細不同會差 1px，固定寬度，變淡時才不會跟著換行 */
+  .sc .sc-sel { background: var(--sc-acc); border-color: var(--sc-acc); color: var(--sc-card); }
+  .sc .sc-l1 { background: color-mix(in srgb, var(--sc-acc) 20%, var(--sc-card)); border-color: var(--sc-acc); }
+  .sc .sc-l2 { background: color-mix(in srgb, var(--sc-acc) 8%, var(--sc-card)); border-color: color-mix(in srgb, var(--sc-acc) 40%, var(--sc-card)); }
+  .sc .sc-pre { border: 2px dashed var(--sc-dim); }
+  .sc .sc-nx { border-color: var(--sc-dim); }
+  .sc .sc-task:hover { border-color: var(--sc-acc); }
+
+  /* ===== 結果：每一種狀態疊在同一格，格子的大小由最大的那個決定，切換時高度不會跳 ===== */
+  .sc-panel { display: grid; padding: 0.4rem 0.45rem; background: var(--sc-alt); border-radius: 8px; }
+  .sc-res { grid-area: 1 / 1; min-width: 0; display: grid; gap: 0.3rem 0.9rem; align-content: start; }
+  .sc-live .sc-res { visibility: hidden; }
+  .sc-live .sc-on { visibility: visible; }
+  .sc-title { font-size: 1rem; font-weight: 700; }
+  .sc-side { display: grid; gap: 0.3rem; align-content: start; min-width: 0; }
+  .sc-h { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.3rem; font-weight: 700; }
+  .sc-key { flex: none; width: 0.8rem; height: 0.8rem; border: 2px solid var(--sc-line); border-radius: 4px; }
+  .sc-why { font-size: 0.8rem; font-weight: 500; color: var(--sc-dim); }
+  .sc-row { display: flex; justify-content: space-between; gap: 0.3rem; font-size: 0.85rem; font-weight: 500; }
+  .sc-row > :last-child { flex: none; }
+
+  .sc-note { font-size: 0.8rem; line-height: 1.4; }
+  .sc-src { display: flex; flex-wrap: wrap; column-gap: 0.8rem; color: var(--sc-dim); }
+
+  @container (min-width: 19.9rem) {
+    .sc-in { display: grid; gap: 0.4rem 0.35rem; grid-template-columns: 1fr 1fr; grid-template-areas: "t t" "p p" "a c" "b d" "b n"; grid-template-rows: auto auto auto auto 1fr; }
+    .sc-col { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+    .sc-phase:first-child { margin-top: 0; }
+    .sc-res { grid-template-columns: minmax(8.4rem, 1fr) minmax(9.6rem, 1.2fr); }
+    .sc-title { grid-column: 1 / -1; }
+  }
+  @container (min-width: 28.6rem) {
+    .sc-in { grid-template-columns: 1fr 1fr 10.6rem; grid-template-areas: "t t t" "a c p" "b d p" "b d n"; grid-template-rows: auto auto auto 1fr; }
+    .sc-res { grid-template-columns: minmax(0, 1fr); }
+  }
+  @container (min-width: 37.1rem) {
+    .sc-in { grid-template-columns: 8fr 8.6fr 9.7fr 9.8fr; grid-template-areas: "t t t t" "a b c d" "a b p p" "n n p p"; }
+    .sc-res { grid-template-columns: minmax(8.4rem, 1fr) minmax(9.6rem, 1.2fr); }
+  }
+  @container (min-width: 45.1rem) {
+    .sc-in { grid-template-columns: 7.85fr 8.9fr 8.05fr 8.3fr 10.6fr; grid-template-areas: "t t t t t" "a b c d p" "a b n n p"; grid-template-rows: auto auto 1fr; }
+    .sc-live .sc-in { min-height: 21.9rem; } /* 這種排法在每個寬度都一樣高：簡報縮放會改變寬度，高度跟著變的話，翻頁回來底部會被切掉 */
+    .sc-res { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* 列印與攤平版沒有腳本，操作提示和按鈕用不到 */
+  .sc:not(.sc-live) .sc-top { display: none; }
+  @media print {
+    .sc-top { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="sc" id="sc">
+<div class="sc-in">
+
+  <div class="sc-top">
+    <div class="sc-hint"><span class="sc-ph">點一個工作，</span><span class="sc-ph">看它延誤會影響誰</span></div>
+    <button class="sc-week" id="sc-week" type="button" aria-pressed="false">這週該追誰</button>
+  </div>
+
+  <div class="sc-col sc-a">
+    <div class="sc-phase">產品</div>
+    <button class="sc-task sc-off" type="button" aria-pressed="false">
+      <span class="sc-name"><span class="sc-ph">配方定稿</span><span class="sc-ph sc-ver">（第 4 版）</span></span>
+      <span class="sc-meta"><span class="sc-who">陳冠宏</span><span class="sc-due">7/24</span><span class="sc-st">完成</span></span>
+    </button>
+    <button class="sc-task sc-off" type="button" aria-pressed="false" data-pre="配方定稿">
+      <span class="sc-name"><span class="sc-ph">規格與</span><span class="sc-ph">售價定案</span></span>
+      <span class="sc-meta"><span class="sc-who">王若晴</span><span class="sc-due">8/5</span><span class="sc-st">完成</span></span>
+    </button>
+    <button class="sc-task sc-off" type="button" aria-pressed="false" data-pre="配方定稿">
+      <span class="sc-name"><span class="sc-ph">功效與安定性</span><span class="sc-ph">測試報告</span></span>
+      <span class="sc-meta"><span class="sc-who">陳冠宏</span><span class="sc-due">9/4</span><span class="sc-st">進行中</span></span>
+    </button>
+    <button class="sc-task sc-off" type="button" aria-pressed="false" data-pre="功效與安定性測試報告">
+      <span class="sc-name"><span class="sc-ph">產品標示與</span><span class="sc-ph">廣告用語審核</span></span>
+      <span class="sc-meta"><span class="sc-who">周佩珊</span><span class="sc-due">9/11</span><span class="sc-st">未開始</span></span>
+    </button>
+  </div>
+
+  <div class="sc-col sc-b">
+    <div class="sc-phase">包裝</div>
+    <button class="sc-task sc-off" type="button" aria-pressed="false" data-pre="規格與售價定案">
+      <span class="sc-name"><span class="sc-ph">包裝設計第一版</span><span class="sc-ph">（按壓瓶）</span></span>
+      <span class="sc-meta"><span class="sc-who">林怡君</span><span class="sc-due">8/14</span><span class="sc-st">完成</span></span>
+    </button>
+    <button class="sc-task sc-pre" type="button" aria-pressed="false">
+      <span class="sc-name"><span class="sc-ph">包裝改版</span><span class="sc-ph">（旋蓋瓶）</span></span>
+      <span class="sc-meta"><span class="sc-who">林怡君</span><span class="sc-due">8/28</span><span class="sc-st">完成</span></span>
+    </button>
+    <button class="sc-task sc-sel" type="button" aria-pressed="true" data-pre="包裝改版（旋蓋瓶）">
+      <span class="sc-name"><span class="sc-ph">包裝打樣</span></span>
+      <span class="sc-meta"><span class="sc-who">林怡君</span><span class="sc-due">9/11</span><span class="sc-st">進行中</span></span>
+    </button>
+    <div class="sc-phase">生產</div>
+    <button class="sc-task sc-l1" type="button" aria-pressed="false" data-pre="包裝打樣、產品標示與廣告用語審核">
+      <span class="sc-name"><span class="sc-ph">量產下單</span></span>
+      <span class="sc-meta"><span class="sc-who">黃志偉</span><span class="sc-due">9/15</span><span class="sc-st">未開始</span></span>
+    </button>
+    <button class="sc-task sc-l2" type="button" aria-pressed="false" data-pre="量產下單">
+      <span class="sc-name"><span class="sc-ph">首批量產</span><span class="sc-ph">與入庫</span></span>
+      <span class="sc-meta"><span class="sc-who">黃志偉</span><span class="sc-due">10/7</span><span class="sc-st">未開始</span></span>
+    </button>
+  </div>
+
+  <div class="sc-col sc-c">
+    <div class="sc-phase">行銷</div>
+    <button class="sc-task sc-off" type="button" aria-pressed="false">
+      <span class="sc-name"><span class="sc-ph">預購</span><span class="sc-ph">名單整理</span></span>
+      <span class="sc-meta"><span class="sc-who">張雅婷</span><span class="sc-due">9/10</span><span class="sc-st">進行中</span></span>
+    </button>
+    <button class="sc-task sc-l1" type="button" aria-pressed="false" data-pre="包裝打樣">
+      <span class="sc-name"><span class="sc-ph">產品照拍攝</span></span>
+      <span class="sc-meta"><span class="sc-who">李承翰</span><span class="sc-due">9/16</span><span class="sc-st">未開始</span></span>
+    </button>
+    <button class="sc-task sc-l2" type="button" aria-pressed="false" data-pre="產品照拍攝、產品標示與廣告用語審核">
+      <span class="sc-name"><span class="sc-ph">商品頁與</span><span class="sc-ph">上市貼文</span></span>
+      <span class="sc-meta"><span class="sc-who sc-tbd">待確認</span><span class="sc-due">9/25</span><span class="sc-st">未開始</span></span>
+    </button>
+    <button class="sc-task sc-l2" type="button" aria-pressed="false" data-pre="預購名單整理、商品頁與上市貼文">
+      <span class="sc-name"><span class="sc-ph">預購通知信</span></span>
+      <span class="sc-meta"><span class="sc-who">張雅婷</span><span class="sc-due">9/30</span><span class="sc-st">未開始</span></span>
+    </button>
+  </div>
+
+  <div class="sc-col sc-d">
+    <div class="sc-phase">通路</div>
+    <button class="sc-task sc-l2" type="button" aria-pressed="false" data-pre="首批量產與入庫、商品頁與上市貼文">
+      <span class="sc-name"><span class="sc-ph">官網</span><span class="sc-ph">上架測試</span></span>
+      <span class="sc-meta"><span class="sc-who">李承翰</span><span class="sc-due">10/12</span><span class="sc-st">未開始</span></span>
+    </button>
+    <button class="sc-task sc-l2" type="button" aria-pressed="false" data-pre="首批量產與入庫">
+      <span class="sc-name"><span class="sc-ph">通路鋪貨</span></span>
+      <span class="sc-meta"><span class="sc-who">黃志偉</span><span class="sc-due">10/14</span><span class="sc-st">未開始</span></span>
+    </button>
+    <div class="sc-phase">上市</div>
+    <button class="sc-task sc-l2" type="button" aria-pressed="false" data-pre="官網上架測試、通路鋪貨">
+      <span class="sc-name"><span class="sc-ph">正式上市</span></span>
+      <span class="sc-meta"><span class="sc-who">王若晴</span><span class="sc-due">10/15</span><span class="sc-st">未開始</span></span>
+    </button>
+  </div>
+
+  <!-- 這一段是預設狀態的結果，列印會直接用它；開網頁時由腳本換成每一種狀態 -->
+  <div class="sc-panel" id="sc-panel" aria-live="polite">
+    <div class="sc-res">
+      <div class="sc-title"><span class="sc-ph">「包裝打樣」</span><span class="sc-ph">如果延誤</span></div>
+      <div class="sc-side">
+        <div class="sc-sec">
+          <div class="sc-h"><span class="sc-key sc-pre"></span>它要等的前置工作</div>
+          <div class="sc-row"><span><span class="sc-ph">包裝改版</span><span class="sc-ph">（旋蓋瓶）</span></span><span>完成</span></div>
+        </div>
+        <div class="sc-sec">
+          <div class="sc-h"><span class="sc-key sc-l1"></span>最先受影響<span class="sc-why">前置工作欄有寫到它</span></div>
+          <div class="sc-row"><span><span class="sc-ph">量產下單</span></span><span>黃志偉</span></div>
+          <div class="sc-row"><span><span class="sc-ph">產品照拍攝</span></span><span>李承翰</span></div>
+        </div>
+      </div>
+      <div class="sc-side">
+        <div class="sc-sec">
+          <div class="sc-h"><span class="sc-key sc-l2"></span>再往後受影響</div>
+          <div class="sc-row"><span><span class="sc-ph">首批量產</span><span class="sc-ph">與入庫</span></span><span>黃志偉</span></div>
+          <div class="sc-row"><span><span class="sc-ph">商品頁與</span><span class="sc-ph">上市貼文</span></span><span class="sc-tbd">待確認</span></div>
+          <div class="sc-row"><span><span class="sc-ph">預購通知信</span></span><span>張雅婷</span></div>
+          <div class="sc-row"><span><span class="sc-ph">官網</span><span class="sc-ph">上架測試</span></span><span>李承翰</span></div>
+          <div class="sc-row"><span><span class="sc-ph">通路鋪貨</span></span><span>黃志偉</span></div>
+          <div class="sc-row"><span><span class="sc-ph">正式上市</span></span><span>王若晴</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sc-note">
+    <div class="sc-src"><span><span class="sc-ph">上市時程表，</span><span class="sc-ph">日期是截止日</span></span><span class="sc-ph">最後更新 2026/9/8 王若晴</span></div>
+  </div>
+
+</div>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('sc');
+  var panel = document.getElementById('sc-panel');
+  var week = document.getElementById('sc-week');
+
+  // 資料只寫在上面的按鈕裡，data-pre 是時程表「前置工作」欄的原文
+  var tasks = Array.prototype.map.call(root.querySelectorAll('.sc-task'), function (el) {
+    return {
+      el: el,
+      name: el.querySelector('.sc-name').textContent,
+      parts: Array.prototype.map.call(el.querySelectorAll('.sc-ph'), function (x) { return x.textContent; }),
+      who: el.querySelector('.sc-who').textContent,
+      due: new Date('2026/' + el.querySelector('.sc-due').textContent),
+      status: el.querySelector('.sc-st').textContent,
+      pre: el.dataset.pre ? el.dataset.pre.split('、') : []
+    };
+  });
+  // 欄位裡只有一個簡寫：「配方定稿」就是「配方定稿（第 4 版）」
+  tasks.forEach(function (t) {
+    t.pre = t.pre.map(function (p) {
+      return tasks.filter(function (x) { return x.name === p || x.name === p + '（第 4 版）'; })[0];
+    });
+  });
+
+  // 依前置工作一路往下找。level 記最長的那條路，照它排，每項工作都會排在自己要等的工作後面
+  function chain(t) {
+    var level = new Map();
+    (function walk(from, d) {
+      tasks.forEach(function (x) {
+        if (x.pre.indexOf(from) < 0 || level.get(x) >= d) return;
+        level.set(x, d);
+        walk(x, d + 1);
+      });
+    })(t, 1);
+    return tasks.filter(function (x) { return level.has(x); }).sort(function (a, b) { return level.get(a) - level.get(b); });
+  }
+
+  // ===== 結果區的內容 =====
+  function phrases(list) {
+    return list.map(function (x) { return '<span class="sc-ph">' + x + '</span>'; }).join('');
+  }
+  function who(t) { return '<span' + (t.who === '待確認' ? ' class="sc-tbd"' : '') + '>' + t.who + '</span>'; }
+  function status(t) { return '<span>' + t.status + '</span>'; }
+
+  // 一段清單。標題前的小方塊，跟工作上的標示是同一種樣式
+  function section(mark, title, why, list, right) {
+    var rows = list.map(function (t) {
+      return '<div class="sc-row"><span>' + phrases(t.parts) + '</span>' + right(t) + '</div>';
+    }).join('');
+    return '<div class="sc-sec"><div class="sc-h"><span class="sc-key sc-' + mark + '"></span>' + title
+      + (why && '<span class="sc-why">' + why + '</span>') + '</div>' + (rows || '<div class="sc-row">沒有</div>') + '</div>';
+  }
+  function result(title, left, right) {
+    return '<div class="sc-title">' + phrases(title) + '</div><div class="sc-side">' + left + '</div><div class="sc-side">' + right + '</div>';
+  }
+
+  function delayed(t) {
+    var all = chain(t);
+    var first = all.filter(function (x) { return x.pre.indexOf(t) >= 0; });
+    var later = all.filter(function (x) { return first.indexOf(x) < 0; });
+    var name = ('「' + t.parts.join('|') + '」').split('|');
+    var pre = section('pre', '它要等的前置工作', '', t.pre, status);
+    if (t.status === '完成') return {
+      pick: t,
+      marks: [['sel', [t]], ['pre', t.pre], ['nx', first]],
+      html: result(name.concat('已經完成'), pre, section('nx', '要等它的工作', '', first, who))
+    };
+    return {
+      pick: t,
+      marks: [['sel', [t]], ['pre', t.pre], ['l1', first], ['l2', later]],
+      html: result(name.concat('如果延誤'),
+        pre + section('l1', '最先受影響', '前置工作欄有寫到它', first, who),
+        section('l2', '再往後受影響', '', later, who))
+    };
+  }
+
+  // 第一題驗收：今天是 2026 年 9 月 9 日，一週從星期一算到星期日
+  function thisWeek() {
+    var today = new Date('2026/9/9'), mon = new Date('2026/9/7'), sun = new Date('2026/9/13');
+    var open = tasks.filter(function (t) { return t.status !== '完成'; });
+    var late = open.filter(function (t) { return t.due < today; });
+    var stuck = open.filter(function (t) { return t.pre.some(function (p) { return late.indexOf(p) >= 0; }); });
+    var due = open.filter(function (t) { return t.due >= mon && t.due <= sun; });
+    return {
+      marks: [['sel', late], ['l1', stuck], ['l2', due]],
+      html: result(['今天是 9/9，', '這週該追誰'],
+        section('sel', '已經逾期', '截止日過了，還沒完成', late, who) + section('l1', '被卡住', '前置工作已經逾期', stuck, who),
+        section('l2', '這週要完成', '9/7～9/13', due, who))
+    };
+  }
+
+  var states = tasks.map(delayed).concat(thisWeek());
+  panel.textContent = '';
+  states.forEach(function (s) {
+    s.el = document.createElement('div');
+    s.el.className = 'sc-res';
+    s.el.innerHTML = s.html;
+    panel.appendChild(s.el);
+  });
+
+  // 窄螢幕排成一直欄時，結果區的順序跟點的那一項一樣，就會接在它下面
+  root.querySelectorAll('.sc-col > *').forEach(function (el, i) { el.style.order = i; });
+
+  function show(s) {
+    states.forEach(function (x) { x.el.classList.toggle('sc-on', x === s); });
+    tasks.forEach(function (t) {
+      var hit = s.marks.filter(function (m) { return m[1].indexOf(t) >= 0; })[0];
+      t.el.className = 'sc-task sc-' + (hit ? hit[0] : 'off');
+      t.el.setAttribute('aria-pressed', String(t === s.pick));
+    });
+    week.setAttribute('aria-pressed', String(!s.pick));
+    panel.style.order = s.pick ? s.pick.el.style.order : -1;
+  }
+
+  // 一進來選「包裝打樣」，對應第二題驗收
+  var last = states[6];
+  tasks.forEach(function (t, i) {
+    t.el.addEventListener('click', function () {
+      var y = t.el.getBoundingClientRect().top;
+      show(last = states[i]);
+      // 窄螢幕的結果區會換位置，捲動講義頁，讓剛點的這一項留在原地
+      window.parent.scrollBy({ top: t.el.getBoundingClientRect().top - y, behavior: 'instant' });
+    });
+  });
+  week.addEventListener('click', function () { show(week.getAttribute('aria-pressed') === 'true' ? last : states[16]); });
+  root.classList.add('sc-live');
+  show(last);
+
+  // ===== 跟講義頁同步：深淺色（沒有 data-theme = 深色，'light' = 淺色）與字級（A1～A5）；單獨開檔用淺色 =====
+  function syncWithPage() {
+    var dark = false;
+    try {
+      if (window.parent === window) throw new Error('standalone');
+      var pageRoot = window.parent.document.documentElement;
+      dark = pageRoot.getAttribute('data-theme') !== 'light';
+      document.documentElement.style.fontSize = window.parent.getComputedStyle(pageRoot).fontSize;
+    } catch (e) { /* 單獨開檔 */ }
+    root.classList.toggle('sc-dark', dark);
+  }
+  syncWithPage();
+  try {
+    new MutationObserver(syncWithPage).observe(
+      window.parent.document.documentElement,
+      { attributes: true, attributeFilter: ['data-theme', 'style'] }
+    );
+  } catch (e) { /* 單獨開檔 */ }
+})();
+</script>
+<script>
+// 簡報模式：點過互動頁之後，鍵盤焦點會留在這一格裡，講義頁收不到方向鍵，所以把翻頁鍵交還給講義頁
+document.addEventListener('keydown', function (e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End', 'Escape'].indexOf(e.key) < 0) return;
+  try {
+    var page = window.parent;
+    if (page === window || !page.document.body.classList.contains('pres-active')) return;
+    e.preventDefault();
+    page.document.dispatchEvent(new page.KeyboardEvent('keydown', { key: e.key, bubbles: true, cancelable: true }));
+  } catch (err) { /* 單獨開檔，或讀不到講義頁 */ }
+});
+</script>
+</body>
+</html>

@@ -6,7 +6,7 @@
     </linearGradient>
   </defs>
   <rect width="1280" height="720" fill="#FFF8F3"/>
-  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">同一個信箱，三個情境</text>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">同一個信箱，四個情境</text>
 
   <!-- 左半：自己一封一封找（灰調） -->
   <rect x="72" y="180" width="500" height="470" rx="32" fill="#F1E7DE"/>
@@ -58,9 +58,10 @@
   <path d="M618 415 H650" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
   <path d="M645 401 L663 415 L645 429 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
 
-  <!-- 右半：連上之後的三個情境（橘調） -->
+  <!-- 右半：連上之後的四個情境（橘調） -->
   <rect x="708" y="180" width="500" height="470" rx="32" fill="#FFE5D4"/>
   <!-- 信箱＋行事曆 -->
+  <g transform="translate(191.6 32) scale(0.8)">
   <rect x="815" y="210" width="132" height="88" rx="10" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
   <path d="M818 216 L881 260 L944 216" fill="none" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
   <path d="M962 254 H986 M974 242 V266" stroke="#B3470B" stroke-width="6" stroke-linecap="round"/>
@@ -72,7 +73,9 @@
   <rect x="1019" y="272" width="18" height="14" rx="3" fill="#F1E7DE"/>
   <rect x="1043" y="272" width="18" height="14" rx="3" fill="#1B1613"/>
   <rect x="1067" y="272" width="18" height="14" rx="3" fill="#F1E7DE"/>
+  </g>
   <!-- 情境一 -->
+  <g transform="translate(0 -34)">
   <rect x="740" y="332" width="436" height="76" rx="20" fill="#F1E7DE"/>
   <rect x="740" y="326" width="436" height="76" rx="20" fill="#FFFFFF"/>
   <path d="M760 326 H816 V402 H760 a20 20 0 0 1 -20 -20 V346 a20 20 0 0 1 20 -20 Z" fill="url(#og)"/>
@@ -81,18 +84,32 @@
   <circle cx="766" cy="364" r="3.5" fill="#FFFFFF"/>
   <circle cx="766" cy="378" r="3.5" fill="#FFFFFF"/>
   <text x="840" y="378" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">今天要處理什麼</text>
+  </g>
   <!-- 情境二 -->
+  <g transform="translate(0 -42)">
   <rect x="740" y="428" width="436" height="76" rx="20" fill="#F1E7DE"/>
   <rect x="740" y="422" width="436" height="76" rx="20" fill="#FFFFFF"/>
   <path d="M760 422 H816 V498 H760 a20 20 0 0 1 -20 -20 V442 a20 20 0 0 1 20 -20 Z" fill="url(#og)"/>
   <rect x="766" y="442" width="24" height="36" rx="4" fill="none" stroke="#FFFFFF" stroke-width="5"/>
   <path d="M773 454 H783 M773 465 H783" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
   <text x="840" y="474" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">這週做了什麼</text>
+  </g>
   <!-- 情境三 -->
+  <g transform="translate(0 -50)">
   <rect x="740" y="524" width="436" height="76" rx="20" fill="#F1E7DE"/>
   <rect x="740" y="518" width="436" height="76" rx="20" fill="#FFFFFF"/>
   <path d="M760 518 H816 V594 H760 a20 20 0 0 1 -20 -20 V538 a20 20 0 0 1 20 -20 Z" fill="url(#og)"/>
   <rect x="761" y="543" width="34" height="26" rx="4" fill="none" stroke="#FFFFFF" stroke-width="5"/>
   <path d="M762 546 L778 558 L794 546" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
-  <text x="840" y="570" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">這封信怎麼回</text>
+  <text x="840" y="570" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">合作信怎麼回</text>
+  </g>
+  <!-- 情境四 -->
+  <g transform="translate(0 -58)">
+  <rect x="740" y="620" width="436" height="76" rx="20" fill="#F1E7DE"/>
+  <rect x="740" y="614" width="436" height="76" rx="20" fill="#FFFFFF"/>
+  <path d="M760 614 H816 V690 H760 a20 20 0 0 1 -20 -20 V634 a20 20 0 0 1 20 -20 Z" fill="url(#og)"/>
+  <rect x="762" y="638" width="32" height="30" rx="4" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+  <path d="M762 648 H794 M771 632 V640 M785 632 V640" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <text x="840" y="666" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">會議排進行事曆</text>
+  </g>
 </svg>

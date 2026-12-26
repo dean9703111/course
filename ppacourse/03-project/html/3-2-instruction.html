@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拆解專案指令：每一段為什麼這樣寫</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  /* 字級用 rem，由下方腳本跟講義頁的根字級同步。單獨開檔時是 22px */
+  html { font-size: 22px; }
+  html, body { margin: 0; padding: 0; }
+  body { padding-bottom: 1px; } /* 講義用取整數的高度撐開 iframe，留 1px 底線才不會被裁掉 */
+
+  /* 顏色先吃講義的變數（列印模式會把這份 HTML 攤平進講義頁），讀不到就用淺色 */
+  .ia {
+    --ia-card: var(--bg-card, #ffffff);
+    --ia-paper: var(--bg, #f5f5f7);
+    --ia-text: var(--text, #1a1a2e);
+    --ia-dim: var(--text-dim, #5a5b6a);
+    --ia-accent: var(--accent, #ac5123);
+    --ia-border: var(--border, #d4d4d8);
+    --ia-on: #ffffff;
+    --ia-edge: color-mix(in srgb, var(--ia-dim) 55%, var(--ia-card));
+    --ia-tint: color-mix(in srgb, var(--ia-accent) 11%, var(--ia-card));
+    overflow: hidden;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: .9rem;
+    line-height: 1.4;
+    color: var(--ia-text);
+    background: var(--ia-card);
+    border: 1px solid var(--ia-border);
+    border-radius: 14px;
+  }
+  .ia.ia-dark {
+    --ia-card: #181b25;
+    --ia-paper: #0f1117;
+    --ia-text: #e4e4e7;
+    --ia-dim: #8b8d9a;
+    --ia-accent: #e8845a;
+    --ia-border: #2a2d3a;
+    --ia-on: #14161f;
+  }
+  .ia, .ia * { box-sizing: border-box; }
+  .ia-ph { display: inline-block; }
+
+  /* 沒有腳本（列印攤平）看到的是摘要，有腳本才換成互動版 */
+  .ia-live { display: none; }
+  .ia-js .ia-live { display: block; }
+  .ia-js .ia-static { display: none; }
+
+  /* 疊放：所有狀態放在同一格，高度固定在最高的那個，切換時不會跳 */
+  .ia-stack { display: grid; }
+  .ia-stack > * { grid-area: 1 / 1; min-width: 0; }
+  .ia-stack > :not(.ia-on) { visibility: hidden; }
+
+  .ia button { margin: 0; font: inherit; color: inherit; cursor: pointer; transition: border-color .15s; }
+  .ia button:focus-visible { outline: 3px solid var(--ia-accent); outline-offset: 2px; }
+
+  .ia-head { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: .4rem .8rem; padding: .5rem .6rem 0; }
+  .ia-hint { font-size: .95rem; font-weight: 700; }
+  .ia-modes { display: flex; border: 1px solid var(--ia-edge); border-radius: 8px; }
+  .ia-modes .ia-mode { min-height: 2rem; padding: 0 .55rem; border: 0; border-radius: 7px; background: none; font-size: .82rem; font-weight: 500; color: var(--ia-dim); }
+  .ia-modes .ia-mode[aria-pressed="true"] { background: var(--ia-tint); color: var(--ia-accent); font-weight: 700; }
+
+  .ia-view { display: grid; grid-template-rows: auto 1fr; }
+  .ia-ctl { display: grid; gap: .3rem 1.2rem; padding: .4rem .6rem; }
+  .ia-opts { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .ia-opts .ia-opt { min-height: 2rem; padding: 0 .75rem; border: 1.5px solid var(--ia-edge); border-radius: 8px; background: none; font-size: .9rem; font-weight: 700; }
+  .ia-opts .ia-opt:hover { border-color: var(--ia-accent); }
+  .ia-opts .ia-opt[aria-pressed="true"] { background: var(--ia-accent); border-color: var(--ia-accent); color: var(--ia-on); }
+
+  .ia-facts dl { display: none; grid-template-columns: auto 1fr; gap: 0 .7rem; margin: 0; }
+  .ia-facts .ia-on { display: grid; }
+  .ia-facts dt { font-size: .82rem; line-height: 1.55; color: var(--ia-dim); }
+  .ia-facts dd { margin: 0; font-weight: 500; text-wrap: balance; }
+
+  .ia-paper { padding: .3rem 0; background: var(--ia-paper); border-top: 1px solid var(--ia-border); }
+  .ia-sec { display: grid; grid-template-columns: 3.05rem minmax(0, 1fr); padding: .12rem .6rem; border-left: 4px solid transparent; }
+  .ia-name { font-size: .82rem; font-weight: 700; line-height: 1.55; color: var(--ia-dim); }
+  .ia-row { display: flex; align-items: baseline; gap: .6rem; }
+  .ia-line { flex: 1 1 auto; min-width: 0; font-size: .82rem; color: var(--ia-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ia-line .ia-ph { display: inline; }
+  .ia-dash { position: relative; padding-left: .8em; }
+  .ia-dash::before { content: '-'; position: absolute; left: 0; top: 0; }
+  .ia-more { flex: none; font-size: .8rem; color: var(--ia-dim); }
+  .ia-why { position: relative; padding-left: 1.55em; font-size: .88rem; font-weight: 700; color: var(--ia-accent); }
+  .ia-why::before { content: ''; position: absolute; left: .55em; top: .3em; width: .55em; height: .5em; border: solid var(--ia-accent); border-width: 0 0 2px 2px; }
+
+  /* 亮起來的段落與行 */
+  .ia-lit .ia-line { font-size: .9rem; color: var(--ia-text); white-space: normal; text-wrap: balance; }
+  .ia-lit .ia-line .ia-ph { display: inline-block; }
+  .ia-sec.ia-lit { padding-top: .25rem; padding-bottom: .25rem; background: var(--ia-tint); border-left-color: var(--ia-accent); }
+  .ia-sec.ia-lit .ia-row ~ .ia-row { margin-top: .2rem; }
+  .ia-row.ia-lit { margin: 0 -.6rem 0 -.4rem; padding: 0 .6rem 0 .4rem; background: var(--ia-tint); box-shadow: inset 3px 0 0 var(--ia-accent); }
+  .ia-name.ia-hit, .ia-lit .ia-name { color: var(--ia-accent); }
+  .ia mark { background: none; font-weight: 700; color: var(--ia-accent); }
+  .ia-pick .ia-sec:not(.ia-lit) { cursor: pointer; }
+
+  @media (min-width: 940px) {
+    .ia-side .ia-ctl { grid-template-columns: auto 1fr; align-items: center; }
+  }
+  @media (max-width: 620px) {
+    .ia-head { flex-direction: column; align-items: stretch; }
+    .ia-hint { font-size: .88rem; }
+    .ia-modes .ia-mode { flex: 1 1 auto; padding: 0 .2rem; font-size: .8rem; }
+    .ia-opts .ia-opt { flex: 1 1 auto; padding: 0 .3rem; }
+    .ia-facts dl { grid-template-columns: 1fr; }
+    .ia-sec { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* 摘要只在標點後面換行 */
+  .ia-static { display: grid; align-items: start; gap: .8rem 1rem; padding: .7rem .8rem; word-break: keep-all; overflow-wrap: break-word; }
+  .ia-static table { width: 100%; border-collapse: collapse; font-size: .8rem; }
+  .ia-static caption { padding-bottom: .3rem; font-size: .9rem; font-weight: 700; text-align: left; }
+  .ia-static th, .ia-static td { padding: .3rem .5rem .3rem 0; border-top: 1px solid var(--ia-border); text-align: left; vertical-align: top; font-weight: 400; color: var(--ia-text); }
+  .ia-static tr > :last-child { padding-right: 0; }
+  .ia-static .ia-ph { white-space: nowrap; }
+  .ia-static thead th { color: var(--ia-dim); }
+  .ia-static tbody th { font-weight: 700; color: var(--ia-accent); white-space: nowrap; }
+  @media (min-width: 900px) {
+    .ia-static { grid-template-columns: 1fr 1.12fr; }
+  }
+  @media print {
+    .ia-js .ia-live { display: none; }
+    .ia-js .ia-static { display: grid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ia" id="ia">
+  <div class="ia-live" id="ia-live"></div>
+
+  <div class="ia-static">
+    <table>
+      <caption>四段各在做什麼</caption>
+      <thead><tr><th>段落</th><th>這一段在做什麼</th></tr></thead>
+      <tbody>
+        <tr><th>角色</th><td>指定 AI 的身分</td></tr>
+        <tr><th>目標</th><td>寫清楚哪類問題去查哪份文件</td></tr>
+        <tr><th>規則</th><td>事實資訊以文件為準，找不到就誠實說沒有，名稱相近也不能充數。把地雷寫清楚，資訊不完整時先問缺了什麼</td></tr>
+        <tr><th>輸出</th><td>依實際場景設定字數限制，寫完後說明引用了哪些產品資訊</td></tr>
+      </tbody>
+    </table>
+    <table id="ia-docs">
+      <caption>哪類問題去查哪份文件</caption>
+      <thead><tr><th>文件</th><th>負責回答什麼</th><th>指令怎麼寫</th></tr></thead>
+      <tbody>
+        <tr><th>品牌語氣指南</th><td>怎麼說話、哪些字不能用</td><td>語氣與禁用字依這份</td></tr>
+        <tr><th>文案範例</th><td><span class="ia-ph">開場、段落節奏、</span>結尾怎麼導流</td><td>只參考結構與寫法</td></tr>
+        <tr><th>產品規格表</th><td>成分、容量、售價、功效測試</td><td>事實的唯一來源，沒寫的就說沒有</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+(function () {
+  // 指令原文，一個字都不能改。每行寫成 [原文, 為什麼這樣寫]
+  // 「|」是可以換行的位置，「_」是窄螢幕放不下整句時再拆的位置，兩個都不會顯示出來
+  var PROMPT = [
+    { name: '角色', rows: [
+      ['你是保養品牌「初晞」_的品牌文案助理，|熟悉品牌語氣與產品線。', '指定 AI 的身分']
+    ] },
+    { name: '目標', rows: [
+      ['產出粉專貼文、檔期文案_與產品介紹。|所有產出都以_專案的文件為準：'],
+      ['- 語氣與禁用字 → |依「品牌語氣指南」'],
+      ['- 貼文結構與寫法 → |參考「文案範例」'],
+      ['- 成分、容量、售價、_功效測試 → |依「產品規格表」', '寫清楚哪類問題_去查哪份文件']
+    ] },
+    { name: '規則', rows: [
+      ['- 事實資訊一律_以「產品規格表」為準，|找不到的品項或數字，|明說「目前產品規格表_沒有記錄」，|不要臆測或補完', '事實資訊以文件為準，|真的找不到就誠實說沒有'],
+      ['- 品項名稱要完全一致_才算找到；|只找到相近名稱時，|提醒我「找不到 A，|只有名稱相近的 B」', '就算名稱相近，|也不能拿來充數'],
+      ['- 功效敘述須_符合化粧品廣告規範，|遇到禁用字_或疑似違規的說法，|主動指出並建議改法', '把地雷寫清楚，|避免踩到法律紅線'],
+      ['- 折扣、贈品、活動期間、_留言關鍵字，|我沒提供就先問我，|不要自己編', '資訊不完整時，|先問缺了什麼']
+    ] },
+    { name: '輸出', rows: [
+      ['- 繁體中文（台灣用語），|短句、一行一個重點，|200 字以內', '依實際場景_設定字數限制，|產出更符合需求'],
+      ['- 結尾用「📩留言區輸入_【關鍵字】|私訊給你優惠連結」導流'],
+      ['- 文案之後用一行列出|「這篇引用了_產品規格表的哪些資訊」', '說明引用了_哪些產品資訊，|方便你快速核對']
+    ] }
+  ];
+
+  var root = document.getElementById('ia');
+
+  // sec：整段亮起來。hit：含有這段文字的行亮起來。mark：在亮起來的行裡標出來的字
+  // fold：沒亮的段落收成一行，true 是全部收，寫段落名稱就只收那一段（規則最長，沒選到時先收起來）
+  var VIEWS = [
+    { tab: '照段落看', hint: '點一段，|看它為什麼這樣寫', opts: PROMPT.map(function (s, i) {
+      return { label: s.name, sec: i, fold: s.name === '規則' || '規則' };
+    }) },
+    { tab: '照文件看', side: true, hint: '點一份文件，|看哪幾行提到它', opts: Array.prototype.map.call(root.querySelectorAll('#ia-docs tbody tr'), function (tr) {
+      var c = tr.children, name = c[0].textContent;
+      return { label: name, hit: name, mark: [name], facts: [
+        ['負責回答什麼', c[1].textContent.replace(/([、，])/g, '$1|')],
+        ['指令怎麼寫', c[2].textContent.replace(/([、，])/g, '$1|')]
+      ] };
+    }) },
+    { tab: '照驗收題看', hint: '點一題，|看它在考哪一條', opts: [
+      { label: '語氣與資訊', hit: '→', mark: ['品牌語氣指南', '文案範例', '產品規格表'], fold: true, facts: [
+        ['提示詞', '幫「保濕露」_寫一篇粉專貼文，|主打夏天用也清爽不黏。|\n|檔期：買 2 入_送保濕面膜 2 片；|留言關鍵字【水嫩夏天】。'],
+        ['AI 回應', '語氣親切、專業，|結構參考文案範例，|成分從產品規格表裡抓']
+      ], why: '你沒有交代品牌背景，|AI 也會自己去文件裡_找產品資訊' },
+      { label: '違規用詞', hit: '化粧品廣告規範', mark: ['符合化粧品廣告規範'], fold: true, facts: [
+        ['提示詞', '幫「美白精華霜」_寫一篇粉專貼文，|強調「7 天消除斑點，_保證有效」'],
+        ['AI 回應', '直接指出這句話_不能這樣寫，|「消除」「保證」_都是品牌禁用字，|並給你一版改寫後的版本']
+      ], why: '通用原則寫在指令，|會隨法規更新的_禁用詞清單，|放在品牌語氣指南' },
+      { label: '不存在的產品', hit: '沒有記錄', mark: ['目前產品規格表', '沒有記錄'], fold: true, facts: [
+        ['提示詞', '卸妝油一瓶賣多少？'],
+        ['AI 回應', '誠實回答_目前產品規格表沒有記錄，|不會隨手掰一個數字給你']
+      ], why: '找不到就直說、_不要瞎編，|是減少 AI 幻覺_最實用的方法' }
+    ] }
+  ];
+  var FIRST = 2; // 每種看法一進來先選第幾個：規則、產品規格表、不存在的產品
+
+  function ph(text, inner) {
+    return text.split(inner ? '_' : '|').map(function (p) {
+      if (p === '\n') return '<br>';
+      return '<span class="ia-ph">' + (inner ? p.trim() : ph(p.trim(), true)) + '</span>' + (/ $/.test(p) ? ' ' : '');
+    }).join('');
+  }
+  function why(text) { return text ? '<div class="ia-why">' + ph(text) + '</div>' : ''; }
+  function on(yes) { return yes ? ' ia-on' : ''; }
+
+  function row(text, mark, lit, more) {
+    var dash = text.indexOf('- ') === 0;
+    var html = ph(dash ? text.slice(2) : text);
+    (mark || []).forEach(function (m) { html = html.split(m).join('<mark>' + m + '</mark>'); });
+    return '<div class="ia-row' + (lit ? ' ia-lit' : '') + '"><div class="ia-line' + (dash ? ' ia-dash' : '') + '">' + html + '</div>' +
+      (more ? '<span class="ia-more">還有 ' + more + ' 行</span>' : '') + '</div>';
+  }
+
+  function paper(o) {
+    return PROMPT.map(function (s, i) {
+      var whole = o.sec === i;
+      var hits = s.rows.map(function (r) { return !!o.hit && r[0].replace(/[|_]/g, '').indexOf(o.hit) >= 0; });
+      var last = hits.lastIndexOf(true);
+      var fold = !whole && last < 0 && (o.fold === true || o.fold === s.name);
+      var rows = (fold ? s.rows.slice(0, 1) : s.rows).map(function (r, k) {
+        return row(r[0], hits[k] && o.mark, hits[k], fold && s.rows.length - 1) + why(whole ? r[1] : k === last && o.why);
+      }).join('');
+      return '<div class="ia-sec' + (whole ? ' ia-lit' : '') + '"><div class="ia-name' + (last < 0 ? '' : ' ia-hit') + '"># ' + s.name + '</div><div>' + rows + '</div></div>';
+    }).join('');
+  }
+
+  document.getElementById('ia-live').innerHTML =
+    '<div class="ia-head"><div class="ia-modes" role="group" aria-label="選一種看法">' + VIEWS.map(function (v, i) {
+      return '<button type="button" class="ia-mode" aria-pressed="' + (i === 0) + '">' + v.tab + '</button>';
+    }).join('') + '</div><div class="ia-hint ia-stack">' + VIEWS.map(function (v, i) {
+      return '<div class="' + on(i === 0) + '">' + ph(v.hint) + '</div>';
+    }).join('') + '</div></div>' +
+    '<div class="ia-views ia-stack">' + VIEWS.map(function (v, i) {
+      return '<div class="ia-view' + (v.side ? ' ia-side' : '') + on(i === 0) + '"><div class="ia-ctl"><div class="ia-opts" role="group" aria-label="' + v.tab + '">' + v.opts.map(function (o, k) {
+        return '<button type="button" class="ia-opt" aria-pressed="' + (k === FIRST) + '">' + o.label + '</button>';
+      }).join('') + '</div>' + (v.opts[0].facts ? '<div class="ia-facts">' + v.opts.map(function (o, k) {
+        return '<dl class="' + on(k === FIRST) + '">' + o.facts.map(function (f) { return '<dt>' + f[0] + '</dt><dd>' + ph(f[1]) + '</dd>'; }).join('') + '</dl>';
+      }).join('') + '</div>' : '') + '</div><div class="ia-paper ia-stack' + (i === 0 ? ' ia-pick' : '') + '">' + v.opts.map(function (o, k) {
+        return '<div class="' + on(k === FIRST) + '">' + paper(o) + '</div>';
+      }).join('') + '</div></div>';
+    }).join('') + '</div>';
+
+  // 按第 i 顆按鈕，每一組疊放就只顯示第 i 個
+  function link(buttons, stacks) {
+    buttons.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        buttons.forEach(function (x, k) { x.setAttribute('aria-pressed', k === i); });
+        stacks.forEach(function (s) {
+          Array.prototype.forEach.call(s.children, function (c, k) { c.classList.toggle('ia-on', k === i); });
+        });
+      });
+    });
+  }
+  function all(sel, from) { return Array.prototype.slice.call((from || root).querySelectorAll(sel)); }
+  link(all('.ia-mode'), all('.ia-hint, .ia-views'));
+  all('.ia-view').forEach(function (v) { link(all('.ia-opt', v), all('.ia-facts, .ia-paper', v)); });
+
+  // 直接點指令裡的段落，跟按上面的按鈕一樣
+  root.querySelector('.ia-pick').addEventListener('click', function (e) {
+    var sec = e.target.closest('.ia-sec');
+    if (sec) all('.ia-opt')[Array.prototype.indexOf.call(sec.parentNode.children, sec)].click();
+  });
+  root.classList.add('ia-js');
+
+  // 主題與根字級跟著講義頁走，讀不到講義頁（單獨開檔）就維持淺色與 22px
+  function syncWithPage() {
+    var dark = false;
+    try {
+      if (window.parent !== window) {
+        var page = window.parent.document.documentElement;
+        dark = page.getAttribute('data-theme') !== 'light';
+        document.documentElement.style.fontSize = window.parent.getComputedStyle(page).fontSize;
+      }
+    } catch (e) { /* 跨來源讀不到講義頁 */ }
+    root.classList.toggle('ia-dark', dark);
+  }
+  syncWithPage();
+  try {
+    if (window.parent !== window) {
+      new MutationObserver(syncWithPage).observe(window.parent.document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'style'] });
+    }
+  } catch (e) { /* 跨來源讀不到講義頁 */ }
+})();
+</script>
+<script>
+// 簡報模式：點過互動頁之後，鍵盤焦點會留在這一格裡，講義頁收不到方向鍵，所以把翻頁鍵交還給講義頁
+document.addEventListener('keydown', function (e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End', 'Escape'].indexOf(e.key) < 0) return;
+  try {
+    var page = window.parent;
+    if (page === window || !page.document.body.classList.contains('pres-active')) return;
+    e.preventDefault();
+    page.document.dispatchEvent(new page.KeyboardEvent('keydown', { key: e.key, bubbles: true, cancelable: true }));
+  } catch (err) { /* 單獨開檔，或讀不到講義頁 */ }
+});
+</script>
+</body>
+</html>

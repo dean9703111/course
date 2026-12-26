@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="generator" content="course-page-generator f261c132">
+  <meta name="generator" content="course-page-generator ddcefcbe-dirty">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Claude AI 實戰落地</title>
@@ -5879,6 +5879,116 @@
       line-height: 1.75
     }
 
+    /* ===== POPUP LINK（[文字](網址){popup}：在本頁開視窗） ===== */
+    a.popup-link {
+      display: inline-block;
+      margin: .2em .4em;
+      padding: .1em .75em;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      background: rgb(var(--accent-rgb) / .1);
+      font-weight: 600;
+      line-height: 1.5;
+      text-decoration: none;
+      transition: background .2s;
+    }
+
+    a.popup-link::after {
+      content: '⧉';
+      margin-left: .35em;
+      font-size: .85em;
+    }
+
+    a.popup-link:hover {
+      background: rgb(var(--accent-rgb) / .22)
+    }
+
+    /* flow 的底色比較深，按鈕改用卡片底色，字才夠清楚 */
+    .flow-step a.popup-link {
+      background: var(--bg-card)
+    }
+
+    .popup-dialog {
+      width: min(980px, 94vw);
+      height: 90vh;
+      height: 90dvh;
+      max-width: none;
+      max-height: none;
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    .popup-dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .popup-dialog::backdrop {
+      background: rgba(0, 0, 0, .65)
+    }
+
+    .popup-bar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: .5rem .6rem .5rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: .9rem;
+    }
+
+    .popup-bar strong {
+      flex: 1
+    }
+
+    .popup-bar a {
+      font-size: .85em;
+      white-space: nowrap;
+    }
+
+    .popup-bar button {
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: inherit;
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+
+    .popup-bar button:hover {
+      background: rgb(var(--accent-rgb) / .15);
+      color: var(--accent)
+    }
+
+    .popup-dialog iframe {
+      flex: 1;
+      width: 100%;
+      border: 0;
+    }
+
+    @media(max-width:640px) {
+      .popup-dialog {
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        border: 0;
+        border-radius: 0;
+      }
+
+      .popup-bar {
+        gap: .5rem;
+        padding-left: 1rem;
+        font-size: .75rem;
+      }
+    }
+
     /* ===== FEEDBACK DASHBOARD（[feedback] 回饋儀表板：按鈕＋加寬 modal） ===== */
     .feedback-wrap {
       margin: 1.5rem 0
@@ -7144,8 +7254,8 @@ a.cx-row-head:hover, a.cx-top-title:hover { color: var(--text); }
       <nav aria-label="跳到章節">
         <ol>
           <li><a href="#c01"><span class="n">01</span><span class="t">認識 Claude</span></a></li>
-          <li><a href="#c02" data-soon><span class="n">02</span><span class="t">Connector</span><span class="cx-tag">設計中</span></a></li>
-          <li><a href="#c03" data-soon><span class="n">03</span><span class="t">Project</span><span class="cx-tag">設計中</span></a></li>
+          <li><a href="#c02"><span class="n">02</span><span class="t">Connector</span></a></li>
+          <li><a href="#c03"><span class="n">03</span><span class="t">Project</span></a></li>
           <li><a href="#c04" data-soon><span class="n">04</span><span class="t">Skill</span><span class="cx-tag">設計中</span></a></li>
           <li><a href="#c05" data-soon><span class="n">05</span><span class="t">Cowork</span><span class="cx-tag">設計中</span></a></li>
           <li><a href="#c06" data-soon><span class="n">06</span><span class="t">多工具串接實戰</span><span class="cx-tag">設計中</span></a></li>
@@ -7184,32 +7294,32 @@ a.cx-row-head:hover, a.cx-top-title:hover { color: var(--text); }
           <li><a href="01-claude/#ai-4"><span class="cx-u-id">1-5</span><span class="cx-u-t"><span class="cx-u-s">隱私設定</span><span class="cx-u-l">避免你的資料變成 AI 的訓練素材</span></span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
         </ol>
       </li>
-      <li class="cx-row cx-row-draft" id="c02">
-        <a class="cx-row-head" role="link" aria-disabled="true" data-soon>
+      <li class="cx-row" id="c02">
+        <a class="cx-row-head" href="02-connector/">
           <span class="cx-num" aria-hidden="true">02</span>
           <span class="cx-row-title">Connector</span>
-          <span class="cx-row-tag">連上信箱、行事曆、雲端硬碟與 Notion，讓 AI 自己去讀資料。每連一個工具都先設定權限、再驗證，寄出與送出的動作留給人按</span>
-          <span class="cx-row-go"><span class="cx-tag">課程設計中</span></span>
+          <span class="cx-row-tag">連上信箱、行事曆、Notion 與雲端硬碟，讓 AI 自己去讀資料，沒有連接器的網站就交給 Chrome 外掛。每連一個工具都先設定權限、再驗證，寄出與送出的動作留給人按</span>
+          <span class="cx-row-go">進入第 2 章<svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </a>
         <ol class="cx-row-units">
-          <li><span class="cx-u-off" data-soon><span class="cx-u-id">2-1</span><span class="cx-u-t"><span class="cx-u-s">MCP 與連接器</span><span class="cx-u-l">讓 Claude 從會聊天，變成會用你工具的代理人</span></span></span></li>
-          <li><span class="cx-u-off" data-soon><span class="cx-u-id">2-2</span><span class="cx-u-t"><span class="cx-u-s">Gmail 與行事曆</span><span class="cx-u-l">讓 AI 整理今天的待辦、這週的週報，再擬好回信草稿</span></span></span></li>
-          <li><span class="cx-u-off" data-soon><span class="cx-u-id">2-3</span><span class="cx-u-t"><span class="cx-u-s">雲端硬碟與 Notion</span><span class="cx-u-l">讓 AI 直接讀雲端那一份，回答時附上出處</span></span></span></li>
-          <li><span class="cx-u-off" data-soon><span class="cx-u-id">2-4</span><span class="cx-u-t"><span class="cx-u-s">Chrome 外掛</span><span class="cx-u-l">沒有連接器的網站，也能請 AI 讀網頁、查資料、填表單</span></span></span></li>
+          <li><a href="02-connector/#mcp-claude"><span class="cx-u-id">2-1</span><span class="cx-u-t"><span class="cx-u-s">MCP 與連接器</span><span class="cx-u-l">讓 Claude 從會聊天，變成會用你工具的代理人</span></span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="02-connector/#gmail-ai"><span class="cx-u-id">2-2</span><span class="cx-u-t"><span class="cx-u-s">Gmail 與行事曆</span><span class="cx-u-l">讓 AI 整理待辦、寫週報、擬回信</span></span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="02-connector/#notion-ai"><span class="cx-u-id">2-3</span><span class="cx-u-t"><span class="cx-u-s">Notion 與雲端硬碟</span><span class="cx-u-l">把雲端筆記變成 AI 的長期記憶</span></span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="02-connector/#chrome-ai"><span class="cx-u-id">2-4</span><span class="cx-u-t"><span class="cx-u-s">Chrome 外掛</span><span class="cx-u-l">讓 AI 直接操作瀏覽器查資料、填表單</span></span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
         </ol>
       </li>
-      <li class="cx-row cx-row-draft" id="c03">
-        <a class="cx-row-head" role="link" aria-disabled="true" data-soon>
+      <li class="cx-row" id="c03">
+        <a class="cx-row-head" href="03-project/">
           <span class="cx-num" aria-hidden="true">03</span>
           <span class="cx-row-title">Project</span>
-          <span class="cx-row-tag">把每次都要重講的背景存進專案的指示與文件，用四段式把指令寫穩，再用三道測試題驗收，把核對過的結果存回專案</span>
-          <span class="cx-row-go"><span class="cx-tag">課程設計中</span></span>
+          <span class="cx-row-tag">把每次開新對話都要重貼的背景存進專案。先用四段式指令與三份文件建好品牌專案，會變動的資料改放雲端，再另開一個專案追新品上市的進度，每一步都用三題驗收</span>
+          <span class="cx-row-go">進入第 3 章<svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </a>
         <ol class="cx-row-units">
-          <li><span class="cx-u-off" data-soon><span class="cx-u-id">3-1</span><span class="cx-u-t"><span class="cx-u-s">專案是什麼</span><span class="cx-u-l">建立後，AI 不用重複交代背景資訊</span></span></span></li>
-          <li><span class="cx-u-off" data-soon><span class="cx-u-id">3-2</span><span class="cx-u-t"><span class="cx-u-s">建立第一個專案</span><span class="cx-u-l">把工作背景一次餵給 AI</span></span></span></li>
-          <li><span class="cx-u-off" data-soon><span class="cx-u-id">3-3</span><span class="cx-u-t"><span class="cx-u-s">四段式指令</span><span class="cx-u-l">把角色、目標、規則、輸出寫清楚，格式就不再飄</span></span></span></li>
-          <li><span class="cx-u-off" data-soon><span class="cx-u-id">3-4</span><span class="cx-u-t"><span class="cx-u-s">驗收與沉澱</span><span class="cx-u-l">用三道測試題檢查 AI 有沒有偷懶，再把好結果存回專案</span></span></span></li>
+          <li><a href="03-project/#section-1"><span class="cx-u-id">3-1</span><span class="cx-u-t"><span class="cx-u-s">專案是什麼</span><span class="cx-u-l">開新對話，不用再從頭交代背景</span></span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="03-project/#ai"><span class="cx-u-id">3-2</span><span class="cx-u-t"><span class="cx-u-s">建立第一個專案</span><span class="cx-u-l">把品牌規範交給 AI，寫文案不用再重貼</span></span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="03-project/#ai-2"><span class="cx-u-id">3-3</span><span class="cx-u-t"><span class="cx-u-s">會變動的資料放雲端</span><span class="cx-u-l">文件一改，AI 就跟著更新</span></span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="03-project/#section-4"><span class="cx-u-id">3-4</span><span class="cx-u-t"><span class="cx-u-s">用專案管時程</span><span class="cx-u-l">這週該做什麼、誰卡住了，問一句就知道</span></span><svg class="cx-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
         </ol>
       </li>
       <li class="cx-row cx-row-draft" id="c04">
