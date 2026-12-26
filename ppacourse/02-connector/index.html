@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="generator" content="course-page-generator 220cc0b6-dirty">
+  <meta name="generator" content="course-page-generator 3fdcf6b5-dirty">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>第 2 章 Connector｜Claude AI 實戰落地</title>
@@ -7156,6 +7156,10 @@
 }
 .pres-slide--title .pres-section-num { width: auto; min-width: 3.2rem; padding: 0 .8rem; border-radius: 100px; }
 
+/* Hero 大標：hero_title 有用 <wbr> 標出可斷行位置時，只在那些位置（與空格、標點）折行，不把詞拆開，
+   各行長度盡量平均；放得下時照樣一行 */
+.hero h1:has(wbr) { word-break: keep-all; text-wrap: balance; }
+
 /* Hero 麵包屑 */
 a.hero-badge { text-decoration: none; transition: border-color .2s, color .2s; }
 a.hero-badge:hover { border-color: var(--accent); color: var(--text); }
@@ -7348,7 +7352,7 @@ html.og-mode .cx-fab, html.og-mode .cx-pop, html.og-mode .cx-fly, html.og-mode .
 
     <header class="hero">
     <a class="hero-badge" href="../"><span class="dot"></span><span class="cx-crumb">Claude AI 實戰落地</span> <span class="cx-sep">›</span> <span>第 2 章／共 11 章</span></a>
-    <h1>給 Claude 一張通往你工具的門票</h1>
+    <h1>給 Claude 一張<wbr>通往你<wbr>工具的<wbr>門票</h1>
     <p class="hero-sub">連上信箱、行事曆、Notion 與雲端硬碟，讓 AI 自己去讀資料，沒有連接器的網站就交給 Chrome 外掛。每連一個工具都先設定權限、再驗證，寄出與送出的動作留給人按</p>
     <p class="hero-author">林鼎淵 Dean Lin — 外商工程師 · 企業內訓講師 · 暢銷書作家</p>
     <nav class="hero-nav">

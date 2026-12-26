@@ -6,7 +6,7 @@
 
 page:
   title: "Connector"
-  hero_title: "給 Claude 一張通往你工具的門票"
+  hero_title: "給 Claude 一張<wbr>通往你<wbr>工具的<wbr>門票"
   subtitle: "連上信箱、行事曆、Notion 與雲端硬碟，讓 AI 自己去讀資料，沒有連接器的網站就交給 Chrome 外掛。每連一個工具都先設定權限、再驗證，寄出與送出的動作留給人按"
 
 seo:

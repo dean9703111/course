@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="generator" content="course-page-generator 220cc0b6-dirty">
+  <meta name="generator" content="course-page-generator 3fdcf6b5-dirty">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -7120,6 +7120,10 @@
   .section-label.cx-mark .num { margin-top: .1rem; padding-inline: .4em; }
 }
 .pres-slide--title .pres-section-num { width: auto; min-width: 3.2rem; padding: 0 .8rem; border-radius: 100px; }
+
+/* Hero 大標：hero_title 有用 <wbr> 標出可斷行位置時，只在那些位置（與空格、標點）折行，不把詞拆開，
+   各行長度盡量平均；放得下時照樣一行 */
+.hero h1:has(wbr) { word-break: keep-all; text-wrap: balance; }
 
 /* Hero 麵包屑 */
 a.hero-badge { text-decoration: none; transition: border-color .2s, color .2s; }
