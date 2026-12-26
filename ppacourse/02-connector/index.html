@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="generator" content="course-page-generator 9408f297-dirty">
+  <meta name="generator" content="course-page-generator 31b1f5a0-dirty">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>第 2 章 Connector｜Claude AI 實戰落地</title>
@@ -2503,6 +2503,8 @@
       left: 0;
       width: 312px;
       height: 100vh;
+      /* 手機的網址列會佔掉高度，100vh 會把最底下的閱讀進度擠出畫面 */
+      height: 100dvh;
       background: rgba(15, 17, 23, .92);
       backdrop-filter: blur(16px);
       border-right: 1px solid var(--border);
