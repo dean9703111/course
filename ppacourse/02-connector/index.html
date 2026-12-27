@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="generator" content="course-page-generator 9cc776ea-dirty">
+  <meta name="generator" content="course-page-generator 6c4ebf8f-dirty">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>第 2 章 Connector｜Claude AI 實戰落地</title>
@@ -10122,7 +10122,7 @@ document.addEventListener('keydown', function (e) {
     // Scroll spy — 這兩個陣列需根據實際內容填入
     var sectionIds = ["mcp-claude","gmail-ai","notion-ai","chrome-ai","ai"];        // e.g. ['instructor','new-project','old-project','testing','summary']
     var allAnchorIds = ["mcp-claude","sub-ai","sub-ai-2","sub-ai-3","sub-gmail-claude","sub-section-5","gmail-ai","sub-section-6","sub-google","sub-section-8","sub-section-9","sub-section-10","sub-section-11","sub-claude","notion-ai","sub-section-13","sub-notion-ai","sub-section-15","sub-google-2","sub-section-17","sub-section-18","chrome-ai","sub-section-19","sub-claude-claude-in-chrome","sub-ai-4","sub-section-22","sub-section-23","sub-ai-5","ai"];   // e.g. ['instructor','new-project','sub-create-project',...]
-    // 兩張對照表由 toc 段填入；updateToc 在任何時機呼叫都讀得到（未填時退回第一個章節）
+    // 兩張對照表由 toc 段填入；updateToc 在任何時機呼叫都讀得到（未填時不標任何章節）
     var sectionForAnchor = {};
     var subForAnchor = {};
 
@@ -10334,13 +10334,13 @@ document.addEventListener('keydown', function (e) {
 
     var TOC_ACTIVATION_LINE = 50;
     function updateToc() {
-      var activeAnchor = allAnchorIds[0];
+      var activeAnchor = null; // 還沒捲到第一個章節（停在 hero）時，目錄不展開也不標記
       allAnchorIds.forEach(function (id) {
         var el = document.getElementById(id);
         // 非作用中 pane 內的錨點（display:none，無 client rect）不參與 scroll-spy
         if (el && el.getClientRects().length && el.getBoundingClientRect().top <= TOC_ACTIVATION_LINE) activeAnchor = id;
       });
-      var activeSection = sectionForAnchor[activeAnchor] || sectionIds[0];
+      var activeSection = sectionForAnchor[activeAnchor];
       document.querySelectorAll('.toc-group').forEach(function (g) {
         var isActive = g.dataset.section === activeSection;
         g.classList.toggle('expanded', isActive);
