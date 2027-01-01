@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">用到電腦的，就要一直開著</text>
+
+  <!-- 左：要用到那台電腦（表格後兩列） -->
+  <ellipse cx="304" cy="640" rx="250" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="82" y="186" width="444" height="384" rx="28" fill="#B3470B"/>
+  <rect x="82" y="174" width="444" height="384" rx="28" fill="url(#og)"/>
+  <rect x="110" y="184" width="388" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <rect x="102" y="198" width="404" height="336" rx="14" fill="#FFFFFF"/>
+  <path d="M62 578 H546 L526 616 H82 Z" fill="#B3470B"/>
+  <path d="M62 570 H546 L534 598 H74 Z" fill="url(#og)"/>
+  <rect x="250" y="570" width="108" height="10" rx="5" fill="#B3470B"/>
+  <g transform="translate(0 40)">
+    <rect x="118" y="222" width="372" height="80" rx="16" fill="#FFE5D4"/>
+    <path d="M134 250 a6 6 0 0 1 6 -6 H153 l6 7 H172 a6 6 0 0 1 6 6 V278 a6 6 0 0 1 -6 6 H140 a6 6 0 0 1 -6 -6 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+    <text x="194" y="276" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">讀寫資料夾</text>
+  </g>
+  <g transform="translate(0 -48)">
+    <rect x="118" y="430" width="372" height="80" rx="16" fill="#FFE5D4"/>
+    <path d="M0 0 V46 L12 35 L21 55 L30 51 L21 31 H37 Z" transform="translate(142 447) scale(0.84)" fill="#1B1613" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+    <text x="194" y="484" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">操作電腦</text>
+  </g>
+
+  <!-- 分界線 -->
+  <path d="M577 196 V632" stroke="#8A7D73" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 16"/>
+
+  <!-- 右：資料在線上，電腦關機也能做（表格前兩列） -->
+  <g fill="#F1E7DE">
+    <rect x="608" y="268" width="600" height="372" rx="48"/>
+    <circle cx="756" cy="276" r="74"/>
+    <circle cx="926" cy="252" r="90"/>
+    <circle cx="1090" cy="284" r="66"/>
+  </g>
+  <text x="908" y="326" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">電腦關機也能做</text>
+  <rect x="628" y="360" width="560" height="104" rx="16" fill="#FFFFFF"/>
+  <path d="M656 390 h40 a8 8 0 0 1 8 8 v26 a8 8 0 0 1 -8 8 h-22 l-14 12 v-12 h-4 a8 8 0 0 1 -8 -8 v-26 a8 8 0 0 1 8 -8 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <text x="728" y="426" text-anchor="start" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">聊天、上傳的檔案</text>
+  <rect x="628" y="488" width="560" height="104" rx="16" fill="#FFFFFF"/>
+  <rect x="650" y="519" width="54" height="42" rx="8" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M654 525 L677 542 L700 525" fill="none" stroke="#1B1613" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="728" y="554" text-anchor="start" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">信箱、雲端硬碟</text>
+</svg>

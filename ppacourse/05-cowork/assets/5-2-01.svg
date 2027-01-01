@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">電腦闔上，任務停在一半</text>
+
+  <!-- 出門前交代的任務：文件讀到一半就停住，簡報還沒開始做 -->
+  <rect x="72" y="262" width="500" height="132" rx="24" fill="#F1E7DE"/><rect x="72" y="252" width="500" height="132" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <path d="M104 290 H132 L150 308 V346 H104 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M116 319 H138 M116 332 H138" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
+  <text x="176" y="318" text-anchor="start" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">讀上百份文件</text>
+  <rect x="176" y="342" width="300" height="14" rx="7" fill="#F1E7DE"/><rect x="176" y="342" width="150" height="14" rx="7" fill="#F6630F"/>
+  <circle cx="526" cy="318" r="28" fill="#F6630F"/><path d="M518 307 V329 M534 307 V329" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+  <rect x="72" y="434" width="500" height="132" rx="24" fill="#F1E7DE"/><rect x="72" y="424" width="500" height="132" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="98" y="466" width="58" height="40" rx="6" fill="#FFFFFF" stroke="#8A7D73" stroke-width="5"/>
+  <path d="M127 506 V516 M113 518 H141 M114 494 V486 M127 494 V478 M140 494 V482" fill="none" stroke="#8A7D73" stroke-width="5" stroke-linecap="round"/>
+  <text x="176" y="506" text-anchor="start" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#8A7D73">做成簡報</text>
+  <circle cx="526" cy="490" r="26" fill="none" stroke="#8A7D73" stroke-width="5" stroke-dasharray="10 9" stroke-linecap="round"/>
+
+  <!-- 闔上的電腦（主角），檔案放在裡面 -->
+  <g transform="translate(196 0) scale(0.8)">
+    <ellipse cx="954" cy="584" rx="262" ry="12" fill="#1B1613" opacity="0.08"/>
+    <path d="M786 440 a9 9 0 0 1 9 -9 H826 l10 12 H877 a9 9 0 0 1 9 9 V495 a9 9 0 0 1 -9 9 H795 a9 9 0 0 1 -9 -9 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="6.25" stroke-linejoin="round"/>
+    <rect x="700" y="520" width="508" height="46" rx="16" fill="#B3470B"/>
+    <rect x="700" y="508" width="508" height="46" rx="16" fill="url(#og)"/>
+    <rect x="728" y="517" width="452" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+    <g transform="rotate(20 1178 510)">
+      <rect x="706" y="481" width="488" height="32" rx="15" fill="#B3470B"/>
+      <rect x="706" y="474" width="488" height="32" rx="15" fill="url(#og)"/>
+      <rect x="734" y="481" width="432" height="5" rx="2.5" fill="#FFFFFF" opacity="0.4"/>
+      <rect x="748" y="505" width="380" height="10" rx="5" fill="#241B15"/>
+    </g>
+    <circle cx="1178" cy="514" r="14" fill="#B3470B"/>
+    <!-- 闔上的方向 -->
+    <path d="M812 192 C782 218 774 256 788 288" fill="none" stroke="#8A7D73" stroke-width="10" stroke-linecap="round"/>
+    <path d="M774 278 L796 304 L804 272 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 提示 -->
+  <rect x="731" y="540" width="456" height="72" rx="36" fill="#FFE5D4"/>
+  <text x="959" y="590" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#B3470B">要醒著、連著網路</text>
+</svg>

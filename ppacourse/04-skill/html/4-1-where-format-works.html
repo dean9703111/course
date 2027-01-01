@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>同一句話寫週報：格式在哪裡有效</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  /* 字級全部用 rem：嵌進講義時，腳本會把這裡的根字級對齊講義頁（A1～A5 的設定），
+     所以 1rem = 講義頁的 1rem；單獨開檔時用下面的 22px（講義預設的 A3）。 */
+  html { font-size: 22px; }
+  html, body { margin: 0; padding: 0; }
+
+  /* 變數掛在 .wf 而不是 :root：講義列印時會把這份 HTML 攤平進頁面、不執行腳本，:root 與 body 的規則到時對不到。
+     攤平後 --bg-card 這些變數由講義頁提供，顏色跟著講義走。在 iframe 裡讀不到，用後面的淺色值，深色由 .wf-dark 換掉。 */
+  .wf {
+    --wf-card: var(--bg-card, #ffffff);
+    --wf-alt: var(--bg-card-alt, #f0f0f3);
+    --wf-text: var(--text, #1a1a2e);
+    --wf-dim: var(--text-dim, #5a5b6a);
+    --wf-line: var(--border, #d4d4d8);
+    --wf-free: var(--accent, #ac5123);
+  }
+  .wf.wf-dark {
+    --wf-card: #181b25;
+    --wf-alt: #1e2130;
+    --wf-text: #e4e4e7;
+    --wf-dim: #8b8d9a;
+    --wf-line: #2a2d3a;
+    --wf-free: #e8845a;
+  }
+
+  .wf, .wf * { box-sizing: border-box; }
+
+  .wf {
+    /* 只有兩個帶意思的顏色：橘＝AI 自己決定，綠＝格式固定 */
+    --wf-fixed: color-mix(in srgb, #35a56d 62%, var(--wf-text));
+    --wf-free-bg: color-mix(in srgb, var(--wf-free) 9%, var(--wf-card));
+    --wf-fixed-bg: color-mix(in srgb, var(--wf-fixed) 9%, var(--wf-card));
+
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    text-align: left;
+    color: var(--wf-text);
+    background: var(--wf-card);
+    border: 1px solid var(--wf-line);
+    border-radius: 12px;
+    padding: 0.6rem 0.75rem 0.65rem;
+    margin-bottom: 1px; /* 講義把 iframe 高度取整數，簡報縮放時會少不到 1px，沒留這 1px 會切到底框線 */
+  }
+
+  /* 一個詞組一個 inline-block：換行只發生在詞組之間，不會剩一個字掉到下一行 */
+  .wf-ph { display: inline-block; }
+
+  /* 會跟著做法換的內容疊在同一格，格子大小由最大的那個決定，切換時高度不會跳 */
+  .wf-stack { display: grid; }
+  .wf-stack > * { grid-area: 1 / 1; min-width: 0; }
+
+  /* 基底樣式＝「專案」的狀態，也就是列印的樣子，其他狀態都寫在下面的 media screen 裡。
+     不屬於「專案」的內容用 display: none 收起來，不能用 visibility：講義列印時會把 #print-slides 底下全部設成 visible。
+     不另外寫 media print：講義是在螢幕上量好高度才排列印頁，只有列印才變的高度會排不準。 */
+  .wf [data-for]:not([data-for~="project"]), .wf-screen, .wf-dot { display: none; }
+
+  /* ===== 上方：怎麼操作、三種做法 ===== */
+  .wf-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; }
+  .wf-hint { font-size: 1rem; font-weight: 700; }
+  .wf-ask { color: var(--wf-dim); font-size: 0.85rem; font-weight: 500; }
+
+  .wf-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.4rem; }
+  .wf-mode {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+    gap: 0 0.55rem;
+    min-height: 2.15rem;
+    margin: 0;
+    padding: 0.25rem 0.7rem;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    border: 2px solid var(--wf-line);
+    border-radius: 10px;
+    background: var(--wf-alt);
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .wf-mode-on { border-color: var(--wf-text); background: var(--wf-card); }
+  .wf-mode:focus-visible { outline: 3px solid var(--wf-free); outline-offset: 2px; }
+  .wf-mode-name { flex: none; font-size: 1rem; font-weight: 700; }
+  .wf-mode-sub { color: var(--wf-dim); font-size: 0.85rem; font-weight: 500; }
+  .wf-mode-on .wf-mode-sub { color: inherit; }
+
+  /* ===== 舞台：三個地方的位置不動，換的是格式寫在哪裡 ===== */
+  .wf-acct {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin-top: 1.1rem;
+    padding: 1.05rem 0.7rem 0.65rem;
+    border: 2px solid var(--wf-dim);
+    border-radius: 12px;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .wf-place {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 0.3rem;
+    padding: 0.5rem 0.6rem 0.55rem;
+    border: 2px solid var(--wf-line);
+    border-radius: 10px;
+    background: var(--wf-card);
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+
+  /* 框的名字掛在左上，「格式寫在這裡」掛在右上 */
+  .wf-where, .wf-tag {
+    position: absolute;
+    top: -1px;
+    transform: translateY(-50%);
+    padding: 0.05rem 0.55rem;
+    border: 2px solid var(--wf-me);
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .wf-where { --wf-me: var(--wf-dim); left: 0.6rem; background: var(--wf-card); }
+  .wf-tag { --wf-me: var(--wf-fixed); right: 0.6rem; background: var(--wf-me); color: var(--wf-card); }
+  .wf-place > .wf-tag { right: 0.5rem; }
+
+  /* 格式寫在哪裡，哪裡的框就變綠。基底是專案：只有「這個專案」是綠的 */
+  .wf-here { border-color: var(--wf-fixed); background: var(--wf-fixed-bg); }
+
+  .wf-place-name { display: flex; align-items: center; gap: 0.3rem; font-weight: 700; }
+  .wf-ico { flex: none; width: 1.05rem; height: 1.05rem; color: var(--wf-dim); }
+
+  .wf-res { display: grid; grid-template-rows: auto 1fr; gap: 0.3rem; }
+  .wf-no { --wf-me: var(--wf-free); }
+  .wf-yes { --wf-me: var(--wf-fixed); }
+  .wf-verdict { display: flex; align-items: center; gap: 0.3rem; color: var(--wf-me); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .wf-verdict svg { flex: none; width: 1.15rem; height: 1.15rem; }
+
+  /* 格式固定：四個區塊照順序排好。AI 自己決定：同一塊位置是虛線框 */
+  .wf-blocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.25rem; }
+  .wf-blocks > span {
+    padding: 0.08rem 0.2rem;
+    border: 1.5px solid var(--wf-fixed);
+    border-radius: 7px;
+    background: var(--wf-card);
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .wf-loose {
+    display: grid;
+    place-content: center;
+    padding: 0.1rem 0.3rem;
+    border: 1.5px dashed var(--wf-free);
+    border-radius: 7px;
+    background: var(--wf-free-bg);
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  /* ===== 下方：規則改了要改幾次、這個做法要看懂的一句話。沒有腳本（列印）時三種做法各一列 ===== */
+  .wf-says { display: grid; gap: 0.4rem; margin-top: 0.6rem; }
+  .wf-say { display: grid; grid-template-columns: 4.4rem minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 0.15rem 0.9rem; align-items: start; line-height: 1.42; }
+  .wf-say-label { font-weight: 700; }
+  .wf-col { display: block; min-width: 0; }
+  .wf-col + .wf-col { padding-left: 0.9rem; border-left: 2px solid var(--wf-line); }
+  .wf-q, .wf-more { display: block; font-size: 0.85rem; }
+  .wf-q { color: var(--wf-dim); font-weight: 500; }
+  .wf-a, .wf-main { display: block; font-size: 1rem; font-weight: 700; }
+  /* 三列並排時問句只留第一列，當成那一欄的標題 */
+  .wf-say + .wf-say .wf-q { display: none; }
+  .wf-say:first-child .wf-say-label { align-self: end; }
+
+  /* ===== 螢幕上的互動。沒有腳本（講義列印的攤平版）時整段不生效 ===== */
+  @media screen {
+    .wf-js .wf-screen { display: inline; }
+    .wf-js .wf-paper { display: none; }
+
+    /* 換做法：不屬於這個做法的內容留著位置、只是看不見，高度才不會跳 */
+    .wf.wf-js .wf-res[data-for] { display: grid; }
+    .wf.wf-js .wf-tag[data-for] { display: block; }
+    .wf-js[data-mode="chat"] [data-for]:not([data-for~="chat"]),
+    .wf-js[data-mode="project"] [data-for]:not([data-for~="project"]),
+    .wf-js[data-mode="skill"] [data-for]:not([data-for~="skill"]) { visibility: hidden; }
+
+    .wf-js:not([data-mode="project"]) .wf-here { border-color: var(--wf-line); background: var(--wf-card); }
+    .wf-js[data-mode="skill"] .wf-acct { border-color: var(--wf-fixed); background: var(--wf-fixed-bg); }
+    .wf-js[data-mode="skill"] .wf-place { border-color: var(--wf-fixed); }
+    .wf-js[data-mode="skill"] .wf-where { --wf-me: var(--wf-fixed); color: var(--wf-fixed); }
+
+    /* 選中的做法 */
+    .wf-js .wf-mode { cursor: pointer; border-color: var(--wf-line); background: var(--wf-alt); }
+    .wf-js .wf-mode .wf-mode-sub { color: var(--wf-dim); }
+    .wf-js .wf-mode[aria-pressed="true"] { border-color: var(--wf-text); background: var(--wf-card); }
+    .wf-js .wf-mode[aria-pressed="true"] .wf-mode-sub { color: inherit; }
+    .wf-js .wf-mode[aria-pressed="false"]:hover { border-color: var(--wf-dim); }
+    .wf-js .wf-dot {
+      display: block;
+      flex: none;
+      width: 0.9rem;
+      height: 0.9rem;
+      border: 2px solid var(--wf-dim);
+      border-radius: 50%;
+      background: var(--wf-card);
+    }
+    .wf-js .wf-mode[aria-pressed="true"] .wf-dot { border: 0.27rem solid var(--wf-text); }
+
+    /* 三種做法的說明疊在同一格，只顯示選中的那一個 */
+    .wf-js .wf-says > * { grid-area: 1 / 1; }
+    .wf-js .wf-say { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+    .wf-js .wf-say-label { display: none; }
+    .wf-js .wf-say + .wf-say .wf-q { display: block; }
+    .wf-js[data-mode="chat"] .wf-say:not([data-say="chat"]),
+    .wf-js[data-mode="project"] .wf-say:not([data-say="project"]),
+    .wf-js[data-mode="skill"] .wf-say:not([data-say="skill"]) { visibility: hidden; }
+  }
+
+  /* iframe 窄於 700px（平板、收窄的視窗）：三個地方改成上下排，名字在左、結果在右 */
+  @media (max-width: 700px) {
+    .wf-modes { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+    .wf-acct { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; padding-top: 1.1rem; }
+    .wf-place { grid-template-columns: max-content minmax(0, 1fr); grid-template-rows: auto; align-items: center; gap: 0.6rem; padding-top: 0.65rem; }
+    .wf-place-name { white-space: nowrap; }
+    .wf-res { grid-template-columns: minmax(0, 1fr); }
+    .wf-say { grid-template-columns: minmax(0, 1fr); }
+    .wf-js .wf-say { grid-template-columns: minmax(0, 1fr); }
+    .wf-col + .wf-col { padding: 0.3rem 0 0; border-left: 0; border-top: 2px solid var(--wf-line); }
+    .wf-say-label { margin-top: 0.2rem; }
+    .wf-say:first-child .wf-say-label { align-self: start; }
+    .wf-say + .wf-say .wf-q { display: block; }
+  }
+
+  /* 手機 */
+  @media (max-width: 480px) {
+    .wf { padding: 0.55rem 0.45rem 0.6rem; }
+    .wf-mode { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .wf-acct { padding-left: 0.45rem; padding-right: 0.45rem; }
+    .wf-place { gap: 0.45rem; padding-left: 0.45rem; padding-right: 0.45rem; }
+    .wf-where { left: 0.35rem; }
+    .wf-tag { right: 0.35rem; }
+    .wf-place > .wf-tag { right: 0.3rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wf, .wf * { transition: none; }
+  }
+</style>
+</head>
+<body>
+<!-- 靜態標記就是「專案」的狀態：講義列印時不執行腳本，印出來的就是這個樣子，下方三種做法的說明各佔一列。螢幕上也從「專案」開始。 -->
+<div class="wf" id="wf" data-mode="project">
+
+  <div class="wf-top">
+    <div class="wf-hint">
+      <span class="wf-screen"><span class="wf-ph">點一種做法，</span><span class="wf-ph">看週報格式在哪裡有效</span></span>
+      <span class="wf-paper">三種做法，週報格式在哪裡有效</span>
+    </div>
+    <div class="wf-ask"><span class="wf-ph">每個地方都只輸入</span><span class="wf-ph">「幫我寫這週的週報」</span></div>
+  </div>
+
+  <div class="wf-modes" role="group" aria-label="三種做法">
+    <button class="wf-mode" type="button" data-to="chat" aria-pressed="false">
+      <span class="wf-dot"></span>
+      <span class="wf-mode-name">一般對話</span>
+      <span class="wf-mode-sub">沒交代格式</span>
+    </button>
+    <button class="wf-mode wf-mode-on" type="button" data-to="project" aria-pressed="true">
+      <span class="wf-dot"></span>
+      <span class="wf-mode-name">專案</span>
+      <span class="wf-mode-sub">格式寫進專案指示</span>
+    </button>
+    <button class="wf-mode" type="button" data-to="skill" aria-pressed="false">
+      <span class="wf-dot"></span>
+      <span class="wf-mode-name">Skill</span>
+      <span class="wf-mode-sub">做法存成 Skill</span>
+    </button>
+  </div>
+
+  <!-- 三個地方各寫一次週報 -->
+  <div class="wf-acct">
+    <span class="wf-where">你的帳號</span>
+    <span class="wf-tag" data-for="skill">格式寫在 Skill</span>
+
+    <div class="wf-place">
+      <div class="wf-place-name"><svg class="wf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>一般對話</div>
+      <div class="wf-stack">
+        <div class="wf-res wf-no" data-for="chat project">
+          <div class="wf-verdict"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.97a4 4 0 0 0 3.3-1.7l5.46-8.6A4 4 0 0 1 16.03 6H22"/><path d="M2 6h1.97a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.04a4 4 0 0 1-3.3-1.8l-.36-.45"/></svg>AI 自己決定</div>
+          <div class="wf-loose"><span><span class="wf-ph">分成幾個區塊、</span><span class="wf-ph">順序怎麼排</span></span></div>
+        </div>
+        <div class="wf-res wf-yes" data-for="skill">
+          <div class="wf-verdict"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>格式固定</div>
+          <div class="wf-blocks"><span>本週完成</span><span>進行中</span><span>下週預計</span><span>需要協助</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf-place wf-here">
+      <span class="wf-tag" data-for="project">格式寫在專案指示</span>
+      <div class="wf-place-name"><svg class="wf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></svg>這個專案</div>
+      <div class="wf-stack">
+        <div class="wf-res wf-no" data-for="chat">
+          <div class="wf-verdict"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.97a4 4 0 0 0 3.3-1.7l5.46-8.6A4 4 0 0 1 16.03 6H22"/><path d="M2 6h1.97a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.04a4 4 0 0 1-3.3-1.8l-.36-.45"/></svg>AI 自己決定</div>
+          <div class="wf-loose"><span><span class="wf-ph">分成幾個區塊、</span><span class="wf-ph">順序怎麼排</span></span></div>
+        </div>
+        <div class="wf-res wf-yes" data-for="project skill">
+          <div class="wf-verdict"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>格式固定</div>
+          <div class="wf-blocks"><span>本週完成</span><span>進行中</span><span>下週預計</span><span>需要協助</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf-place">
+      <div class="wf-place-name"><svg class="wf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></svg>其他專案</div>
+      <div class="wf-stack">
+        <div class="wf-res wf-no" data-for="chat project">
+          <div class="wf-verdict"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.97a4 4 0 0 0 3.3-1.7l5.46-8.6A4 4 0 0 1 16.03 6H22"/><path d="M2 6h1.97a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.04a4 4 0 0 1-3.3-1.8l-.36-.45"/></svg>AI 自己決定</div>
+          <div class="wf-loose"><span><span class="wf-ph">分成幾個區塊、</span><span class="wf-ph">順序怎麼排</span></span></div>
+        </div>
+        <div class="wf-res wf-yes" data-for="skill">
+          <div class="wf-verdict"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>格式固定</div>
+          <div class="wf-blocks"><span>本週完成</span><span>進行中</span><span>下週預計</span><span>需要協助</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 規則改了要改幾次＋這個做法要看懂的一句話 -->
+  <div class="wf-says" aria-live="polite">
+    <div class="wf-say" data-say="chat">
+      <div class="wf-say-label">一般對話</div>
+      <div class="wf-col">
+        <span class="wf-q">規則改了，要改幾次？</span>
+        <span class="wf-a"><span class="wf-ph">每次要用，</span><span class="wf-ph">都得重貼一次提示詞</span></span>
+      </div>
+      <div class="wf-col">
+        <span class="wf-main"><span class="wf-ph">區塊、順序</span><span class="wf-ph">都是 AI 自己決定</span></span>
+        <span class="wf-more"><span class="wf-ph">下個禮拜再問一次，</span><span class="wf-ph">可能又換成另一種排法</span></span>
+      </div>
+    </div>
+    <div class="wf-say" data-say="project">
+      <div class="wf-say-label">專案</div>
+      <div class="wf-col">
+        <span class="wf-q">規則改了，要改幾次？</span>
+        <span class="wf-a"><span class="wf-ph">有 10 個專案，</span><span class="wf-ph">就要重貼 10 次</span></span>
+      </div>
+      <div class="wf-col">
+        <span class="wf-main"><span class="wf-ph">離開這個專案</span><span class="wf-ph">就沒有了</span></span>
+        <span class="wf-more"><span class="wf-ph">換到一般對話或其他專案，</span><span class="wf-ph">這段格式說明就不會生效</span></span>
+      </div>
+    </div>
+    <div class="wf-say" data-say="skill">
+      <div class="wf-say-label">Skill</div>
+      <div class="wf-col">
+        <span class="wf-q">規則改了，要改幾次？</span>
+        <span class="wf-a"><span class="wf-ph">只要調整</span><span class="wf-ph">對應的 Skill</span></span>
+      </div>
+      <div class="wf-col">
+        <span class="wf-main"><span class="wf-ph">Skill 跟著</span><span class="wf-ph">你的帳號走</span></span>
+        <span class="wf-more"><span class="wf-ph">不管在哪個對話寫週報，</span><span class="wf-ph">用的都是最新版</span></span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('wf');
+  var modes = Array.prototype.slice.call(root.querySelectorAll('.wf-mode'));
+
+  // mode：chat 一般對話／project 專案／skill Skill
+  function show(mode) {
+    root.dataset.mode = mode;
+    modes.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.to === mode));
+    });
+  }
+
+  modes.forEach(function (b) {
+    b.addEventListener('click', function () { show(b.dataset.to); });
+  });
+
+  root.classList.add('wf-js');
+  show('project');
+
+  // ===== 跟講義頁同步：深淺色（data-theme 是 light 用淺色，其餘深色）與字級（A1～A5）；單獨開檔用淺色 =====
+  if (window.parent === window) return;
+  try {
+    var page = window.parent.document.documentElement;
+    var syncWithPage = function () {
+      root.classList.toggle('wf-dark', page.getAttribute('data-theme') !== 'light');
+      document.documentElement.style.fontSize = window.parent.getComputedStyle(page).fontSize;
+    };
+    syncWithPage();
+    new MutationObserver(syncWithPage).observe(page, { attributes: true, attributeFilter: ['data-theme', 'style'] });
+  } catch (e) { /* 讀不到父頁：維持淺色與 22px */ }
+})();
+</script>
+<script>
+// 簡報模式：點過互動頁之後，鍵盤焦點會留在這一格裡，講義頁收不到方向鍵，所以把翻頁鍵交還給講義頁
+document.addEventListener('keydown', function (e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End', 'Escape'].indexOf(e.key) < 0) return;
+  try {
+    var page = window.parent;
+    if (page === window || !page.document.body.classList.contains('pres-active')) return;
+    e.preventDefault();
+    page.document.dispatchEvent(new page.KeyboardEvent('keydown', { key: e.key, bubbles: true, cancelable: true }));
+  } catch (err) { /* 單獨開檔，或讀不到講義頁 */ }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">主管問了什麼，就補進 Skill</text>
+
+  <!-- 循環跑道 -->
+  <path d="M260 244 H1020 A138 138 0 0 1 1020 520 H260 A138 138 0 0 1 260 244 Z" fill="none" stroke="#FFE5D4" stroke-width="34"/>
+  <path d="M260 244 H1020 A138 138 0 0 1 1020 520 H260 A138 138 0 0 1 260 244 Z" fill="none" stroke="#F6630F" stroke-width="8" stroke-dasharray="2 22" stroke-linecap="round"/>
+  <!-- 方向箭頭：上排往右、右邊往下、下排往左、左邊往上 -->
+  <path d="M488 228 L516 244 L488 260 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M768 228 L796 244 L768 260 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M1142 370 L1174 370 L1158 398 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M864 504 L836 520 L864 536 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M-12 -16 L16 0 L-12 16 Z" transform="translate(164 284) rotate(-45)" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 填空一：哪個部分 -->
+  <circle cx="360" cy="252" r="62" fill="#F1E7DE"/>
+  <circle cx="360" cy="244" r="62" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="332" y="210" width="56" height="68" rx="8" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M344 226 H376" stroke="#8A7D73" stroke-width="5" stroke-linecap="round"/>
+  <rect x="340" y="236" width="40" height="16" rx="5" fill="#FFE5D4" stroke="#1B1613" stroke-width="4"/>
+  <path d="M344 264 H368" stroke="#8A7D73" stroke-width="5" stroke-linecap="round"/>
+  <text x="360" y="366" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">哪個部分</text>
+
+  <!-- 填空二：看到什麼狀況 -->
+  <circle cx="640" cy="252" r="62" fill="#F1E7DE"/>
+  <circle cx="640" cy="244" r="62" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <g transform="translate(606 210) scale(2.83333)" fill="none" stroke="#1B1613" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
+    <circle cx="12" cy="12" r="3"/>
+  </g>
+  <text x="640" y="366" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">看到什麼</text>
+
+  <!-- 填空三：希望改成怎樣 -->
+  <circle cx="920" cy="252" r="62" fill="#F1E7DE"/>
+  <circle cx="920" cy="244" r="62" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <g transform="translate(888 212) scale(2.66667)" fill="none" stroke="#1B1613" stroke-width="1.88" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 20h9"/>
+    <path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/>
+    <path d="m15 5 3 3"/>
+  </g>
+  <text x="920" y="366" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">改成怎樣</text>
+
+  <!-- 更新之後，開新對話重測 -->
+  <rect x="176" y="496" width="308" height="64" rx="32" fill="#F1E7DE"/>
+  <rect x="176" y="488" width="308" height="64" rx="32" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <text x="330" y="534" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">開新對話重測</text>
+  <path d="M544 504 L516 520 L544 536 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 把它補進 Skill -->
+  <ellipse cx="640" cy="608" rx="66" ry="7" fill="#1B1613" opacity="0.08"/>
+  <circle cx="640" cy="532" r="70" fill="#B3470B"/>
+  <circle cx="640" cy="520" r="70" fill="url(#og)"/>
+  <path d="M596 492 A56 56 0 0 1 640 464" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.4"/>
+  <g transform="rotate(-45 640 520)">
+    <rect x="610" y="507" width="66" height="26" rx="4" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+    <path d="M610 507 L588 520 L610 533" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M660 507 V533" stroke="#FFFFFF" stroke-width="6"/>
+  </g>
+  <text x="640" y="656" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">更新 Skill</text>
+</svg>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今晚要 AI 做的事，電腦要不要一直開著</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* 字級全部用 rem：嵌進講義時，腳本會把這裡的根字級對齊講義頁（A1～A5 的設定），
+     所以 1rem = 講義頁的 1rem；單獨開檔時用下面的 22px（講義預設的 A3）。 */
+  html { font-size: 22px; }
+  html, body { margin: 0; padding: 0; }
+
+  /* 變數掛在 .oc 而不是 :root：講義列印時會把這份 HTML 攤平進頁面、不執行腳本，:root 與 body 的規則到時對不到。
+     攤平後 --bg-card 這些變數由講義頁提供，顏色跟著講義走。在 iframe 裡讀不到，用後面的淺色值，深色由 .oc-dark 換掉。 */
+  .oc {
+    --oc-bg: var(--bg-card, #ffffff);
+    --oc-alt: var(--bg-card-alt, #f0f0f3);
+    --oc-text: var(--text, #1a1a2e);
+    --oc-dim: var(--text-dim, #5a5b6a);
+    --oc-accent: var(--accent, #ac5123);
+    --oc-border: var(--border, #d4d4d8);
+    --oc-line: #bfc0ca;
+    --oc-green: var(--branch-main, #1a7f37);
+    --oc-red: #c41e14;
+  }
+  .oc.oc-dark {
+    --oc-bg: #181b25;
+    --oc-alt: #1e2130;
+    --oc-text: #e4e4e7;
+    --oc-dim: #8b8d9a;
+    --oc-accent: #e8845a;
+    --oc-border: #2a2d3a;
+    --oc-line: #43475a;
+    --oc-green: #3fb950;
+    --oc-red: #ff7b72;
+  }
+
+  .oc, .oc * { box-sizing: border-box; }
+
+  .oc {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    text-align: left;
+    text-spacing-trim: trim-start;
+    color: var(--oc-text);
+    background: var(--oc-bg);
+    border: 1px solid var(--oc-border);
+    border-radius: 12px;
+    padding: 0.7rem 0.8rem 0.8rem;
+    margin-bottom: 1px; /* 講義把 iframe 高度取整數，簡報縮放時會少不到 1px，沒留這 1px 會切到底框線 */
+  }
+
+  /* 一個詞組一個 inline-block：換行只發生在詞組之間，不會剩一個字掉到下一行 */
+  .oc-ph { display: inline-block; }
+
+  .oc button {
+    width: 100%;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    text-align: inherit;
+    background: none;
+  }
+
+  /* 基底樣式＝列印的樣子，不看勾選狀態：四項各自要不要開著、睡前清單、操作電腦的提醒全部攤開。
+     勾選之後的變化都寫在下面的 media screen 裡。不另外寫 media print：講義是在螢幕上量好高度才排列印頁，只有列印才變的高度會排不準。 */
+  .oc-screen, .oc-box, .oc-tag { display: none; }
+  .oc-stack > :not(.oc-print) { display: none; }
+
+  .oc-hint { font-size: 1rem; font-weight: 700; }
+
+  .oc-body {
+    display: grid;
+    gap: 0.55rem 0.7rem;
+    margin-top: 0.5rem;
+    grid-template-columns: minmax(0, 15.4rem) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: "opts say" "opts todo" "risk risk";
+  }
+
+  /* ===== 左邊：今晚要 AI 做的事 ===== */
+  .oc-opts { grid-area: opts; display: grid; grid-auto-rows: 1fr; gap: 0.4rem; }
+  .oc .oc-opt {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.3rem 0.6rem 0.35rem 0.55rem;
+    border: 1.5px solid var(--oc-line);
+    border-radius: 9px;
+  }
+  /* 用到你的電腦的兩項 */
+  .oc .oc-opt-local { border-color: var(--oc-accent); background: color-mix(in srgb, var(--oc-accent) 9%, var(--oc-bg)); }
+  .oc-box {
+    place-items: center;
+    width: 1.15rem;
+    height: 1.15rem;
+    border: 2px solid var(--oc-dim);
+    border-radius: 5px;
+    background: var(--oc-bg);
+  }
+  .oc-box svg { width: 0.85rem; height: 0.85rem; fill: none; stroke: var(--oc-bg); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
+  .oc-opt-main { display: block; min-width: 0; }
+  .oc-opt-name { display: block; font-weight: 700; line-height: 1.4; }
+  .oc-opt-sub { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 0.5rem; font-size: 0.8rem; color: var(--oc-dim); }
+  .oc-where { display: inline-flex; align-items: center; gap: 0.25rem; white-space: nowrap; }
+  .oc-ico { flex: none; width: 0.95rem; height: 0.95rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .oc-need { font-weight: 700; white-space: nowrap; color: var(--c); }
+  .oc-need-off { --c: var(--oc-green); }
+  .oc-need-on { --c: var(--oc-accent); }
+
+  /* ===== 結論 ===== */
+  .oc-say {
+    --c: var(--oc-accent);
+    grid-area: say;
+    padding: 0.5rem 0.75rem 0.55rem;
+    border-left: 5px solid var(--c);
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--c) 8%, var(--oc-bg));
+  }
+  .oc-verdict { display: flex; gap: 0.4rem; font-size: 1.3rem; font-weight: 700; line-height: 1.35; color: var(--c); }
+  .oc-verdict svg { flex: none; width: 1.45rem; height: 1.45rem; margin-top: 0.15rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .oc-whys { margin-top: 0.15rem; }
+  .oc-key { display: block; font-weight: 700; }
+
+  /* ===== 睡前清單 ===== */
+  .oc-todo { grid-area: todo; padding: 0.45rem 0.75rem 0.55rem; border-radius: 9px; background: var(--oc-alt); }
+  .oc-todo-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+  .oc-todo-title { font-weight: 700; }
+  .oc-tag { padding: 0.02rem 0.55rem; border-radius: 100px; background: var(--oc-dim); color: var(--oc-bg); font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
+  /* 清單用 div 不用 ul、li：列印攤平後，講義卡片自己的清單樣式（圓點絕對定位、左內距、字級）會套到 li 上，文字會被擠成一個字一行 */
+  .oc-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0.15rem 0.9rem;
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+  }
+  .oc-item { display: grid; grid-template-columns: 0.4rem minmax(0, 1fr); gap: 0.45rem; align-items: start; }
+  .oc-dot { width: 0.4rem; height: 0.4rem; margin-top: 0.45rem; border-radius: 50%; background: var(--oc-accent); }
+
+  /* ===== 操作電腦的提醒 ===== */
+  .oc-risk {
+    --c: var(--oc-red);
+    grid-area: risk;
+    display: flex;
+    gap: 0.7rem;
+    align-items: baseline;
+    padding: 0.4rem 0.75rem 0.45rem;
+    border-left: 5px solid var(--c);
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--c) 8%, var(--oc-bg));
+    font-size: 0.85rem;
+  }
+  .oc-risk-tag { flex: none; font-weight: 700; color: var(--c); white-space: nowrap; }
+
+  /* ===== 螢幕上的互動。沒有腳本（講義列印的攤平版）時整段不生效 ===== */
+  @media screen {
+    .oc-js .oc-screen { display: inline; }
+    .oc-js .oc-paper { display: none; }
+
+    /* 選項變成可以勾選的按鈕，有沒有勾看 aria-pressed */
+    .oc-js .oc-opt {
+      grid-template-columns: 1.15rem minmax(0, 1fr);
+      border-color: var(--oc-line);
+      background: none;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+    .oc-js .oc-box { display: grid; transition: background-color 0.15s, border-color 0.15s; }
+    .oc-js .oc-opt:hover { border-color: var(--oc-accent); }
+    .oc-js .oc-opt:focus-visible { outline: 3px solid var(--oc-accent); outline-offset: 2px; }
+    .oc-js .oc-opt[aria-pressed="true"] { border-color: var(--oc-accent); background: color-mix(in srgb, var(--oc-accent) 9%, var(--oc-bg)); }
+    .oc-js .oc-opt[aria-pressed="true"] .oc-box { border-color: var(--oc-accent); background: var(--oc-accent); }
+    .oc-js .oc-opt[aria-pressed="true"] .oc-box svg { visibility: visible; }
+    /* 要不要開著，勾了才顯示。位置先留著，勾選時不會換行 */
+    .oc-js .oc-opt[aria-pressed="false"] .oc-need { visibility: hidden; }
+
+    /* 所有狀態疊在同一格，只顯示一個，切換時高度不會跳 */
+    .oc-js .oc-stack { display: grid; }
+    .oc-js .oc-stack > * { display: block; grid-area: 1 / 1; min-width: 0; visibility: hidden; }
+    .oc-js .oc-stack > .oc-on { visibility: visible; }
+
+    .oc-js .oc-say { transition: background-color 0.15s, border-color 0.15s; }
+    .oc-js[data-need="off"] .oc-say { --c: var(--oc-green); }
+    .oc-js[data-need="none"] .oc-say { --c: var(--oc-dim); }
+
+    /* 不用開著電腦：清單變淡，標上「這次不用做」 */
+    .oc-js .oc-tag { display: block; visibility: hidden; }
+    .oc-js[data-need="off"] .oc-tag { visibility: visible; }
+    .oc-js .oc-list, .oc-js .oc-todo-title { transition: opacity 0.15s; }
+    .oc-js:not([data-need="on"]) .oc-list, .oc-js:not([data-need="on"]) .oc-todo-title { opacity: 0.45; }
+    .oc-js:not([data-need="on"]) .oc-dot { background: var(--oc-dim); }
+
+    /* 操作電腦：勾了整條變紅，沒勾是淡色 */
+    .oc-js .oc-risk { transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
+    .oc-js.oc-app .oc-risk { background: var(--oc-red); color: var(--oc-bg); }
+    .oc-js.oc-app .oc-risk-tag { color: inherit; }
+    .oc-js:not(.oc-app) .oc-risk { border-left-color: var(--oc-line); background: var(--oc-alt); }
+    .oc-js:not(.oc-app) .oc-risk > * { opacity: 0.45; }
+    .oc-js:not(.oc-app) .oc-risk-tag { color: inherit; }
+  }
+
+  /* 寬版（簡報模式）：選項、結論、清單排成三欄，操作電腦的提醒放在結論下面，高度才壓得下來 */
+  @media (min-width: 1150px) {
+    .oc-body {
+      grid-template-columns: minmax(15.4rem, 1fr) minmax(0, 1.1fr) minmax(0, 1.2fr);
+      grid-template-rows: 1fr auto;
+      grid-template-areas: "opts say todo" "opts risk todo";
+    }
+    .oc-list { grid-template-columns: minmax(0, 1fr); }
+    .oc-risk, .oc-risk-tag { display: block; }
+  }
+
+  /* 手機 */
+  @media (max-width: 619px) {
+    .oc { padding: 0.5rem; }
+    .oc-hint { font-size: 0.95rem; }
+    .oc-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "opts" "say" "todo" "risk"; }
+    .oc-opts { grid-auto-rows: auto; }
+    .oc .oc-opt { padding: 0.3rem 0.5rem 0.35rem; }
+    .oc-say, .oc-todo { padding-left: 0.6rem; padding-right: 0.6rem; }
+    .oc-verdict { font-size: 1.2rem; }
+    .oc-verdict svg { display: none; }
+    .oc-risk, .oc-risk-tag { display: block; }
+    .oc-risk { padding-left: 0.6rem; padding-right: 0.6rem; }
+  }
+  /* 手機上的講義卡片：放在哪裡跟要不要開著擠在同一行，拿掉小圖示才放得下 */
+  @media (max-width: 340px) {
+    .oc-opt-sub { gap: 0 0.3rem; }
+    .oc-where .oc-ico { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .oc, .oc * { transition: none; }
+  }
+</style>
+</head>
+<body>
+<!-- 靜態標記就是列印的樣子：講義列印時不執行腳本，四項各自要不要開著、睡前清單、操作電腦的提醒全部攤開。螢幕上由腳本切成可以勾選，從只勾「讀寫資料夾裡的檔案」開始。 -->
+<div class="oc" id="oc">
+
+  <div class="oc-hint">
+    <span class="oc-screen"><span class="oc-ph">勾選今晚要 AI 做的事，</span><span class="oc-ph">看電腦要不要開著</span></span>
+    <span class="oc-paper"><span class="oc-ph">電腦要不要一直開著，</span><span class="oc-ph">看 AI 用到的東西放在哪裡</span></span>
+  </div>
+
+  <div class="oc-body">
+
+    <div class="oc-opts" role="group" aria-label="今晚要 AI 做的事，可以複選">
+      <button class="oc-opt" type="button" data-key="chat" aria-pressed="false">
+        <span class="oc-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <span class="oc-opt-main">
+          <span class="oc-opt-name"><span class="oc-ph">聊天問答、</span><span class="oc-ph">分析你上傳的檔案</span></span>
+          <span class="oc-opt-sub">
+            <span class="oc-where"><svg class="oc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>已經上傳到雲端</span>
+            <span class="oc-need oc-need-off">不用開著</span>
+          </span>
+        </span>
+      </button>
+      <button class="oc-opt" type="button" data-key="online" aria-pressed="false">
+        <span class="oc-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <span class="oc-opt-main">
+          <span class="oc-opt-name"><span class="oc-ph">整理信箱、行事曆、</span><span class="oc-ph">雲端硬碟</span></span>
+          <span class="oc-opt-sub">
+            <span class="oc-where"><svg class="oc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>線上的服務</span>
+            <span class="oc-need oc-need-off">不用開著</span>
+          </span>
+        </span>
+      </button>
+      <button class="oc-opt oc-opt-local" type="button" data-key="folder" aria-pressed="false">
+        <span class="oc-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <span class="oc-opt-main">
+          <span class="oc-opt-name"><span class="oc-ph">讀寫資料夾</span><span class="oc-ph">裡的檔案</span></span>
+          <span class="oc-opt-sub">
+            <span class="oc-where"><svg class="oc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg>你的電腦</span>
+            <span class="oc-need oc-need-on">要開著</span>
+          </span>
+        </span>
+      </button>
+      <button class="oc-opt oc-opt-local" type="button" data-key="app" aria-pressed="false">
+        <span class="oc-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <span class="oc-opt-main">
+          <span class="oc-opt-name"><span class="oc-ph">操作電腦上的</span><span class="oc-ph">應用程式</span></span>
+          <span class="oc-opt-sub">
+            <span class="oc-where"><svg class="oc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg>你的電腦</span>
+            <span class="oc-need oc-need-on">要開著</span>
+          </span>
+        </span>
+      </button>
+    </div>
+
+    <div class="oc-say" aria-live="polite">
+      <div class="oc-stack">
+        <div data-for="none">
+          <div class="oc-verdict"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>先勾選今晚的任務</span></div>
+        </div>
+        <div data-for="off">
+          <div class="oc-verdict"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span><span class="oc-ph">電腦不用</span><span class="oc-ph">一直開著</span></span></div>
+        </div>
+        <div class="oc-print" data-for="on">
+          <div class="oc-verdict"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg><span><span class="oc-ph">電腦要</span><span class="oc-ph">一直開著</span></span></div>
+        </div>
+      </div>
+      <div class="oc-whys oc-stack">
+        <div data-for="none"><span class="oc-ph">不一定每次</span><span class="oc-ph">都要開著電腦，</span><span class="oc-ph">要看 AI 用到的東西</span><span class="oc-ph">放在哪裡。</span></div>
+        <div data-for="off"><span class="oc-ph">這些資料本來就在線上，</span><span class="oc-ph">就算電腦關機，</span><span class="oc-ph">網頁版的 Claude</span> <span class="oc-ph">也能處理。</span></div>
+        <div data-for="folder"><span class="oc-ph">讀寫資料夾，</span><span class="oc-ph">用到的是</span><span class="oc-ph">你電腦裡的東西。</span><span class="oc-key"><span class="oc-ph">電腦要醒著，</span><span class="oc-ph">並且連著網路。</span></span></div>
+        <div data-for="app"><span class="oc-ph">操作應用程式，</span><span class="oc-ph">用到的是</span><span class="oc-ph">你電腦裡的東西。</span><span class="oc-key"><span class="oc-ph">電腦要醒著，</span><span class="oc-ph">並且連著網路。</span></span></div>
+        <div data-for="both"><span class="oc-ph">這兩件事用到的</span><span class="oc-ph">都是你電腦裡的東西。</span><span class="oc-key"><span class="oc-ph">電腦要醒著，</span><span class="oc-ph">並且連著網路。</span></span></div>
+        <!-- 只給列印用：沒有勾選狀態，講的是左邊整張對照 -->
+        <div class="oc-print"><span class="oc-ph">後兩項用到的</span><span class="oc-ph">都是你電腦裡的東西。</span><span class="oc-key"><span class="oc-ph">電腦要醒著，</span><span class="oc-ph">並且連著網路。</span></span></div>
+      </div>
+    </div>
+
+    <div class="oc-todo">
+      <div class="oc-todo-head">
+        <span class="oc-todo-title">睡前記得</span>
+        <span class="oc-tag">這次不用做</span>
+      </div>
+      <div class="oc-list" role="list">
+        <div class="oc-item" role="listitem"><span class="oc-dot" aria-hidden="true"></span><span><span class="oc-ph">打開</span><span class="oc-ph">「保持電腦喚醒」</span></span></div>
+        <div class="oc-item" role="listitem"><span class="oc-dot" aria-hidden="true"></span><span><span class="oc-ph">關掉電腦本身的</span><span class="oc-ph">自動睡眠</span></span></div>
+        <div class="oc-item" role="listitem"><span class="oc-dot" aria-hidden="true"></span><span>筆電螢幕不要闔上</span></div>
+        <div class="oc-item" role="listitem"><span class="oc-dot" aria-hidden="true"></span><span><span class="oc-ph">桌面版 App</span> <span class="oc-ph">不要關掉</span></span></div>
+        <div class="oc-item" role="listitem"><span class="oc-dot" aria-hidden="true"></span><span>接好電源</span></div>
+        <div class="oc-item" role="listitem"><span class="oc-dot" aria-hidden="true"></span><span>確認網路有連上</span></div>
+        <div class="oc-item" role="listitem"><span class="oc-dot" aria-hidden="true"></span><span><span class="oc-ph">檔案有更新</span><span class="oc-ph">要提醒 AI</span></span></div>
+        <div class="oc-item" role="listitem"><span class="oc-dot" aria-hidden="true"></span><span><span class="oc-ph">先看它跑幾分鐘，</span><span class="oc-ph">確認授權都有開啟</span></span></div>
+      </div>
+    </div>
+
+    <div class="oc-risk">
+      <span class="oc-risk-tag">操作電腦</span>
+      <span><span class="oc-ph">只要是你同意</span><span class="oc-ph">它使用的軟體，</span><span class="oc-ph">它都有機會</span><span class="oc-ph">透過這些軟體，</span><span class="oc-ph">變更或刪除</span><span class="oc-ph">其他地方的檔案</span></span>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('oc');
+  var opts = Array.prototype.slice.call(root.querySelectorAll('.oc-opt'));
+  var notes = Array.prototype.slice.call(root.querySelectorAll('[data-for]'));
+  // 用到的東西在你的電腦裡的兩項
+  var LOCAL = ['folder', 'app'];
+  var state = { chat: false, online: false, folder: true, app: false };
+
+  function render() {
+    var any = false;
+    opts.forEach(function (b) {
+      var on = !!state[b.dataset.key];
+      b.setAttribute('aria-pressed', String(on));
+      if (on) any = true;
+    });
+    var local = LOCAL.filter(function (k) { return state[k]; });
+    // need：none 還沒勾／off 不用開著／on 要一直開著。why：要開著的原因是哪一項
+    var need = !any ? 'none' : local.length ? 'on' : 'off';
+    var why = need !== 'on' ? need : local.length === 2 ? 'both' : local[0];
+    root.setAttribute('data-need', need);
+    root.classList.toggle('oc-app', state.app);
+    notes.forEach(function (n) {
+      n.classList.toggle('oc-on', n.dataset.for === need || n.dataset.for === why);
+    });
+  }
+
+  opts.forEach(function (b) {
+    b.addEventListener('click', function () {
+      state[b.dataset.key] = !state[b.dataset.key];
+      render();
+    });
+  });
+  root.classList.add('oc-js');
+  render();
+
+  // ===== 跟講義頁同步：深淺色（data-theme 是 light 用淺色，其餘深色）與字級（A1～A5）；單獨開檔用淺色 =====
+  if (window.parent === window) return;
+  try {
+    var page = window.parent.document.documentElement;
+    var syncWithPage = function () {
+      root.classList.toggle('oc-dark', page.getAttribute('data-theme') !== 'light');
+      document.documentElement.style.fontSize = window.parent.getComputedStyle(page).fontSize;
+    };
+    syncWithPage();
+    new MutationObserver(syncWithPage).observe(page, { attributes: true, attributeFilter: ['data-theme', 'style'] });
+  } catch (e) { /* 讀不到父頁：維持淺色與 22px */ }
+})();
+</script>
+<script>
+// 簡報模式：點過互動頁之後，鍵盤焦點會留在這一格裡，講義頁收不到方向鍵，所以把翻頁鍵交還給講義頁
+document.addEventListener('keydown', function (e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End', 'Escape'].indexOf(e.key) < 0) return;
+  try {
+    var page = window.parent;
+    if (page === window || !page.document.body.classList.contains('pres-active')) return;
+    e.preventDefault();
+    page.document.dispatchEvent(new page.KeyboardEvent('keydown', { key: e.key, bubbles: true, cancelable: true }));
+  } catch (err) { /* 單獨開檔，或讀不到講義頁 */ }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+    <clipPath id="win"><rect x="376" y="172" width="648" height="460" rx="24"/></clipPath>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">三個檢查，沒標黃也抽查</text>
+
+  <!-- 視窗：填好的報銷表 -->
+  <ellipse cx="700" cy="660" rx="310" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="376" y="184" width="648" height="460" rx="24" fill="#F1E7DE"/>
+  <rect x="376" y="172" width="648" height="460" rx="24" fill="#FFFFFF"/>
+  <g clip-path="url(#win)">
+    <rect x="376" y="172" width="648" height="52" fill="#F1E7DE"/>
+    <rect x="376" y="224" width="648" height="60" fill="#FFF8F3"/>
+    <!-- 標黃的那一格 -->
+    <rect x="376" y="350" width="176" height="66" fill="#FF8A3D"/>
+    <path d="M376 284 H1024 M376 350 H1024 M376 416 H1024 M376 482 H1024 M376 548 H1024 M376 614 H1024 M552 224 V614 M712 224 V614 M872 224 V614" stroke="#F1E7DE" stroke-width="3"/>
+  </g>
+  <rect x="376" y="172" width="648" height="460" rx="24" fill="none" stroke="#F1E7DE" stroke-width="3"/>
+  <circle cx="416" cy="198" r="9" fill="#8A7D73"/>
+  <circle cx="446" cy="198" r="9" fill="#8A7D73"/>
+  <circle cx="476" cy="198" r="9" fill="#8A7D73"/>
+  <!-- 欄位名稱 -->
+  <rect x="400" y="248" width="72" height="12" rx="6" fill="#8A7D73"/>
+  <rect x="576" y="248" width="60" height="12" rx="6" fill="#8A7D73"/>
+  <rect x="736" y="248" width="84" height="12" rx="6" fill="#8A7D73"/>
+  <rect x="896" y="248" width="80" height="12" rx="6" fill="#8A7D73"/>
+  <!-- 每一列的內容 -->
+  <rect x="400" y="309" width="104" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="576" y="309" width="84" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="736" y="309" width="96" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="576" y="375" width="72" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="736" y="375" width="104" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="400" y="441" width="88" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="576" y="441" width="92" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="736" y="441" width="80" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="408" y="507" width="100" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="576" y="507" width="80" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="736" y="507" width="60" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="400" y="573" width="96" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="576" y="573" width="88" height="16" rx="8" fill="#F1E7DE"/>
+  <rect x="736" y="573" width="100" height="16" rx="8" fill="#F1E7DE"/>
+  <!-- 最後一欄：來源檔名 01 到 20 -->
+  <text x="948" y="330" text-anchor="middle" font-family="Inter, Noto Sans TC, sans-serif" font-size="36" font-weight="700" fill="#1B1613">01</text>
+  <circle cx="948" cy="383" r="5" fill="#8A7D73"/>
+  <circle cx="948" cy="449" r="5" fill="#8A7D73"/>
+  <circle cx="948" cy="515" r="5" fill="#8A7D73"/>
+  <text x="948" y="594" text-anchor="middle" font-family="Inter, Noto Sans TC, sans-serif" font-size="36" font-weight="700" fill="#1B1613">20</text>
+
+  <!-- 檢查一：筆數 -->
+  <path d="M1036 296 H1048 V602 H1036 M1048 317 H1072" fill="none" stroke="#1B1613" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1072" y="289" width="136" height="72" rx="36" fill="#F1E7DE"/>
+  <rect x="1072" y="281" width="136" height="72" rx="36" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <text x="1140" y="331" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">筆數</text>
+
+  <!-- 檢查二：標黃的格子 -->
+  <path d="M328 383 H366" stroke="#1B1613" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="376" cy="383" r="10" fill="#1B1613" stroke="#FFFFFF" stroke-width="4"/>
+  <rect x="72" y="355" width="256" height="72" rx="36" fill="#F1E7DE"/>
+  <rect x="72" y="347" width="256" height="72" rx="36" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <text x="200" y="397" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">標黃的格子</text>
+
+  <!-- 檢查三：沒標黃的也抽查（主角） -->
+  <path d="M340 515 H384" stroke="#F6630F" stroke-width="8" stroke-linecap="round"/>
+  <rect x="384" y="474" width="484" height="82" rx="22" fill="none" stroke="#F6630F" stroke-width="8"/>
+  <path d="M828 539 L852 563" stroke="#1B1613" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="806" cy="517" r="30" fill="#FFE5D4" fill-opacity="0.75" stroke="#1B1613" stroke-width="7"/>
+  <rect x="56" y="483" width="288" height="88" rx="44" fill="#B3470B"/>
+  <rect x="56" y="471" width="288" height="88" rx="44" fill="url(#og)"/>
+  <rect x="100" y="479" width="200" height="5" rx="2.5" fill="#FFFFFF" opacity="0.4"/>
+  <text x="200" y="529" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF">抽查沒標黃的</text>
+</svg>

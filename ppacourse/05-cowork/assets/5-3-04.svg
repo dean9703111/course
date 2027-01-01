@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">先移到待刪除，不直接刪</text>
+
+  <!-- 步驟一：AI 先列出可以清掉的檔案 -->
+  <ellipse cx="220" cy="606" rx="140" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="72" y="230" width="296" height="360" rx="24" fill="#F1E7DE"/>
+  <rect x="72" y="220" width="296" height="360" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="136" y="262" width="168" height="200" rx="14" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <rect x="158" y="292" width="28" height="28" rx="6" fill="#FFFFFF" stroke="#1B1613" stroke-width="4"/>
+  <rect x="202" y="299" width="76" height="14" rx="7" fill="#8A7D73"/>
+  <path d="M164.3 306.0 L169.9 311.6 L180.4 299.7" fill="none" stroke="#1B1613" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="158" y="348" width="28" height="28" rx="6" fill="#FFFFFF" stroke="#1B1613" stroke-width="4"/>
+  <rect x="202" y="355" width="60" height="14" rx="7" fill="#F1E7DE"/>
+  <path d="M164.3 362.0 L169.9 367.6 L180.4 355.7" fill="none" stroke="#1B1613" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="158" y="404" width="28" height="28" rx="6" fill="#FFFFFF" stroke="#1B1613" stroke-width="4"/>
+  <rect x="202" y="411" width="84" height="14" rx="7" fill="#F1E7DE"/>
+  <text x="220" y="544" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">先列出清單</text>
+  <path d="M384 400 H414" fill="none" stroke="#8A7D73" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M412 388 L428 400 L412 412 Z" fill="#8A7D73" stroke="#8A7D73" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟二：打開舊版，跟新版對過一次 -->
+  <ellipse cx="588" cy="606" rx="140" ry="12" fill="#1B1613" opacity="0.08"/>
+  <rect x="440" y="230" width="296" height="360" rx="24" fill="#F1E7DE"/>
+  <rect x="440" y="220" width="296" height="360" rx="24" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3"/>
+  <rect x="474" y="284" width="104" height="140" rx="10" fill="#F1E7DE" stroke="#8A7D73" stroke-width="5"/>
+  <rect x="494" y="309" width="64" height="10" rx="5" fill="#FFFFFF"/>
+  <rect x="494" y="337" width="64" height="10" rx="5" fill="#FFFFFF"/>
+  <rect x="494" y="365" width="46" height="10" rx="5" fill="#FFFFFF"/>
+  <rect x="494" y="393" width="58" height="10" rx="5" fill="#FFFFFF"/>
+  <rect x="604" y="264" width="104" height="140" rx="10" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <rect x="624" y="291" width="64" height="10" rx="5" fill="#8A7D73"/>
+  <rect x="624" y="319" width="48" height="10" rx="5" fill="#F1E7DE"/>
+  <rect x="624" y="347" width="64" height="10" rx="5" fill="#F1E7DE"/>
+  <circle cx="684" cy="268" r="22" fill="#1B1613" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M675.8 268.0 L681.8 274.0 L693.0 261.2" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M588 432 L620 464" fill="none" stroke="#1B1613" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="556" cy="400" r="42" fill="#FFE5D4" fill-opacity="0.6" stroke="#1B1613" stroke-width="7"/>
+  <text x="588" y="544" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">打開舊版核對</text>
+  <path d="M752 400 H782" fill="none" stroke="#F6630F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M780 388 L796 400 L780 412 Z" fill="#F6630F" stroke="#F6630F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 步驟三（重點）：移到「待刪除」資料夾，不直接刪掉 -->
+  <ellipse cx="1008" cy="630" rx="190" ry="14" fill="#1B1613" opacity="0.08"/>
+  <rect x="808" y="208" width="400" height="400" rx="28" fill="#B3470B"/>
+  <rect x="808" y="196" width="400" height="400" rx="28" fill="url(#og)"/>
+  <rect x="840" y="206" width="336" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <rect x="918" y="226" width="84" height="110" rx="8" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" transform="rotate(-8 960 281)"/>
+  <rect x="1006" y="222" width="84" height="110" rx="8" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" transform="rotate(7 1048 277)"/>
+  <path d="M940 262 H982 M942 282 H972 M1030 256 H1072 M1028 276 H1060" fill="none" stroke="#8A7D73" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M884 316 a10 10 0 0 1 10 -10 H973 l14 16 H1122 a10 10 0 0 1 10 10 V472 a10 10 0 0 1 -10 10 H894 a10 10 0 0 1 -10 -10 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1008 350 V424 M982 402 L1008 430 L1034 402" fill="none" stroke="#F6630F" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1008" y="556" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">移到待刪除</text>
+
+  <!-- 垃圾桶打叉：先不丟 -->
+  <circle cx="1156" cy="232" r="46" fill="#FFFFFF" stroke="#1B1613" stroke-width="5"/>
+  <path d="M1134 218 H1178 M1146 218 V210 H1166 V218 M1139 218 L1142 254 H1170 L1173 218" fill="none" stroke="#1B1613" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1190" cy="266" r="22" fill="#1B1613" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M1182.1 258.1 L1197.9 273.9 M1197.9 258.1 L1182.1 273.9" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

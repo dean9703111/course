@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">幫 AI 寫一份筆記</text>
+
+  <!-- 左半：從來不做筆記的新人，下次遇到問題又來問（灰調） -->
+  <rect x="72" y="180" width="500" height="470" rx="32" fill="#F1E7DE"/>
+  <!-- 他問的那一句 -->
+  <path d="M140 204 H504 a38 38 0 0 1 38 38 a38 38 0 0 1 -38 38 H318 L286 322 L290 280 H140 a38 38 0 0 1 -38 -38 a38 38 0 0 1 38 -38 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linejoin="round"/>
+  <text x="322" y="257" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="40" font-weight="700" fill="#1B1613">這個之前怎麼處理？</text>
+  <!-- 新人 -->
+  <path d="M146 556 C146 486 188 460 242 460 C296 460 338 486 338 556 Z" fill="#FFFFFF" stroke="#8A7D73" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="242" cy="398" r="48" fill="#FFFFFF" stroke="#8A7D73" stroke-width="5"/>
+  <path d="M196 398 C192 354 222 340 246 344 C278 346 292 372 288 398 C276 378 254 370 232 374 C218 378 204 386 196 398 Z" fill="#8A7D73"/>
+  <circle cx="226" cy="408" r="5" fill="#1B1613"/>
+  <circle cx="258" cy="408" r="5" fill="#1B1613"/>
+  <path d="M232 430 q10 7 20 0" fill="none" stroke="#1B1613" stroke-width="4" stroke-linecap="round"/>
+  <!-- 又來一次 -->
+  <circle cx="440" cy="456" r="70" fill="#FFFFFF"/>
+  <g transform="translate(398 414) scale(3.5)" fill="none" stroke="#1B1613" stroke-width="1.43" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+    <path d="M21 3v5h-5"/>
+    <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+    <path d="M8 16H3v5"/>
+  </g>
+  <text x="322" y="618" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">下次遇到又再問一次</text>
+
+  <!-- 中間箭頭 -->
+  <ellipse cx="640" cy="476" rx="34" ry="7" fill="#1B1613" opacity="0.08"/>
+  <circle cx="640" cy="424" r="42" fill="#B3470B"/>
+  <circle cx="640" cy="415" r="42" fill="url(#og)"/>
+  <path d="M618 415 H650" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  <path d="M645 401 L663 415 L645 429 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 右半：把做法寫成一份筆記（橘調） -->
+  <rect x="708" y="180" width="500" height="470" rx="32" fill="#FFE5D4"/>
+  <ellipse cx="958" cy="562" rx="180" ry="10" fill="#1B1613" opacity="0.08"/>
+  <rect x="788" y="224" width="340" height="324" rx="24" fill="#B3470B"/>
+  <rect x="788" y="212" width="340" height="324" rx="24" fill="url(#og)"/>
+  <rect x="832" y="212" width="10" height="324" fill="#B3470B"/>
+  <rect x="862" y="224" width="190" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <circle cx="811" cy="252" r="7" fill="#FFFFFF"/>
+  <circle cx="811" cy="310" r="7" fill="#FFFFFF"/>
+  <circle cx="811" cy="368" r="7" fill="#FFFFFF"/>
+  <circle cx="811" cy="426" r="7" fill="#FFFFFF"/>
+  <circle cx="811" cy="484" r="7" fill="#FFFFFF"/>
+  <path d="M1066 212 V282 L1080 268 L1094 282 V212 Z" fill="#1B1613"/>
+  <rect x="856" y="304" width="252" height="84" rx="16" fill="#FFFFFF"/>
+  <text x="982" y="361" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">週報的做法</text>
+  <circle cx="872" cy="428" r="9" fill="#FFFFFF"/>
+  <rect x="892" y="421" width="170" height="14" rx="7" fill="#FFFFFF" opacity="0.85"/>
+  <circle cx="872" cy="464" r="9" fill="#FFFFFF"/>
+  <rect x="892" y="457" width="140" height="14" rx="7" fill="#FFFFFF" opacity="0.85"/>
+  <circle cx="872" cy="500" r="9" fill="#FFFFFF"/>
+  <rect x="892" y="493" width="156" height="14" rx="7" fill="#FFFFFF" opacity="0.85"/>
+  <!-- 鉛筆 -->
+  <g transform="translate(1128 470) rotate(-58) scale(0.78)">
+    <rect x="-75" y="-14" width="150" height="28" rx="4" fill="#FFFFFF" stroke="#1B1613" stroke-width="6"/>
+    <path d="M-75 -14 L-103 0 L-75 14 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="75" y="-14" width="22" height="28" rx="4" fill="#8A7D73" stroke="#1B1613" stroke-width="6"/>
+  </g>
+  <text x="958" y="618" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="44" font-weight="700" fill="#1B1613">存成 Skill</text>
+</svg>

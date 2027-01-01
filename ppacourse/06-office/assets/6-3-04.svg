@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#F6630F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#FFF8F3"/>
+  <text x="72" y="120" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="68" font-weight="900" fill="#1B1613">先核對出處，再補上缺的</text>
+  <ellipse cx="350" cy="640" rx="230" ry="13" fill="#1B1613" opacity="0.08"/>
+  <rect x="88" y="202" width="524" height="430" rx="28" fill="#F1E7DE" />
+  <rect x="88" y="190" width="524" height="430" rx="28" fill="#FFFFFF" stroke="#F1E7DE" stroke-width="3" />
+  <g transform="rotate(0 208 350)">
+  <path d="M128 262 a12 12 0 0 1 12 -12 H240 L288 298 V438 a12 12 0 0 1 -12 12 H140 a12 12 0 0 1 -12 -12 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M240 250 V298 H288" fill="#F1E7DE" stroke="#1B1613" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="152" y="286" width="62" height="12" rx="6.0" fill="#8A7D73" />
+  <rect x="152" y="318" width="104" height="12" rx="6.0" fill="#F1E7DE" />
+  <rect x="152" y="344" width="84" height="12" rx="6.0" fill="#F1E7DE" />
+  <text x="208" y="418" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="42" font-weight="700" fill="#1B1613">報價單</text>
+  </g>
+  <path d="M312 350 H376" fill="none" stroke="#8A7D73" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 16"/>
+  <rect x="400" y="290" width="172" height="120" rx="16" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" />
+  <text x="486" y="366" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="46" font-weight="700" fill="#1B1613">92 萬</text>
+  <circle cx="572" cy="290" r="30" fill="#F6630F"/>
+  <path d="M561 291 L569 300 L584 281" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="350" y="570" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="48" font-weight="700" fill="#1B1613">照附註核對</text>
+  <ellipse cx="930" cy="640" rx="230" ry="13" fill="#1B1613" opacity="0.08"/>
+  <rect x="668" y="202" width="524" height="430" rx="28" fill="#B3470B" />
+  <rect x="668" y="190" width="524" height="430" rx="28" fill="url(#og)" />
+  <rect x="700" y="200" width="460" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+  <rect x="712" y="262" width="436" height="104" rx="16" fill="#FFFFFF" />
+  <text x="930" y="330" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="46" font-weight="700" fill="#1B1613">窗口電話</text>
+  <rect x="712" y="382" width="436" height="104" rx="16" fill="#FFE5D4" stroke="#FFFFFF" stroke-width="6" stroke-dasharray="14 10"/>
+  <path d="M1010 452 L1092 370 L1118 396 L1036 478 L1002 486 Z" fill="#FFFFFF" stroke="#1B1613" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M1076 386 L1102 412" fill="none" stroke="#1B1613" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M746 440 H900" fill="none" stroke="#B3470B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>
+  <text x="930" y="570" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, sans-serif" font-size="48" font-weight="700" fill="#FFFFFF">補上缺的資料</text>
+</svg>
